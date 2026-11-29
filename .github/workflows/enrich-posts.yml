@@ -77,5 +77,8 @@ jobs:
             grep '^enrich-post:' -A100 enrich.log | head -80
             echo '```'
           } > pr-body.md
+          # このリポは Actions に PR 作成を許していない（2026-11-29 実測: createPullRequest が拒否）。
+          # 設定を変えずに、ブランチまで作って PR は担当が手で作る
           gh pr create --draft --base main --head "$branch" \
-            --title "既存記事を AI による概要向けに書き足し（run ${{ github.run_id }}）" --body-file pr-body.md
+            --title "既存記事を AI による概要向けに書き足し（run ${{ github.run_id }}）" --body-file pr-body.md \
+            || echo "::notice::PR は作れなかった。ブランチ $branch から手で PR を作る"
