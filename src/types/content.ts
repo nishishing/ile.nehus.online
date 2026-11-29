@@ -83,6 +83,8 @@ export interface JournalPost {
   keywords?: readonly string[];
   /** 記事の最後の「よくある質問」（2026-10-20〜）。FAQPage の構造化データにもなる */
   faq?: readonly { question: string; answer: string }[];
+  /** 監修者（2026-11-29 オーナー承認）。"founder"＝西村 涼。記事の頭に監修欄を出し、構造化データの author を本人にする */
+  supervisor?: "founder";
 }
 
 export interface FaqItem {
