@@ -24,7 +24,7 @@ const sakaiLatest = sakai?.awards.at(-1)?.year.replace("アワード", "");
 if (eb && h.countries.length !== eb.countries.length) {
   throw new Error(`global text: countries (${locale}) must match site.effectBleach.countries`);
 }
-const sep = locale === "en" ? ", " : "、";
+const sep = ["ja", "zh-tw", "zh-cn"].includes(locale) ? "、" : ", ";
 
 const guide = [
   { href: localePath(locale, "/booking"), label: tx.nav.booking, desc: h.guide.booking },

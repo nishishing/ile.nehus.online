@@ -379,7 +379,7 @@ section. `ROADMAP.md` tracks the week plan.
 - 言語を足す: `text.ts` に辞書を足し、`locales.ts` の `ready` を true。`zh-cn` は `googleOk: false`（Google Fonts・地図を読まない＝中国本土で読めないため）
 - 旧 `src/pages/en.astro`（2026-10-19 の英語1ページ）は `/en` のトップに統合した（英語の文言はそのまま）
 - 🔴 文言の根拠は確定ファクト集・`site.ts`・`salons.ts` とオーナー決定だけ。予約＝ホットペッパーの手順を案内（画面の文言は 2026-11-29 に実画面で確認）／Irida＝「店で買える」と案内・オンラインストアは国内配送のみ（2026-11-27 実測）／外国語対応のスタッフは載せない。Irida の効能は書かない
-- 原文は `ja`。英語・繁体字は `ja` から訳す
+- 原文は `ja`。各言語は `ja` から訳す。韓国語・ヒンディー語・簡体字の文言は `src/data/global/text-more.ts`（2026-11-30 追加）
 
 ## Conventions / DO NOT
 
