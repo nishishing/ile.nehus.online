@@ -158,7 +158,7 @@ export const site: SiteConfig = {
   description:
     "iLe｜美容室 — 原宿・名古屋・長岡。船から、島へ。2026年8月1日、4店舗すべてを iLe に統一。",
   ogImage: "/og-default.jpg",
-  instagramHandle: "ile.801",
+  instagramHandle: "ile.official.jp",
   // 公式 YouTube「iLe.nehus. / イル.ネハス.」（ハンドル @ile.nehus.）。sameAs には変わらないチャンネル ID の URL を使う（2026-10-21 動画事業担当経由・実在確認済み）
   youtubeChannelUrl: "https://www.youtube.com/channel/UCI9LvdMwLwOoCNMMhuh-pvw",
 };
@@ -198,7 +198,7 @@ export const navFooter = [
   { label: "COMPANY", href: "/company" },
   { label: "CONTACT", href: "/contact" },
   { label: "iLe.ONLINE", href: "/ile-online" },
-  { label: "INSTAGRAM", href: "https://instagram.com/ile.801" },
+  { label: "INSTAGRAM", href: "https://www.instagram.com/ile.official.jp/" },
 ] as const;
 
 export const navLegal = [
