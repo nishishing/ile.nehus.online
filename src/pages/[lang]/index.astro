@@ -1,0 +1,139 @@
+---
+/**
+ * 海外向けサイトのトップ（/en /zh-tw /ja）。2026-11-29・04 海外サイト担当。
+ * 旧 /en（src/pages/en.astro・2026-10-19）の中身をここへ移した（英語の文言は旧 /en のまま）。
+ */
+import GlobalLayout from "~layouts/GlobalLayout.astro";
+import { site } from "~data/site";
+import { readyLocalePaths, localePath, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+import { articlesFor } from "~data/global/articles";
+import { breadcrumbSchema, jsonLd } from "~lib/schema";
+
+export const getStaticPaths = readyLocalePaths;
+
+const locale = Astro.params.lang as GlobalLocale;
+const tx = t(locale);
+const h = tx.home;
+
+const eb = site.effectBleach;
+const kami = site.kamiCharisma;
+const book = site.book;
+const sakai = kami?.personal.find((p) => p.name.startsWith("酒井"));
+const sakaiLatest = sakai?.awards.at(-1)?.year.replace("アワード", "");
+if (eb && h.countries.length !== eb.countries.length) {
+  throw new Error(`global text: countries (${locale}) must match site.effectBleach.countries`);
+}
+const sep = locale === "en" ? ", " : "、";
+
+const guide = [
+  { href: localePath(locale, "/booking"), label: tx.nav.booking, desc: h.guide.booking },
+  { href: localePath(locale, "/salons"), label: tx.nav.salons, desc: h.guide.salons },
+  { href: localePath(locale, "/irida"), label: tx.nav.irida, desc: h.guide.irida },
+  { href: localePath(locale, "/journal"), label: tx.nav.journal, desc: h.guide.journal },
+  { href: localePath(locale, "/faq"), label: tx.nav.faq, desc: h.guide.faq },
+];
+const latest = articlesFor(locale).slice(0, 3);
+const schema = breadcrumbSchema([{ name: tx.nav.home, url: localePath(locale) }]);
+---
+
+<GlobalLayout locale={locale} sub="" title={h.title} description={h.description} eyebrow={h.eyebrow} heading={h.heading}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
+  </Fragment>
+
+  <section class="g-section">
+    <p class="lead">{h.lead}</p>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{h.guideH}</h2>
+    <ul class="guide">
+      {guide.map((g) => (
+        <li class="g-card">
+          <a class="guide__link" href={g.href}>{g.label} →</a>
+          <p class="g-muted">{g.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{h.aboutH}</h2>
+    <p>{h.about}</p>
+  </section>
+
+  {eb && (
+    <section class="g-section">
+      <h2 class="g-h2">{h.ebH}</h2>
+      <p>
+        {h.eb({
+          year: eb.developedYear,
+          countryCount: eb.countries.length,
+          countries: h.countries.join(sep),
+          ambassadors: eb.ambassadors.replace(/[^0-9]/g, ""),
+        })}
+      </p>
+      <p>{h.ebCare}</p>
+    </section>
+  )}
+
+  {(kami && sakai) || book ? (
+    <section class="g-section">
+      <h2 class="g-h2">{h.recognitionH}</h2>
+      <ul>
+        {kami && sakai && sakaiLatest && <li>{h.kami(sakaiLatest)}</li>}
+        {book && <li>{h.book({ title: book.title, publisher: book.publisher, year: book.datePublished.slice(0, 4) })}</li>}
+      </ul>
+    </section>
+  ) : null}
+
+  {latest.length > 0 && (
+    <section class="g-section">
+      <h2 class="g-h2">{h.latestH}</h2>
+      <ul class="posts">
+        {latest.map((a) => (
+          <li>
+            <a href={localePath(locale, `/journal/${a.slug}`)}>{a.body.title}</a>
+            <p class="g-muted">{a.body.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</GlobalLayout>
+
+<style>
+  .lead {
+    font-size: 17px;
+  }
+  .guide {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 720px) {
+    .guide {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .guide__link {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .guide p {
+    margin: 6px 0 0;
+  }
+  .posts {
+    padding: 0;
+    list-style: none;
+  }
+  .posts li + li {
+    margin-top: 16px;
+  }
+  .posts p {
+    margin: 4px 0 0;
+  }
+</style>

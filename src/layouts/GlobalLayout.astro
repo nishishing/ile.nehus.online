@@ -1,0 +1,323 @@
+---
+/**
+ * 海外向けの小さな多言語サイト（/en /zh-tw /ja …）の外枠（2026-11-29・04 海外サイト担当）。
+ * 今のサイトと同じ色・書体で、メニューはこのサイトの6ページだけ。
+ * hreflang は「同じページの、公開している言語版」だけを出す（`alternates` で絞れる）。
+ */
+import BaseHead from "~components/BaseHead.astro";
+import { site } from "~data/site";
+import { READY_LOCALES, localeInfo, localePath, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+
+interface Props {
+  locale: GlobalLocale;
+  /** 言語の後ろのパス（"" / "/booking" / "/journal/slug"） */
+  sub: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  ogType?: "website" | "article";
+  /** このページがある言語（省略時は公開している全言語） */
+  alternates?: GlobalLocale[];
+}
+
+const { locale, sub, title, description, eyebrow, heading, ogType = "website", alternates } = Astro.props;
+const info = localeInfo(locale);
+const tx = t(locale);
+const langs = READY_LOCALES.filter((l) => !alternates || alternates.includes(l.code));
+const xDefault = langs.find((l) => l.code === "en") ?? langs[0];
+
+const nav = [
+  { href: localePath(locale), label: tx.nav.home, sub: "" },
+  { href: localePath(locale, "/journal"), label: tx.nav.journal, sub: "/journal" },
+  { href: localePath(locale, "/booking"), label: tx.nav.booking, sub: "/booking" },
+  { href: localePath(locale, "/irida"), label: tx.nav.irida, sub: "/irida" },
+  { href: localePath(locale, "/salons"), label: tx.nav.salons, sub: "/salons" },
+  { href: localePath(locale, "/faq"), label: tx.nav.faq, sub: "/faq" },
+];
+const isCurrent = (s: string) => (s === "" ? sub === "" : sub === s || sub.startsWith(`${s}/`));
+
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefined;
+---
+
+<!doctype html>
+<html lang={info.htmlLang}>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      ogType={ogType}
+      lang={info.htmlLang}
+      ogLocale={info.ogLocale}
+      googleFonts={info.googleOk}
+    />
+    {langs.map((l) => (
+      <link rel="alternate" hreflang={l.hreflang} href={`${site.url}${localePath(l.code, sub)}`} />
+    ))}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={`${site.url}${localePath(xDefault.code, sub)}`} />}
+    <slot name="head" />
+    {cfBeaconToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      ></script>
+    )}
+  </head>
+  <body class="g-body">
+    <a href="#main" class="skip-link">{tx.skip}</a>
+    <header class="g-header">
+      <div class="g-header__bar">
+        <a class="g-logo" href={localePath(locale)}>
+          <span class="g-logo__mark">iLe</span>
+          <span class="g-logo__line">{tx.brandLine}</span>
+        </a>
+        <details class="g-lang">
+          <summary>{tx.languageLabel}: {info.label}</summary>
+          <ul>
+            {READY_LOCALES.map((l) => (
+              <li>
+                {l.code === locale ? (
+                  <span aria-current="true" lang={l.htmlLang}>{l.label}</span>
+                ) : (
+                  <a
+                    href={localePath(l.code, langs.some((x) => x.code === l.code) ? sub : "")}
+                    hreflang={l.hreflang}
+                    lang={l.htmlLang}
+                  >
+                    {l.label}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+      <nav class="g-nav" aria-label={tx.menu}>
+        <ul>
+          {nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={isCurrent(n.sub) ? "page" : undefined}>{n.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="g-hero">
+        <p class="g-hero__eyebrow">{eyebrow}</p>
+        <h1 class="g-hero__h">{heading}</h1>
+      </section>
+      <div class="g-content">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="g-footer">
+      <ul class="g-footer__nav">
+        {nav.map((n) => (
+          <li><a href={n.href}>{n.label}</a></li>
+        ))}
+      </ul>
+      <p class="g-footer__meta">
+        <a href="/">{tx.footer.mainSite}</a> · <a href={`https://www.instagram.com/${site.instagramHandle}/`} target="_blank" rel="noopener">Instagram @{site.instagramHandle}</a>
+      </p>
+      <p class="g-footer__meta">{tx.footer.operatedBy} · © {new Date().getFullYear()} iLe</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  .g-body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+  .g-content {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px 96px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .g-content a {
+    color: inherit;
+    border-bottom: 1px solid currentColor;
+  }
+  .g-section {
+    padding-top: 56px;
+  }
+  .g-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.3;
+    margin: 0 0 16px;
+  }
+  .g-h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+  .g-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: 24px 22px;
+  }
+  .g-muted {
+    color: var(--color-fg-muted);
+    font-size: 13px;
+  }
+</style>
+
+<style>
+  .g-header {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .g-header__bar {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 20px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .g-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    color: inherit;
+  }
+  .g-logo__mark {
+    font-family: var(--font-display);
+    font-size: 26px;
+  }
+  .g-logo__line {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--color-fg-on-dark-muted);
+  }
+  .g-lang {
+    position: relative;
+    font-size: 13px;
+  }
+  .g-lang summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border-on-dark);
+  }
+  .g-lang summary::-webkit-details-marker {
+    display: none;
+  }
+  .g-lang ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 20;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    min-width: 160px;
+    background: var(--color-white);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
+  }
+  .g-lang li a,
+  .g-lang li span {
+    display: block;
+    padding: 8px 14px;
+    color: inherit;
+  }
+  .g-lang li span {
+    font-weight: 700;
+  }
+  .g-lang li a:hover {
+    background: var(--color-pearl);
+  }
+  .g-nav {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 12px;
+    overflow-x: auto;
+  }
+  .g-nav ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .g-nav a {
+    display: block;
+    padding: 12px 8px;
+    font-size: 13px;
+    color: var(--color-fg-on-dark-muted);
+    border-bottom: 2px solid transparent;
+  }
+  .g-nav a[aria-current="page"],
+  .g-nav a:hover {
+    color: var(--color-white);
+    border-bottom-color: var(--color-white);
+  }
+  .g-hero {
+    background: var(--color-charcoal);
+    color: var(--color-white);
+    padding: 56px 20px 48px;
+  }
+  .g-hero > * {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .g-hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--color-fg-on-dark-muted);
+    margin-bottom: 10px;
+  }
+  .g-hero__h {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(30px, 6vw, 56px);
+    line-height: 1.15;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .g-footer {
+    background: var(--color-ink);
+    color: var(--color-fg-on-dark-muted);
+    padding: 40px 20px 48px;
+    font-size: 13px;
+  }
+  .g-footer > * {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .g-footer a {
+    color: inherit;
+  }
+  .g-footer a:hover {
+    color: var(--color-white);
+  }
+  .g-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 0;
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .g-footer__meta {
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+</style>

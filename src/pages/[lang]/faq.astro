@@ -1,0 +1,49 @@
+---
+/** よくある質問。答えは決まった事実とオーナーの 2026-11-29 の決定だけ。 */
+import GlobalLayout from "~layouts/GlobalLayout.astro";
+import { readyLocalePaths, localePath, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+import { breadcrumbSchema, faqPageSchema, jsonLd } from "~lib/schema";
+
+export const getStaticPaths = readyLocalePaths;
+
+const locale = Astro.params.lang as GlobalLocale;
+const tx = t(locale);
+const fq = tx.faq;
+const schemas = [
+  breadcrumbSchema([
+    { name: tx.nav.home, url: localePath(locale) },
+    { name: tx.nav.faq, url: localePath(locale, "/faq") },
+  ]),
+  faqPageSchema(fq.items.map((i) => ({ question: i.q, answer: i.a }))),
+];
+---
+
+<GlobalLayout locale={locale} sub="/faq" title={fq.title} description={fq.description} eyebrow={`— ${tx.nav.faq}`} heading={fq.heading}>
+  <Fragment slot="head">
+    {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
+  </Fragment>
+
+  <section class="g-section">
+    <dl class="faq">
+      {fq.items.map((i) => (
+        <div class="g-card">
+          <dt class="g-h3">{i.q}</dt>
+          <dd>{i.a}</dd>
+        </div>
+      ))}
+    </dl>
+    <p><a href={localePath(locale, "/booking")}>{tx.nav.booking} →</a></p>
+  </section>
+</GlobalLayout>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 24px;
+  }
+  .faq dd {
+    margin: 6px 0 0;
+  }
+</style>

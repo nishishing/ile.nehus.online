@@ -371,6 +371,16 @@ section. `ROADMAP.md` tracks the week plan.
 
 ---
 
+## 海外向けの小さな多言語サイト（/en /zh-tw /ja …・2026-11-29〜・04 海外サイト担当）
+
+- オーナー決定（2026-11-29）: 今のサイトの下に言語ごとの区画を作る。`/en` `/zh-tw` `/ko` `/hi` `/zh-cn` `/ja`。各言語で同じ6ページ（トップ／記事 `/journal`／予約のしかた `/booking`／Irida の買い方 `/irida`／店舗 `/salons`／よくある質問 `/faq`）。海外 SNS 5つのプロフィールのリンク先
+- 担当は **04 海外サイト担当**（iLe HP担当とは別）。この区画の文言を直すときは担当に回す
+- 作り: `src/pages/[lang]/…` ＋ `src/layouts/GlobalLayout.astro`（専用のヘッダ・言語切替・hreflang）＋ `src/data/global/`（`locales.ts` 言語の一覧と公開可否／`text.ts` 言語ごとの文言／`articles.ts` 記事）
+- 言語を足す: `text.ts` に辞書を足し、`locales.ts` の `ready` を true。`zh-cn` は `googleOk: false`（Google Fonts・地図を読まない＝中国本土で読めないため）
+- 旧 `src/pages/en.astro`（2026-10-19 の英語1ページ）は `/en` のトップに統合した（英語の文言はそのまま）
+- 🔴 文言の根拠は確定ファクト集・`site.ts`・`salons.ts` とオーナー決定だけ。予約＝ホットペッパーの手順を案内（画面の文言は 2026-11-29 に実画面で確認）／Irida＝「店で買える」と案内・オンラインストアは国内配送のみ（2026-11-27 実測）／外国語対応のスタッフは載せない。Irida の効能は書かない
+- 原文は `ja`。英語・繁体字は `ja` から訳す
+
 ## Conventions / DO NOT
 
 - **Do not introduce a chromatic accent color.** Cool grayscale only.

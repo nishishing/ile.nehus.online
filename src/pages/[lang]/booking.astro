@@ -1,0 +1,95 @@
+---
+/**
+ * 予約のしかた（ホットペッパービューティーの手順）。2026-11-29 オーナー決定「ホットペッパーの手順を案内」。
+ * 画面の文言（「空席確認・予約する」等）は 2026-11-29 に実際の予約画面で確かめたもの。画面が変わったら直す。
+ */
+import GlobalLayout from "~layouts/GlobalLayout.astro";
+import { brandLabel } from "~lib/brand";
+import { getSalons } from "~lib/content";
+import { readyLocalePaths, localePath, localeInfo, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+import { breadcrumbSchema, jsonLd } from "~lib/schema";
+
+export const getStaticPaths = readyLocalePaths;
+
+const locale = Astro.params.lang as GlobalLocale;
+const tx = t(locale);
+const b = tx.booking;
+const salons = await getSalons();
+const schemas = [
+  breadcrumbSchema([
+    { name: tx.nav.home, url: localePath(locale) },
+    { name: tx.nav.booking, url: localePath(locale, "/booking") },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: b.title,
+    inLanguage: localeInfo(locale).hreflang,
+    step: b.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.h, text: s.p })),
+  },
+];
+---
+
+<GlobalLayout locale={locale} sub="/booking" title={b.title} description={b.description} eyebrow={`— ${tx.nav.booking}`} heading={b.heading}>
+  <Fragment slot="head">
+    {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
+  </Fragment>
+
+  <section class="g-section">
+    <p>{b.lead}</p>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{b.stepsH}</h2>
+    <ol class="steps">
+      {b.steps.map((s) => (
+        <li class="g-card">
+          <h3 class="g-h3">{s.h}</h3>
+          <p>{s.p}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{b.tipsH}</h2>
+    <ul>
+      {b.tips.map((tip) => <li>{tip}</li>)}
+    </ul>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{b.salonsH}</h2>
+    <ul class="salons">
+      {salons.map((s) => (
+        <li class="g-card">
+          <h3 class="g-h3" set:html={brandLabel(s.name)} />
+          <p class="g-muted">{tx.salons.area[s.slug]?.area}</p>
+          {s.hotPepperUrl && (
+            <p><a href={s.hotPepperUrl} target="_blank" rel="noopener">{b.bookOn} ↗</a></p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+</GlobalLayout>
+
+<style>
+  .steps,
+  .salons {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 720px) {
+    .salons {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .steps p,
+  .salons p {
+    margin: 6px 0 0;
+  }
+</style>

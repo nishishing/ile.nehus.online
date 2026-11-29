@@ -44,7 +44,8 @@ for (const file of walk(DIST)) {
   const htmlTag = html.match(/<html[^>]*>/i)?.[0] ?? "";
   const lang = attr(htmlTag, "lang");
   if (!lang) err(page, "<html> has no lang attribute");
-  else if (!/^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(lang))
+  // language[-Script][-REGION]（例: zh-Hant-TW・2026-11-29 海外向けサイト）
+  else if (!/^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$/.test(lang))
     err(page, `<html lang="${lang}"> is not a valid BCP-47 tag`);
 
   // --- title ----------------------------------------------------------------
@@ -121,7 +122,7 @@ for (const file of walk(DIST)) {
     if (+m[1] > 0) err(page, `positive tabindex="${m[1]}" (disrupts tab order)`);
 
   // --- skip link (target must exist) ----------------------------------------
-  const skip = html.match(/<a[^>]*href="#([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?(?:skip|本文|コンテンツ|メイン)[\s\S]*?<\/a>/i);
+  const skip = html.match(/<a[^>]*href="#([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?(?:skip|本文|コンテンツ|メイン|跳到|본문|सामग्री)[\s\S]*?<\/a>/i);
   if (!skip) warn(page, "no skip link to main content");
   else if (!seen.has(skip[1]) && !new RegExp(`\\bid="${skip[1]}"`).test(html))
     err(page, `skip link target #${skip[1]} does not exist`);

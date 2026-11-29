@@ -1,0 +1,118 @@
+---
+/**
+ * Irida の買い方。2026-11-29 オーナー決定「店頭で買える、と案内」。
+ * 2026-11-27 実測: STORES（ileing.stores.jp）は海外発送なし（OVERSEAS「No International Shipping Service Available」）。
+ * 🔴 効能は書かない。商品の種類と仕上がりの名前（艶あり／艶なし）まで。価格は STORES の税込表示。
+ */
+import GlobalLayout from "~layouts/GlobalLayout.astro";
+import { site } from "~data/site";
+import { readyLocalePaths, localePath, localeInfo, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+import { breadcrumbSchema, jsonLd } from "~lib/schema";
+
+export const getStaticPaths = readyLocalePaths;
+
+const SHOP = "https://ileing.stores.jp";
+const locale = Astro.params.lang as GlobalLocale;
+const tx = t(locale);
+const ir = tx.irida;
+const schemas = [
+  breadcrumbSchema([
+    { name: tx.nav.home, url: localePath(locale) },
+    { name: tx.nav.irida, url: localePath(locale, "/irida") },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "Brand",
+    "@id": `${site.url}/irida#brand`,
+    name: "Irida",
+    url: `${site.url}${localePath(locale, "/irida")}`,
+    inLanguage: localeInfo(locale).hreflang,
+    parentOrganization: { "@id": `${site.url}/#organization` },
+    sameAs: [SHOP],
+  },
+];
+---
+
+<GlobalLayout locale={locale} sub="/irida" title={ir.title} description={ir.description} eyebrow="— Hair care by iLe" heading={ir.heading}>
+  <Fragment slot="head">
+    {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
+  </Fragment>
+
+  <section class="g-section">
+    <p>{ir.lead}</p>
+    <p>{ir.nameStory}</p>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{ir.buyH}</h2>
+    <div class="buy">
+      <div class="g-card">
+        <h3 class="g-h3">{ir.buySalonH}</h3>
+        <p>{ir.buySalon}</p>
+        <p><a href={localePath(locale, "/salons")}>{tx.nav.salons} →</a></p>
+      </div>
+      <div class="g-card">
+        <h3 class="g-h3">{ir.buyOnlineH}</h3>
+        <p>{ir.buyOnline}</p>
+        <p><a href={SHOP} target="_blank" rel="noopener">{ir.onlineLink} ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <h2 class="g-h2">{ir.lineupH}</h2>
+    <div class="table-wrap">
+      <table class="lineup">
+        <thead>
+          <tr><th scope="col">{ir.cols.name}</th><th scope="col">{ir.cols.kind}</th><th scope="col">{ir.cols.size}</th><th scope="col">{ir.cols.price}</th></tr>
+        </thead>
+        <tbody>
+          {ir.items.map((it) => (
+            <tr><th scope="row" lang="en">{it.name}</th><td>{it.kind}</td><td>{it.size}</td><td>{it.price}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="g-muted">{ir.lineupNote}</p>
+    <p>{ir.tip}</p>
+  </section>
+</GlobalLayout>
+
+<style>
+  .buy {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .buy {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .buy p {
+    margin: 6px 0 0;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .lineup {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+    font-size: 14px;
+  }
+  .lineup th,
+  .lineup td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+  }
+  .lineup thead th {
+    font-weight: 500;
+    color: var(--color-fg-muted);
+  }
+  .lineup tbody th {
+    font-weight: 500;
+  }
+</style>
