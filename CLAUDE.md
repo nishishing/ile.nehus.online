@@ -72,7 +72,7 @@ mostly **assets** (photos / logo / OGP) + microCMS.
     読める表現を書かない**。メーカー名・販売元は未確認のためサイトに書かない。
 - **Company**: 株式会社ing (ing inc.) — HQ in 東京都渋谷区神宮前
 - **Contact**: <ile.ing801@gmail.com>
-- **Instagram (brand)**: `ile.801` (https://instagram.com/ile.801)
+- **Instagram (brand)**: `ile.official` (https://www.instagram.com/ile.official/ ・2026-11-29 に ile.801 から改名)
 - **Domain**: `ile-hair-harajuku.com` (current Cloudflare staging:
   `https://ile.boku-244.workers.dev`)
 
@@ -366,7 +366,7 @@ the Workers Static Assets flow we actually used).
    should appear.
 
 ✅ **Done in the 2026-05-31 pass:** salon NAP / tel / hours / 年中無休,
-the 32-person roster, co-rep model, Instagram `ile.801`, Effect Bleach
+the 32-person roster, co-rep model, Instagram `ile.official`（旧 ile.801）, Effect Bleach
 section. `ROADMAP.md` tracks the week plan.
 
 ---
