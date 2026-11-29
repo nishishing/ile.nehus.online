@@ -11,7 +11,7 @@
 // 使い方:
 //   ENRICH_LIMIT=20 ANTHROPIC_API_KEY=… node scripts/enrich-post.mjs
 //   ENRICH_SLUGS=a,b ANTHROPIC_API_KEY=… node scripts/enrich-post.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
 
@@ -48,8 +48,12 @@ const schema = {
 };
 
 const store = JSON.parse(readFileSync(STORE, "utf8"));
+// 実在のページ = src/pages 直下の .astro（404 を除く）と、記事・店舗・スタッフの一覧
 const known = new Set([
-  "/effect-bleach", "/salons", "/stylists", "/menu", "/faq", "/story", "/balayage", "/on-color", "/hair-history",
+  ...readdirSync("src/pages")
+    .filter((f) => f.endsWith(".astro") && f !== "404.astro" && !f.startsWith("["))
+    .map((f) => (f === "index.astro" ? "/" : `/${f.replace(/\.astro$/, "")}`)),
+  "/salons", "/stylists", "/journal",
   ...store.map((p) => `/journal/${p.slug}`),
 ]);
 
