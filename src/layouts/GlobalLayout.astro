@@ -170,6 +170,11 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
     color: var(--color-fg-muted);
     font-size: 13px;
   }
+  /* デーヴァナーガリーは字間を空けると文字が分かれて読めない（2026-11-30） */
+  html:lang(hi) .g-hero__eyebrow,
+  html:lang(hi) .g-logo__line {
+    letter-spacing: 0;
+  }
 </style>
 
 <style>

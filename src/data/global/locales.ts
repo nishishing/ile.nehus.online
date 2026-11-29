@@ -28,9 +28,9 @@ export interface LocaleInfo {
 export const LOCALES: readonly LocaleInfo[] = [
   { code: "en", htmlLang: "en", hreflang: "en", ogLocale: "en_US", label: "English", ready: true, googleOk: true },
   { code: "zh-tw", htmlLang: "zh-Hant-TW", hreflang: "zh-TW", ogLocale: "zh_TW", label: "繁體中文", ready: true, googleOk: true },
-  { code: "ko", htmlLang: "ko", hreflang: "ko", ogLocale: "ko_KR", label: "한국어", ready: false, googleOk: true },
-  { code: "hi", htmlLang: "hi", hreflang: "hi", ogLocale: "hi_IN", label: "हिन्दी", ready: false, googleOk: true },
-  { code: "zh-cn", htmlLang: "zh-Hans-CN", hreflang: "zh-CN", ogLocale: "zh_CN", label: "简体中文", ready: false, googleOk: false },
+  { code: "ko", htmlLang: "ko", hreflang: "ko", ogLocale: "ko_KR", label: "한국어", ready: true, googleOk: true },
+  { code: "hi", htmlLang: "hi", hreflang: "hi", ogLocale: "hi_IN", label: "हिन्दी", ready: true, googleOk: true },
+  { code: "zh-cn", htmlLang: "zh-Hans-CN", hreflang: "zh-CN", ogLocale: "zh_CN", label: "简体中文", ready: true, googleOk: false },
   { code: "ja", htmlLang: "ja", hreflang: "ja", ogLocale: "ja_JP", label: "日本語", ready: true, googleOk: true },
 ];
 

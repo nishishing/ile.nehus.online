@@ -10,6 +10,7 @@
  * 🔴 英語・繁体字は日本語（ja）が原文。直すときは ja から直して訳し直す。
  */
 import type { GlobalLocale } from "./locales";
+import { ko, hi, zhCn } from "./text-more";
 
 export interface Step {
   h: string;
@@ -590,7 +591,7 @@ const ja: GlobalText = {
   },
 };
 
-const DICT: Partial<Record<GlobalLocale, GlobalText>> = { en, "zh-tw": zhTw, ja };
+const DICT: Partial<Record<GlobalLocale, GlobalText>> = { en, "zh-tw": zhTw, ko, hi, "zh-cn": zhCn, ja };
 
 export function t(locale: GlobalLocale): GlobalText {
   const d = DICT[locale];
