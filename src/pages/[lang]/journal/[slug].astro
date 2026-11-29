@@ -1,0 +1,91 @@
+---
+/** 記事（「日本の美容師から見た日本」）。訳がある言語だけページを作り、hreflang もその言語だけ。 */
+import GlobalLayout from "~layouts/GlobalLayout.astro";
+import { site } from "~data/site";
+import { READY_LOCALES, localePath, localeInfo, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+import { GLOBAL_ARTICLES } from "~data/global/articles";
+import { breadcrumbSchema, jsonLd } from "~lib/schema";
+
+export function getStaticPaths() {
+  return GLOBAL_ARTICLES.flatMap((a) =>
+    READY_LOCALES.filter((l) => a.i18n[l.code]).map((l) => ({
+      params: { lang: l.code, slug: a.slug },
+      props: { article: a },
+    })),
+  );
+}
+
+const { article } = Astro.props as { article: (typeof GLOBAL_ARTICLES)[number] };
+const locale = Astro.params.lang as GlobalLocale;
+const tx = t(locale);
+const body = article.i18n[locale]!;
+const available = READY_LOCALES.filter((l) => article.i18n[l.code]).map((l) => l.code);
+const others = READY_LOCALES.filter((l) => l.code !== locale && article.i18n[l.code]);
+const url = `${site.url}${localePath(locale, `/journal/${article.slug}`)}`;
+const schemas = [
+  breadcrumbSchema([
+    { name: tx.nav.home, url: localePath(locale) },
+    { name: tx.nav.journal, url: localePath(locale, "/journal") },
+    { name: body.title, url: localePath(locale, `/journal/${article.slug}`) },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: body.title,
+    description: body.description,
+    inLanguage: localeInfo(locale).hreflang,
+    datePublished: `${article.publishedAt}T09:00:00+09:00`,
+    mainEntityOfPage: url,
+    url,
+    author: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
+  },
+];
+---
+
+<GlobalLayout
+  locale={locale}
+  sub={`/journal/${article.slug}`}
+  title={body.title}
+  description={body.description}
+  eyebrow={`— ${tx.nav.journal}`}
+  heading={body.title}
+  ogType="article"
+  alternates={available}
+>
+  <Fragment slot="head">
+    {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
+  </Fragment>
+
+  <article>
+    <p class="g-muted g-section">{tx.journal.published}: <time datetime={article.publishedAt}>{article.publishedAt}</time></p>
+    <p class="lead">{body.lead}</p>
+    {body.sections.map((s) => (
+      <section class="g-section">
+        <h2 class="g-h2">{s.h}</h2>
+        {s.p.map((p) => <p>{p}</p>)}
+      </section>
+    ))}
+    <p class="g-section">
+      <a href={localePath(locale, "/booking")}>{tx.nav.booking} →</a>
+    </p>
+    {others.length > 0 && (
+      <p class="g-muted">
+        {tx.journal.otherLanguages}:{" "}
+        {others.map((l, i) => (
+          <>
+            {i > 0 && " / "}
+            <a href={localePath(l.code, `/journal/${article.slug}`)} hreflang={l.hreflang} lang={l.htmlLang}>{l.label}</a>
+          </>
+        ))}
+      </p>
+    )}
+  </article>
+</GlobalLayout>
+
+<style>
+  .lead {
+    font-size: 17px;
+  }
+</style>

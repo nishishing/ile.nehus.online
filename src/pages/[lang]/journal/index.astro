@@ -1,0 +1,49 @@
+---
+/** 記事一覧（その言語に訳がある記事だけ）。 */
+import GlobalLayout from "~layouts/GlobalLayout.astro";
+import { readyLocalePaths, localePath, type GlobalLocale } from "~data/global/locales";
+import { t } from "~data/global/text";
+import { articlesFor } from "~data/global/articles";
+import { breadcrumbSchema, jsonLd } from "~lib/schema";
+
+export const getStaticPaths = readyLocalePaths;
+
+const locale = Astro.params.lang as GlobalLocale;
+const tx = t(locale);
+const j = tx.journal;
+const posts = articlesFor(locale);
+const schema = breadcrumbSchema([
+  { name: tx.nav.home, url: localePath(locale) },
+  { name: tx.nav.journal, url: localePath(locale, "/journal") },
+]);
+---
+
+<GlobalLayout locale={locale} sub="/journal" title={j.title} description={j.description} eyebrow={`— ${j.lead}`} heading={j.heading}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
+  </Fragment>
+
+  <section class="g-section">
+    <ul class="posts">
+      {posts.map((a) => (
+        <li class="g-card">
+          <p class="g-muted"><time datetime={a.publishedAt}>{a.publishedAt}</time></p>
+          <h2 class="g-h3"><a href={localePath(locale, `/journal/${a.slug}`)}>{a.body.title}</a></h2>
+          <p>{a.body.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</GlobalLayout>
+
+<style>
+  .posts {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .posts p {
+    margin: 4px 0 0;
+  }
+</style>
