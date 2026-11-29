@@ -236,7 +236,10 @@ export function articleSchema(post: JournalPost) {
     datePublished: post.publishedAt,
     // 中身（本文・FAQ など）を直した日。無ければ公開日（2026-10-21）
     dateModified: post.updatedAt ?? post.publishedAt,
-    author: { "@id": `${site.url}/#organization` },
+    // 監修者のいる記事は本人を author にする（Instagram 等の sameAs を持つ Person と記事を結ぶ・2026-11-29）
+    author: {
+      "@id": post.supervisor === "founder" ? `${site.url}/#founder` : `${site.url}/#organization`,
+    },
     publisher: { "@id": `${site.url}/#organization` },
     inLanguage: "ja-JP",
     articleSection: post.categoryLabel,

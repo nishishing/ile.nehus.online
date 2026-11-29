@@ -8,6 +8,7 @@ import { getJournalPosts } from "~lib/content";
 import { onColorSlugs } from "~data/on-color-guide";
 import { balayageSlugs } from "~data/balayage-guide";
 import { hairHistorySlugs } from "~data/hair-history-guide";
+import { stylists } from "~data/stylists";
 import {
   articleSchema,
   breadcrumbSchema,
@@ -44,6 +45,10 @@ const related = allPosts
   .sort((a, b) => b.score - a.score || b.p.publishedAt.localeCompare(a.p.publishedAt))
   .slice(0, 3)
   .map((r) => r.p);
+
+// 監修欄（2026-11-29 オーナー承認）。紹介文は確定ファクト集 §3・§7 の範囲だけで書く
+const supervisor =
+  post.supervisor === "founder" ? stylists.find((s) => s.slug === "nishimura-ryo") : undefined;
 
 const description =
   post.summary ?? `${post.title}｜iLe Journal — ${post.publishedAtLabel}`;
@@ -97,6 +102,35 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
   )}
 
   <article class="journal-article">
+    {supervisor && (
+      <aside class="journal-supervisor" aria-label="この記事の監修">
+        {supervisor.portrait && (
+          <Picture
+            class="journal-supervisor__img"
+            src={supervisor.portrait.url}
+            width={supervisor.portrait.width}
+            height={supervisor.portrait.height}
+            alt={supervisor.nameJa ?? supervisor.name}
+            loading="lazy"
+          />
+        )}
+        <div>
+          <p class="journal-supervisor__label">監修</p>
+          <p class="journal-supervisor__name">
+            <a href={`/stylists/${supervisor.slug}`}>{supervisor.nameJa ?? supervisor.name}</a>
+            <span>iLe 共同代表</span>
+          </p>
+          <p class="journal-supervisor__bio">
+            iLe 創業者。バレイヤージュの第一人者で、独自のブリーチ技術「エフェクトブリーチ」の共同開発者。KAMI CHARISMA ヘアカラー部門で 2023〜2026アワードの4年連続受賞。
+          </p>
+          {supervisor.instagram && (
+            <p class="journal-supervisor__sns">
+              <a href={`https://www.instagram.com/${supervisor.instagram}/`} rel="noopener" target="_blank">Instagram @{supervisor.instagram}</a>
+            </p>
+          )}
+        </div>
+      </aside>
+    )}
     <Prose>
       {post.subtitle && <p class="lead">{post.subtitle}</p>}
       {post.summary && <p>{post.summary}</p>}
@@ -162,6 +196,54 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
     padding: 110px 32px 140px;
     position: relative;
     z-index: 1;
+  }
+  .journal-supervisor {
+    max-width: 720px;
+    margin: 0 auto 56px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .journal-supervisor :global(.journal-supervisor__img) {
+    flex: none;
+    width: 72px;
+    height: 90px;
+    object-fit: cover;
+  }
+  .journal-supervisor p {
+    margin: 0;
+  }
+  .journal-supervisor__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--color-fg-muted);
+  }
+  .journal-supervisor__name {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .journal-supervisor__name a {
+    color: inherit;
+  }
+  .journal-supervisor__name span {
+    margin-left: 10px;
+    font-size: 12px;
+    color: var(--color-fg-muted);
+  }
+  .journal-supervisor__bio {
+    margin-top: 6px !important;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--color-fg-muted);
+  }
+  .journal-supervisor__sns {
+    margin-top: 6px !important;
+    font-family: var(--font-mono);
+    font-size: 12px;
   }
   .journal-faq {
     max-width: 760px;
