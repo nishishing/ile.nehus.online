@@ -59,7 +59,9 @@ function check(post, a) {
   const md = a.body_markdown || "";
   if (/^\s*#[^#]/m.test(md)) return "top-level # heading";
   if (md.length < 1400) return `body too short (${md.length})`;
-  if (!/^\s*[^#\n]*\*\*[^*]+\*\*/.test(md)) return "first paragraph has no bold one-line answer";
+  // 見出しを除いた最初の段落に、太字の一文の答えがあること
+  const firstPara = md.split(/\n\s*\n/).map((b) => b.trim()).find((b) => b && !b.startsWith("#")) || "";
+  if (!/\*\*[^*]+\*\*/.test(firstPara)) return `first paragraph has no bold one-line answer: ${firstPara.slice(0, 80)}`;
   if (!Array.isArray(a.faq) || a.faq.length !== 4) return `faq must have 4 items (got ${a.faq?.length})`;
   for (const f of a.faq) {
     if (typeof f.question !== "string" || f.question.trim().length < 5) return "faq question too short";
@@ -118,7 +120,7 @@ for (const post of todo) {
           content:
             `次のコラム記事（HTML）を、Google の「AI による概要」や AI 検索が出典に選びやすい形に書き直してください。\n\n` +
             `【構成】body_markdown は ## / ### の見出しのみ（# は使わない）、本文1,600〜2,400字。\n` +
-            `①最初の段落の1文目で、題名の問いに一文で直接答える（**太字**。「〇〇は、〜です。」の定義の形）。\n` +
+            `①body_markdown は見出しではなく本文の段落から始める。その最初の段落の1文目で、題名の問いに一文で直接答え、その一文全体を **太字** で囲む（「〇〇は、〜です。」の定義の形）。\n` +
             `②「〜のメリット」「〜のポイント」など、要点を3つ前後の ### 小見出しで並べる節。\n` +
             `③近い技法・選択肢との違いを箇条書き（- **名前**: 説明）で比べる節（比べる相手があるときだけ）。\n` +
             `④頼み方・選び方・気をつけることなど、読者が次に取る行動の節。\n` +
