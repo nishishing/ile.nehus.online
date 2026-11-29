@@ -219,7 +219,8 @@ const post = {
   publishedAt,
   publishedAtLabel,
   summary: article.description.trim(),
-  body: marked.parse(article.body_markdown, { async: false }),
+  // 「**…。**続く文」は Markdown の決まりで太字にならず ** が残る（2026-11-29 実測 8本）。先に <strong> にする
+  body: marked.parse(article.body_markdown.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>"), { async: false }),
   topic: chosen.topic,
   keywords: article.keywords_used ?? chosen.keywords ?? [],
   faq: article.faq.map((f) => ({ question: f.question.trim(), answer: f.answer.trim() })),

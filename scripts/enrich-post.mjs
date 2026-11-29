@@ -146,7 +146,8 @@ for (const post of todo) {
       continue;
     }
     post.summary = a.description.trim();
-    post.body = marked.parse(a.body_markdown, { async: false });
+    // 「**…。**続く文」は Markdown の決まりで太字にならず ** が残る（2026-11-29 実測 8本）。先に <strong> にする
+    post.body = marked.parse(a.body_markdown.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>"), { async: false });
     post.faq = a.faq.map((f) => ({ question: f.question.trim(), answer: f.answer.trim() }));
     post.updatedAt = today;
     post.enrichedAt = today;
