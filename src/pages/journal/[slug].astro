@@ -46,9 +46,20 @@ const related = allPosts
   .slice(0, 3)
   .map((r) => r.p);
 
-// 監修欄（2026-11-29 オーナー承認）。紹介文は確定ファクト集 §3・§7 の範囲だけで書く
-const supervisor =
-  post.supervisor === "founder" ? stylists.find((s) => s.slug === "nishimura-ryo") : undefined;
+// 監修欄: コラムは全記事「酒井 元樹＋西村 涼」の連名（オーナー決定 2026-11-29）。
+// 紹介文は確定ファクト集 §3・§7 の範囲だけで書く
+const supervisorBios: Record<string, string> = {
+  "sakai-motoki":
+    "独自のブリーチ技術「エフェクトブリーチ」の共同開発者。薬剤設計に精通し、複雑な履歴の髪のブリーチを専門とする。KAMI CHARISMA ヘアカラー部門で 2025・2026アワード三つ色CCC。",
+  "nishimura-ryo":
+    "iLe 創業者。バレイヤージュの第一人者で、エフェクトブリーチの共同開発者。KAMI CHARISMA ヘアカラー部門で 2023〜2026アワードの4年連続受賞。",
+};
+const supervisors =
+  post.category === "column"
+    ? ["sakai-motoki", "nishimura-ryo"]
+        .map((slug) => stylists.find((s) => s.slug === slug))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s))
+    : [];
 
 const description =
   post.summary ?? `${post.title}｜iLe Journal — ${post.publishedAtLabel}`;
@@ -102,33 +113,35 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
   )}
 
   <article class="journal-article">
-    {supervisor && (
+    {supervisors.length > 0 && (
       <aside class="journal-supervisor" aria-label="この記事の監修">
-        {supervisor.portrait && (
-          <Picture
-            class="journal-supervisor__img"
-            src={supervisor.portrait.url}
-            width={supervisor.portrait.width}
-            height={supervisor.portrait.height}
-            alt={supervisor.nameJa ?? supervisor.name}
-            loading="lazy"
-          />
-        )}
-        <div>
-          <p class="journal-supervisor__label">監修</p>
-          <p class="journal-supervisor__name">
-            <a href={`/stylists/${supervisor.slug}`}>{supervisor.nameJa ?? supervisor.name}</a>
-            <span>iLe 共同代表</span>
-          </p>
-          <p class="journal-supervisor__bio">
-            iLe 創業者。バレイヤージュの第一人者で、独自のブリーチ技術「エフェクトブリーチ」の共同開発者。KAMI CHARISMA ヘアカラー部門で 2023〜2026アワードの4年連続受賞。
-          </p>
-          {supervisor.instagram && (
-            <p class="journal-supervisor__sns">
-              <a href={`https://www.instagram.com/${supervisor.instagram}/`} rel="noopener" target="_blank">Instagram @{supervisor.instagram}</a>
-            </p>
-          )}
-        </div>
+        <p class="journal-supervisor__label">監修</p>
+        {supervisors.map((sv) => (
+          <div class="journal-supervisor__person">
+            {sv.portrait && (
+              <Picture
+                class="journal-supervisor__img"
+                src={sv.portrait.url}
+                width={sv.portrait.width}
+                height={sv.portrait.height}
+                alt={sv.nameJa ?? sv.name}
+                loading="lazy"
+              />
+            )}
+            <div>
+              <p class="journal-supervisor__name">
+                <a href={`/stylists/${sv.slug}`}>{sv.nameJa ?? sv.name}</a>
+                <span>iLe 共同代表</span>
+              </p>
+              <p class="journal-supervisor__bio">{supervisorBios[sv.slug]}</p>
+              {sv.instagram && (
+                <p class="journal-supervisor__sns">
+                  <a href={`https://www.instagram.com/${sv.instagram}/`} rel="noopener" target="_blank">Instagram @{sv.instagram}</a>
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
       </aside>
     )}
     <Prose>
@@ -200,12 +213,15 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
   .journal-supervisor {
     max-width: 720px;
     margin: 0 auto 56px;
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .journal-supervisor__person {
     display: flex;
     gap: 20px;
     align-items: flex-start;
-    padding: 20px 0;
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
+    margin-top: 14px;
   }
   .journal-supervisor :global(.journal-supervisor__img) {
     flex: none;
