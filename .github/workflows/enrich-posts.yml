@@ -1,0 +1,81 @@
+name: Enrich posts
+
+# 既存のコラムの本文を「AI による概要」向けの形に書き足す（2026-11-29 オーナー依頼「ぜんぶでやってほしい」）。手動実行だけ。
+# 🔴 main には直接入れない。build と validate を通ったら PR を作り、オーナーが下書きを見てからマージする。
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "何本書き足すか（scripts/enrich-order.json の順・済みは飛ばす）"
+        required: false
+        type: string
+        default: "20"
+      slugs:
+        description: "slug を直接指定（カンマ区切り。指定すると limit と順番は使わない）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-blog # 自動ブログと同時に blog-generated.json を書かない
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Enrich
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ENRICH_LIMIT: ${{ inputs.limit }}
+          ENRICH_SLUGS: ${{ inputs.slugs }}
+        run: node scripts/enrich-post.mjs | tee enrich.log
+
+      - name: Build
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: https://ile-hair-harajuku.com
+
+      - name: Validate
+        run: npm run validate
+
+      - name: Open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/blog-generated.json; then
+            echo "変化なし"
+            exit 0
+          fi
+          branch="enrich/${{ github.run_id }}"
+          git config user.name "ile-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/data/blog-generated.json
+          git commit -m "content(blog): 既存記事を AI による概要向けに書き足し（enrich-post）"
+          git push origin "$branch"
+          {
+            echo "既存のコラムを「AI による概要」向けの形に書き足した下書き（enrich-post・run ${{ github.run_id }}）。"
+            echo
+            echo "🔴 オーナーが中身を見てからマージする。"
+            echo
+            echo '```'
+            grep '^enrich-post:' -A100 enrich.log | head -80
+            echo '```'
+          } > pr-body.md
+          gh pr create --draft --base main --head "$branch" \
+            --title "既存記事を AI による概要向けに書き足し（run ${{ github.run_id }}）" --body-file pr-body.md

@@ -83,6 +83,8 @@ export interface JournalPost {
   keywords?: readonly string[];
   /** 記事の最後の「よくある質問」（2026-10-20〜）。FAQPage の構造化データにもなる */
   faq?: readonly { question: string; answer: string }[];
+  /** scripts/enrich-post.mjs で「AI による概要」向けに書き足した日（2026-11-29〜）。済みの記事を飛ばすのに使う */
+  enrichedAt?: string;
 }
 
 export interface FaqItem {
