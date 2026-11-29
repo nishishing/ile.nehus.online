@@ -24,7 +24,7 @@ export interface GlobalArticle {
 export const GLOBAL_ARTICLES: readonly GlobalArticle[] = [
   {
     slug: "first-salon-visit-in-japan",
-    publishedAt: "2026-12-01",
+    publishedAt: "2026-11-30",
     i18n: {
       ja: {
         title: "日本で初めて美容室に行く前に知っておくこと",
