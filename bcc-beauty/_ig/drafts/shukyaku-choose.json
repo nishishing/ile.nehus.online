@@ -1,0 +1,84 @@
+{
+  "sid": "shukyaku-choose",
+  "service": "集客のサービス",
+  "category": "集客",
+  "categoryEn": "Marketing",
+  "title": "集客、\nどれを選ぶ？",
+  "lead": "BCCの集客サービス10個を、目的別に整理しました",
+  "slides": [
+    {
+      "type": "cover"
+    },
+    {
+      "type": "list",
+      "label": "まず決めること",
+      "heading": "どこでお客様を\n増やしたい？",
+      "items": [
+        "HOT PEPPERを伸ばしたい",
+        "Instagramを伸ばしたい",
+        "TikTokで新しいお客様に届けたい"
+      ]
+    },
+    {
+      "type": "point",
+      "label": "HOT PEPPER",
+      "heading": "任せるか、作り込むか、学ぶか",
+      "body": "更新をまるごと任せるならStyleManager、投稿の作業を減らすならスタイルポスト。掲載の中身を作り込むならTETE LAB、自分で回せるように学ぶなら集客マニア・ONE's。"
+    },
+    {
+      "type": "point",
+      "label": "Instagram",
+      "heading": "データで伸ばすか、教わるか",
+      "body": "自分で投稿して、伸びている型をデータで見ながら直すならMISEBA。プロに設計から教わりながら伸ばすならInstagramコンサル・美容師塾。"
+    },
+    {
+      "type": "point",
+      "label": "TikTok",
+      "heading": "任せて、新しい層に届ける",
+      "body": "運用を任せるならフリード、集客と採用の両方に効かせたいならギータ。どちらも美容室向けのTikTok運用です。"
+    },
+    {
+      "type": "choose",
+      "label": "迷ったら",
+      "heading": "使える時間で選べます",
+      "pairs": [
+        {
+          "when": "手を動かす時間がない",
+          "pick": "任せる（StyleManager・フリード）"
+        },
+        {
+          "when": "自分でできるようになりたい",
+          "pick": "学ぶ（集客マニア・ONE's・美容師塾）"
+        },
+        {
+          "when": "数字を見て自分で直したい",
+          "pick": "MISEBA"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "集客のサービスを見る",
+      "note": "BCC は美容室オーナー向けに、経営まわりのサービスをまとめています",
+      "steps": [
+        "プロフィールのリンクから **BCC の公式LINE** へ",
+        "登録すると **サービス一覧** が見られます",
+        "**集客** を開くと **10のサービス** が並んでいます"
+      ]
+    }
+  ],
+  "caption": "「集客をなんとかしたい」と思っても、HOT PEPPER、Instagram、TikTok、コンサルにツール。選択肢が多すぎて、どこから手をつければいいか迷いませんか。\n\nBCCには、集客のサービスが10あります。まずは「どこでお客様を増やしたいか」で分けると選びやすくなります。\n\nHOT PEPPERなら、更新を任せるStyleManager、作業を減らすスタイルポスト、中身を作り込むTETE LAB、学んで自走する集客マニア・ONE's。\nInstagramなら、データで伸ばすMISEBA、教わりながら伸ばすInstagramコンサル・美容師塾。\nTikTokなら、運用を任せるフリード、採用にも効かせるギータ。\n\n迷ったら「使える時間」で選ぶのもひとつです。\n\n▼ 見に行く\nプロフィールのリンク → BCC の公式LINE → サービス一覧「集客」\n質問はBCCのオープンチャットでも受け付けています。",
+  "hashtags": [
+    "#美容室経営",
+    "#美容室オーナー",
+    "#美容室集客",
+    "#サロン集客",
+    "#ホットペッパービューティー",
+    "#インスタ集客",
+    "#TikTok集客",
+    "#美容師",
+    "#BCC"
+  ],
+  "threads_topic": "美容室経営",
+  "threads_caption": "集客、どれを選べばいいか迷っていませんか？\n\nまず「どこでお客様を増やしたいか」で分けると選びやすくなります。\n\n・HOT PEPPER：任せるならStyleManager、作業を減らすならスタイルポスト、作り込むならTETE LAB、学ぶなら集客マニア・ONE's\n・Instagram：データで伸ばすならMISEBA、教わるならInstagramコンサル・美容師塾\n・TikTok：任せるならフリード、採用にも効かせるならギータ\n\nBCCでは、この10の集客サービスを公式LINEのサービス一覧「集客」にまとめています。\nhttps://drive-blue.online/test/"
+}
