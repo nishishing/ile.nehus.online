@@ -5,6 +5,8 @@ import { brandLabel } from "~lib/brand";
 import Prose from "~components/Prose.astro";
 import Picture from "~components/Picture.astro";
 import { getJournalPosts } from "~lib/content";
+import { READY_LOCALES } from "~data/global/locales";
+import { site } from "~data/site";
 import { onColorSlugs } from "~data/on-color-guide";
 import { balayageSlugs } from "~data/balayage-guide";
 import { hairHistorySlugs } from "~data/hair-history-guide";
@@ -72,6 +74,13 @@ const pageSchemas = [
     { name: post.title, url: `/journal/${post.slug}` },
   ]),
 ];
+// 海外向けの訳（src/data/global/articles/<slug>.<locale>.json）がある記事だけ、hreflang の組を出す（2026-11-30）。
+// 組の日本語側はこの /journal/<slug>（/ja/journal は作らない・海外サイト担当と合意）。訳がある言語だけを出す（返し合わない組は Google に無視される）。
+const translationFiles = import.meta.glob("../../data/global/articles/*.json");
+const translatedLocales = READY_LOCALES.filter(
+  (l) => l.code !== "ja" && `../../data/global/articles/${post.slug}.${l.code}.json` in translationFiles,
+);
+const xDefaultLocale = translatedLocales.find((l) => l.code === "en") ?? translatedLocales[0];
 // 記事の「よくある質問」を FAQPage としても出す（2026-10-20）
 const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.faq])] : pageSchemas;
 ---
@@ -83,6 +92,15 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
   ogImage={post.ogImage?.url ?? post.eyecatch?.url}
 >
   <Fragment slot="head">
+    {xDefaultLocale && (
+      <>
+        <link rel="alternate" hreflang="ja" href={`${site.url}/journal/${post.slug}`} />
+        {translatedLocales.map((l) => (
+          <link rel="alternate" hreflang={l.hreflang} href={`${site.url}/${l.code}/journal/${post.slug}`} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={`${site.url}/${xDefaultLocale.code}/journal/${post.slug}`} />
+      </>
+    )}
     {allSchemas.map((schema) => (
       <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
     ))}
