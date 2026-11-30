@@ -316,7 +316,32 @@ function loadJsonArticles(): GlobalArticle[] {
   return [...bySlug.values()];
 }
 
+/**
+ * サイトで使わない言い方（オーナー決定 2026-10-14「10段階の診断」「ミリ単位の調整」「パーソナル減力」）。
+ * ファクト集 §3 には残っているが、サイトには書かない。各言語の言い換えも含めて、見つけたらビルドを止める。
+ * 2026-11-30 に #215 で3言語に入ったまま本番に出た（生成の検査も言い回しの確認もすり抜けた）ため、ここで止める。
+ */
+const BANNED: readonly RegExp[] = [
+  /減力|감력|personal\s*(lift|reduction)|個人化減力|个性化减力/i,
+  /10\s*段階|10\s*단계|10\s*(個)?(等級|階段|级|級)|\b(10|ten)[-\s]?(level|step|stage|grade)s?\b/i,
+  /ミリ単位|밀리\s*단위|毫米|millimet(er|re)[-\s]?(level|precision)/i,
+];
+
+function checkBanned(all: readonly GlobalArticle[]) {
+  for (const a of all) {
+    for (const [code, body] of Object.entries(a.i18n)) {
+      if (!body) continue;
+      const text = JSON.stringify(body);
+      for (const re of BANNED) {
+        const m = text.match(re);
+        if (m) throw new Error(`global article ${a.slug}.${code}: banned phrase "${m[0]}" (owner decision 2026-10-14)`);
+      }
+    }
+  }
+}
+
 export const GLOBAL_ARTICLES: readonly GlobalArticle[] = [...NATIVE_ARTICLES, ...loadJsonArticles()];
+checkBanned(GLOBAL_ARTICLES);
 
 /** その言語の記事の URL（日本語コラム元の記事の ja は /journal/<slug>） */
 export function articlePath(a: GlobalArticle, code: GlobalLocale): string {
