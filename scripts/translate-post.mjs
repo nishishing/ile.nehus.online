@@ -28,7 +28,11 @@ const LANG = {
 
 // 🔴 使わない言い方（オーナー決定 2026-10-14・2026-08-05）。訳の各言語の言い方も入れる（2026-11-30 #215 で入れてしまった反省）
 const banned =
-  /開発元|10段階|ミリ単位|パーソナル減力|減力|10[- ]?(level|step|grade)|10\s*個?等級|10\s*단계|감력|personal reduction|個人化|peroxide|雙氧乳|과산화수소|manufacturer|製造商|제조사|開發者|개발자|developer of|developed by/i;
+  /開発元|10段階|ミリ単位|パーソナル減力|減力|10[- ]?(level|step|grade)|10\s*個?等級|10\s*단계|감력|personal reduction|personal lift|個人化|manufacturer|製造商|제조사|開發者|개발자|developer of|developed by/i;
+// 過酸化水素（オキシ）の話そのものはブリーチの一般知識なので止めない。止めるのは「濃度を（細かく）調整する」という iLe のやり方の言い方だけ
+// （2026-11-30 1回目の run 46435814564 で語そのものを止めて 23/27 が落ちた）
+const oxyAdjust =
+  /(adjust|fine-?tun|calibrat|vary|varie|tailor)\w*[^.!?]{0,30}(concentration|strength|percentage)[^.!?]{0,20}(peroxide|developer)|(adjust|fine-?tun|calibrat|vary|varie|tailor)\w*[^.!?]{0,60}(peroxide|developer)[^.!?]{0,30}(concentration|strength|percentage)|(peroxide|developer)[^.!?]{0,20}(concentration|strength)[^.!?]{0,40}(adjust|fine-?tun|calibrat|tailor)|調整[^。]{0,20}(雙氧乳|過氧化氫)[^。]{0,10}(濃度|強度)|(雙氧乳|過氧化氫)[^。]{0,10}(濃度|強度)[^。]{0,20}調整|(산화제|과산화수소)[^.]{0,20}(농도|세기)[^.]{0,20}(조절|조정)/i;
 // 表記は Effect Bleach だけ（大文字小文字を区別して見る）
 const badSpelling = /EffectBleach|Effect bleach|effect Bleach|EFFECT BLEACH/;
 // 比べる言い方・言い切り（根拠が無い）
@@ -78,6 +82,7 @@ function check(post, a) {
   const all = [a.title, a.description, a.lead, ...a.sections.flatMap((s) => [s.h, ...s.p]), ...a.faq.flatMap((f) => [f.q, f.a])].join("\n");
   let m;
   if ((m = all.match(banned))) return `banned expression: ${m[0]}`;
+  if ((m = all.match(oxyAdjust))) return `oxy-concentration adjusting (owner decision 2026-10-14): ${m[0].slice(0, 60)}`;
   if ((m = all.match(badSpelling))) return `spelling: ${m[0]}`;
   if ((m = all.match(hype))) return `hype/comparative: ${m[0]}`;
   if ((m = all.match(moneyTime))) return `money/time: ${m[0]}`;
@@ -150,6 +155,7 @@ for (const slug of SLUGS) {
       continue;
     }
     const example = readFileSync(join(DIR, `${EXAMPLE_SLUG}.${loc}.json`), "utf8");
+    for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const res = await client.messages.create({
         model: MODEL,
@@ -177,8 +183,12 @@ for (const slug of SLUGS) {
       const a = JSON.parse(res.content.find((b) => b.type === "text")?.text ?? "");
       const err = check(post, a);
       if (err) {
+        if (attempt < 2) {
+          console.log(`translate-post: retry ${slug}.${loc} (${err})`);
+          continue;
+        }
         skipped.push(`${slug}.${loc}: ${err}`);
-        continue;
+        break;
       }
       const doc = {
         sourceSlug: slug,
@@ -192,8 +202,11 @@ for (const slug of SLUGS) {
       writeFileSync(out, JSON.stringify(doc, null, 2) + "\n");
       ok += 1;
       console.log(`translate-post: ✓ ${slug}.${loc}`);
+      break;
     } catch (e) {
+      if (attempt < 2) continue;
       skipped.push(`${slug}.${loc}: ${String(e).slice(0, 160)}`);
+    }
     }
   }
 }
