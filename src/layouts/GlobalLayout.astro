@@ -20,9 +20,12 @@ interface Props {
   ogType?: "website" | "article";
   /** このページがある言語（省略時は公開している全言語） */
   alternates?: GlobalLocale[];
+  /** 言語版の URL が localePath(言語, sub) と違うとき（例: 日本語コラム元の記事の ja は /journal/<slug>） */
+  altHrefs?: Partial<Record<GlobalLocale, string>>;
 }
 
-const { locale, sub, title, description, eyebrow, heading, ogType = "website", alternates } = Astro.props;
+const { locale, sub, title, description, eyebrow, heading, ogType = "website", alternates, altHrefs } = Astro.props;
+const hrefOf = (code: GlobalLocale) => altHrefs?.[code] ?? localePath(code, sub);
 const info = localeInfo(locale);
 const tx = t(locale);
 const langs = READY_LOCALES.filter((l) => !alternates || alternates.includes(l.code));
@@ -53,9 +56,9 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
       googleFonts={info.googleOk}
     />
     {langs.map((l) => (
-      <link rel="alternate" hreflang={l.hreflang} href={`${site.url}${localePath(l.code, sub)}`} />
+      <link rel="alternate" hreflang={l.hreflang} href={`${site.url}${hrefOf(l.code)}`} />
     ))}
-    {xDefault && <link rel="alternate" hreflang="x-default" href={`${site.url}${localePath(xDefault.code, sub)}`} />}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={`${site.url}${hrefOf(xDefault.code)}`} />}
     <slot name="head" />
     {cfBeaconToken && (
       <script
@@ -83,7 +86,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
                   <span aria-current="true" lang={l.htmlLang}>{l.label}</span>
                 ) : (
                   <a
-                    href={localePath(l.code, langs.some((x) => x.code === l.code) ? sub : "")}
+                    href={langs.some((x) => x.code === l.code) ? hrefOf(l.code) : localePath(l.code)}
                     hreflang={l.hreflang}
                     lang={l.htmlLang}
                   >
