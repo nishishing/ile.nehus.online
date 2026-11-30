@@ -6,22 +6,30 @@
  * 🔴 商品名と効能は書かない（薬機法）。
  * 言語がそろっていない記事は、その言語のページを作らない（i18n に無い言語は出さない）。
  */
-import type { GlobalLocale } from "./locales";
+import { LOCALES, READY_LOCALES, localePath, type GlobalLocale } from "./locales";
 
 export interface ArticleBody {
   title: string;
   description: string;
   lead: string;
   sections: { h: string; p: string[] }[];
+  /** よくある質問（あれば記事の末尾に出し、FAQPage の構造化データにも入れる） */
+  faq?: { q: string; a: string }[];
 }
 
 export interface GlobalArticle {
   slug: string;
   publishedAt: string; // YYYY-MM-DD (JST)
+  updatedAt?: string; // YYYY-MM-DD (JST)
+  /**
+   * 日本語コラム（/journal/<sourceSlug>）を元にした記事（2026-11-30 オーナー OK）。
+   * この記事の日本語版は /ja/journal ではなく /journal/<sourceSlug>（重複を作らない・決定ログ 428b15ad-990a-8160-889e-c76da02ecbb0）。
+   */
+  sourceSlug?: string;
   i18n: Partial<Record<GlobalLocale, ArticleBody>>;
 }
 
-export const GLOBAL_ARTICLES: readonly GlobalArticle[] = [
+const NATIVE_ARTICLES: readonly GlobalArticle[] = [
   {
     slug: "first-salon-visit-in-japan",
     publishedAt: "2026-11-30",
@@ -253,6 +261,73 @@ export const GLOBAL_ARTICLES: readonly GlobalArticle[] = [
     },
   },
 ];
+
+/**
+ * 日本語コラムを元にした記事は JSON で置く（iLe HP担当が生成・検査して出す）。
+ *   src/data/global/articles/<slug>.<locale>.json
+ *   { "sourceSlug": "<slug>", "publishedAt": "YYYY-MM-DD", "updatedAt"?: "YYYY-MM-DD",
+ *     "title", "description", "lead", "sections": [{ "h", "p": [] }], "faq"?: [{ "q", "a" }] }
+ * - <slug> は元の日本語コラムと同じ（/en/journal/<slug> ⇔ /journal/<slug>）
+ * - ja は置かない（日本語版は /journal/<slug>）
+ * - 形が違えばビルドを止める（壊れたまま出さない）
+ */
+const files = import.meta.glob<Record<string, unknown>>("./articles/*.json", { eager: true, import: "default" });
+
+const isStr = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function loadJsonArticles(): GlobalArticle[] {
+  const bySlug = new Map<string, GlobalArticle>();
+  for (const [path, raw] of Object.entries(files)) {
+    const name = path.split("/").pop()!.replace(/\.json$/, "");
+    const dot = name.lastIndexOf(".");
+    const slug = name.slice(0, dot);
+    const locale = name.slice(dot + 1) as GlobalLocale;
+    const bad = (why: string) => new Error(`global article ${path}: ${why}`);
+    if (dot <= 0) throw bad("file name must be <slug>.<locale>.json");
+    if (!LOCALES.some((l) => l.code === locale)) throw bad(`unknown locale "${locale}"`);
+    if (locale === "ja") throw bad("ja is /journal/<slug>; do not add a ja file");
+    const d = raw as Record<string, unknown>;
+    if (d.sourceSlug !== slug) throw bad(`sourceSlug must equal "${slug}"`);
+    if (!isStr(d.publishedAt) || !DATE.test(d.publishedAt)) throw bad("publishedAt must be YYYY-MM-DD");
+    if (d.updatedAt !== undefined && (!isStr(d.updatedAt) || !DATE.test(d.updatedAt))) throw bad("updatedAt must be YYYY-MM-DD");
+    for (const k of ["title", "description", "lead"]) if (!isStr(d[k])) throw bad(`${k} is empty`);
+    const sections = d.sections as { h?: unknown; p?: unknown }[];
+    if (!Array.isArray(sections) || sections.length === 0) throw bad("sections is empty");
+    for (const sec of sections) {
+      if (!isStr(sec.h) || !Array.isArray(sec.p) || sec.p.length === 0 || !sec.p.every(isStr)) throw bad("each section needs h and p[]");
+    }
+    const faq = d.faq as { q?: unknown; a?: unknown }[] | undefined;
+    if (faq !== undefined && (!Array.isArray(faq) || !faq.every((f) => isStr(f.q) && isStr(f.a)))) throw bad("faq needs q and a");
+
+    const a = bySlug.get(slug) ?? { slug, sourceSlug: slug, publishedAt: d.publishedAt, i18n: {} };
+    if (a.publishedAt !== d.publishedAt) throw bad("publishedAt differs between languages");
+    if (isStr(d.updatedAt) && (!a.updatedAt || d.updatedAt > a.updatedAt)) a.updatedAt = d.updatedAt;
+    a.i18n[locale] = {
+      title: d.title as string,
+      description: d.description as string,
+      lead: d.lead as string,
+      sections: sections as ArticleBody["sections"],
+      faq: faq as ArticleBody["faq"],
+    };
+    bySlug.set(slug, a);
+  }
+  for (const n of NATIVE_ARTICLES) if (bySlug.has(n.slug)) throw new Error(`global article slug "${n.slug}" is used twice`);
+  return [...bySlug.values()];
+}
+
+export const GLOBAL_ARTICLES: readonly GlobalArticle[] = [...NATIVE_ARTICLES, ...loadJsonArticles()];
+
+/** その言語の記事の URL（日本語コラム元の記事の ja は /journal/<slug>） */
+export function articlePath(a: GlobalArticle, code: GlobalLocale): string {
+  if (code === "ja" && a.sourceSlug) return `/journal/${a.sourceSlug}`;
+  return localePath(code, `/journal/${a.slug}`);
+}
+
+/** この記事が読める言語（公開中の言語のうち） */
+export function articleLocales(a: GlobalArticle): GlobalLocale[] {
+  return READY_LOCALES.filter((l) => a.i18n[l.code] || (l.code === "ja" && a.sourceSlug)).map((l) => l.code);
+}
 
 export function articlesFor(locale: GlobalLocale) {
   return GLOBAL_ARTICLES.filter((a) => a.i18n[locale])

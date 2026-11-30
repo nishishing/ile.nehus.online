@@ -4,10 +4,16 @@ import GlobalLayout from "~layouts/GlobalLayout.astro";
 import { site } from "~data/site";
 import { READY_LOCALES, localePath, localeInfo, type GlobalLocale } from "~data/global/locales";
 import { t } from "~data/global/text";
-import { GLOBAL_ARTICLES } from "~data/global/articles";
-import { breadcrumbSchema, jsonLd } from "~lib/schema";
+import { GLOBAL_ARTICLES, articleLocales, articlePath } from "~data/global/articles";
+import { breadcrumbSchema, faqPageSchema, jsonLd } from "~lib/schema";
+import { getJournalPosts } from "~lib/content";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  // 日本語コラム元の記事は、元の記事が無ければビルドを止める（hreflang の組が切れるため）
+  const jaSlugs = new Set((await getJournalPosts()).map((p) => p.slug));
+  for (const a of GLOBAL_ARTICLES) {
+    if (a.sourceSlug && !jaSlugs.has(a.sourceSlug)) throw new Error(`global article: /journal/${a.sourceSlug} does not exist`);
+  }
   return GLOBAL_ARTICLES.flatMap((a) =>
     READY_LOCALES.filter((l) => a.i18n[l.code]).map((l) => ({
       params: { lang: l.code, slug: a.slug },
@@ -20,8 +26,10 @@ const { article } = Astro.props as { article: (typeof GLOBAL_ARTICLES)[number] }
 const locale = Astro.params.lang as GlobalLocale;
 const tx = t(locale);
 const body = article.i18n[locale]!;
-const available = READY_LOCALES.filter((l) => article.i18n[l.code]).map((l) => l.code);
-const others = READY_LOCALES.filter((l) => l.code !== locale && article.i18n[l.code]);
+const available = articleLocales(article);
+const others = READY_LOCALES.filter((l) => l.code !== locale && available.includes(l.code));
+const altHrefs = Object.fromEntries(available.map((c) => [c, articlePath(article, c)]));
+const sourceUrl = article.sourceSlug ? `${site.url}/journal/${article.sourceSlug}` : undefined;
 const url = `${site.url}${localePath(locale, `/journal/${article.slug}`)}`;
 const schemas = [
   breadcrumbSchema([
@@ -36,11 +44,17 @@ const schemas = [
     description: body.description,
     inLanguage: localeInfo(locale).hreflang,
     datePublished: `${article.publishedAt}T09:00:00+09:00`,
+    dateModified: `${article.updatedAt ?? article.publishedAt}T09:00:00+09:00`,
     mainEntityOfPage: url,
     url,
-    author: { "@id": `${site.url}/#organization` },
+    // 日本語コラム元の記事は、元の記事と同じ監修の連名（オーナー決定 2026-11-29）＋元の記事を isBasedOn で結ぶ
+    author: sourceUrl
+      ? [{ "@id": `${site.url}/#rep-sakai` }, { "@id": `${site.url}/#founder` }]
+      : { "@id": `${site.url}/#organization` },
+    ...(sourceUrl ? { isBasedOn: sourceUrl } : {}),
     publisher: { "@id": `${site.url}/#organization` },
   },
+  ...(body.faq?.length ? [faqPageSchema(body.faq.map((f) => ({ question: f.q, answer: f.a })))] : []),
 ];
 ---
 
@@ -53,6 +67,7 @@ const schemas = [
   heading={body.title}
   ogType="article"
   alternates={available}
+  altHrefs={altHrefs}
 >
   <Fragment slot="head">
     {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
@@ -67,8 +82,25 @@ const schemas = [
         {s.p.map((p) => <p>{p}</p>)}
       </section>
     ))}
+    {body.faq?.length ? (
+      <section class="g-section">
+        <h2 class="g-h2">{tx.nav.faq}</h2>
+        {body.faq.map((f) => (
+          <div class="faq">
+            <h3 class="g-h3">{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </section>
+    ) : null}
     <p class="g-section">
       <a href={localePath(locale, "/booking")}>{tx.nav.booking} →</a>
+      {article.sourceSlug && (
+        <>
+          <br />
+          <a href={localePath(locale, "/irida")}>{tx.nav.irida} →</a>
+        </>
+      )}
     </p>
     {others.length > 0 && (
       <p class="g-muted">
@@ -76,7 +108,7 @@ const schemas = [
         {others.map((l, i) => (
           <>
             {i > 0 && " / "}
-            <a href={localePath(l.code, `/journal/${article.slug}`)} hreflang={l.hreflang} lang={l.htmlLang}>{l.label}</a>
+            <a href={articlePath(article, l.code)} hreflang={l.hreflang} lang={l.htmlLang}>{l.label}</a>
           </>
         ))}
       </p>
@@ -87,5 +119,8 @@ const schemas = [
 <style>
   .lead {
     font-size: 17px;
+  }
+  .faq + .faq {
+    margin-top: 20px;
   }
 </style>
