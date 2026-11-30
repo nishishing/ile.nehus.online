@@ -7,4 +7,5 @@
 - 形: `{ "sourceSlug", "publishedAt": "YYYY-MM-DD", "updatedAt"?, "title", "description", "lead", "sections": [{ "h", "p": [] }], "faq"?: [{ "q", "a" }] }`
 - 形が違うとビルドが止まる（`src/data/global/articles.ts` の `loadJsonArticles`）
 - 🔴 事実は確定ファクト集だけ・料金と時間は書かない・商品の効能は書かない（薬機法）
+- 🔴 「10段階の診断」「ミリ単位の調整」「パーソナル減力」とその訳は書かない（「オキシの濃度を細かく調整」も同じ扱い）（オーナー決定 2026-10-14）。見つけるとビルドが止まる（`BANNED`）
 - AI による概要（AI Overview）に引用されやすいよう、各見出しの最初の段落で問いに先に答える（オーナー 11/30「海外のGoogle Overviewも、うちの情報が取っていきましょう！」）
