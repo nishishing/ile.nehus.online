@@ -36,7 +36,8 @@ const oxyAdjust =
 // 表記は Effect Bleach だけ（大文字小文字を区別して見る）
 const badSpelling = /EffectBleach|Effect bleach|effect Bleach|EFFECT BLEACH/;
 // 比べる言い方・言い切り（根拠が無い）
-const hype = /\b(best|No\.?\s?1|#1|number one|guarantee[ds]?|100%)\b|最好的|最強|第一名|保證|최고의|1위|보장/i;
+// 「best」単独は「what works best」など普通の言い方で出るので、店・人・技術を比べる形だけ止める（2026-11-30 run 46439587779）
+const hype = /\b(the best (hair )?(salon|colou?rist|stylist|bleach|technique|method)s?|best (hair )?salons?|No\.?\s?1|#1|number one|guarantee[ds]?|100%)\b|最好的|最強|第一名|保證|최고의|1위|보장/i;
 // 金額・時間
 const moneyTime =
   /(¥|\$|NT\$|円|yen|원(?=\s|[.,)]|$)|[0-9]+\s*(minutes?|mins?|hours?|hrs?|分鐘|小時|분|시간))/i;
