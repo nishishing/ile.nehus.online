@@ -25,7 +25,7 @@ export const stylists: readonly Stylist[] = [
     position: "共同代表",
     profile:
       "バレイヤージュ第一人者。圧倒的なデザインセンスと緻密な塗り分けにより、立体感と透け感を両立させるスペシャリスト。",
-    specialties: ["ブリーチ", "ハイトーン", "メンズ"],
+    specialties: ["バレイヤージュ", "ブリーチ", "ハイトーン", "メンズ"],
     instagram: "nishishing",
     portrait: { url: "/staff/nishimura-ryo.jpg", width: 600, height: 750 },
   },
