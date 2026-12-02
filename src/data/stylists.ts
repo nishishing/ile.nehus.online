@@ -83,7 +83,7 @@ export const stylists: readonly Stylist[] = [
   {
     slug: "kosaka-ryuta",
     name: "Kosaka Ryuta",
-    nameJa: "小坂 龍太",
+    nameJa: "コサカ リュータ", // オーナー決定 2026-12-03（KAMI CHARISMA の登録名と同じ）
     salonSlug: "harajuku-a",
     position: "スタイリスト",
     instagram: "kosakanaction",

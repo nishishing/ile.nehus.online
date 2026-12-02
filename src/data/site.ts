@@ -130,8 +130,8 @@ export const site: SiteConfig = {
         ],
       },
       {
-        // KAMI CHARISMA の登録名は「コサカ リュータ」。サイトの表記は staff-public.json の「小坂 龍太」
-        name: "小坂 龍太",
+        // 表記はオーナー決定 2026-12-03「コサカ リュータでお願いします！」（KAMI CHARISMA の登録名と同じ）
+        name: "コサカ リュータ",
         awards: [{ year: "2027アワード", grade: "BRONZE" }],
       },
     ],
