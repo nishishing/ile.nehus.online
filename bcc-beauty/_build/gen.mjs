@@ -767,6 +767,7 @@ writeFileSync(
 );
 
 // ---- about / 説明LP ----
+// 2026-12-02 インスタの ones 投稿から「プロフィールのリンク（/about）→ セミナーのボタン」で申し込めるよう、/about にもセミナーのバナーを出す（12/7 17:00 以降は自動で消える）
 const aboutBody = () => `<header class="hero">
   <div class="hero-mark serif">BCC</div>
   <div class="hero-inner">
@@ -776,6 +777,7 @@ const aboutBody = () => `<header class="hero">
     <div class="hero-cta">
       <a class="primary jp" href="${OC_URL}" target="_blank" rel="noopener noreferrer">オープンチャットに参加する</a>
     </div>
+    ${semBar}
   </div>
 </header>
 
