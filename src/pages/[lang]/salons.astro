@@ -43,7 +43,7 @@ const schema = breadcrumbSchema([
             {sl.area[s.slug]?.access && <div><dt>{sl.labels.access}</dt><dd>{sl.area[s.slug].access}</dd></div>}
             <div>
               <dt>{sl.labels.hours}</dt>
-              <dd>{s.hours.replace(/\s*—\s*/, "–")}{s.holidays === "年中無休" ? `（${sl.labels.everyDay}）` : ""}</dd>
+              <dd>{s.hours.replace(/\s*—\s*/, "–")}{s.holidays === "年中無休" ? `（${sl.labels.everyDay}）` : s.holidays === "不定休" ? `（${sl.labels.irregular}）` : ""}</dd>
             </div>
             {s.phone && <div><dt>{sl.labels.phone}</dt><dd>{locale === "ja" ? s.phone : `+81 ${s.phone.replace(/^0/, "")}`}</dd></div>}
           </dl>
