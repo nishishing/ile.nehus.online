@@ -104,7 +104,7 @@ const salonFaq = [
   },
   {
     question: "営業時間と定休日は？",
-    answer: `営業時間は ${salon.hours.replace(/\s*—\s*/, "〜")} です。${salon.holidays ? `定休日は${salon.holidays === "年中無休" ? "なく、年中無休で営業しています" : salon.holidays}。` : ""}`,
+    answer: `営業時間は ${salon.hours.replace(/\s*—\s*/, "〜")} です。${salon.holidays ? `${salon.holidays === "年中無休" ? "定休日はなく、年中無休で営業しています" : salon.holidays === "不定休" ? "定休日は不定休です。お休みの日は HOT PEPPER Beauty のページでご確認ください" : `定休日は${salon.holidays}`}。` : ""}`,
   },
   {
     question: "予約はどうすればいいですか？",
