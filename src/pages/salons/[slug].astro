@@ -46,6 +46,46 @@ const AREA_JA: Record<string, string> = {
 //    店ごとの得意メニュー・受賞の店舗別の割り当て・英語対応など、確かめていないことは書かない。
 const area = AREA_JA[salon.slug] ?? salon.cityShort;
 const staffCount = salonStylists.length;
+
+// 原宿の2店を書き分ける（2026-12-02・AI 検索で原宿2店の本文がほぼ同じ文だったため）。
+// 🔴 中身は salons.ts・stylists.ts・確定ファクト集の事実だけ。店ごとの受賞・「No.1」などの実績は、
+//    どちらの店のものか確かめるまで書かない。
+const SIBLING: Record<string, string> = {
+  "harajuku-a": "harajuku-b",
+  "harajuku-b": "harajuku-a",
+};
+const SALON_NOTES: Record<string, string[]> = {
+  "harajuku-a": [
+    "iLe. は、2020年8月1日に iLe が創業した最初の店舗です。明治神宮前駅から徒歩2分、原宿駅から徒歩7分の神宮前6丁目にあり、運営会社の本社もこの建物にあります。",
+  ],
+  "harajuku-b": [
+    "iLe.＋（イルプラス）は、2022年3月に nehus（ネハス）として開店し、2026年8月1日に iLe.＋ へ店名を変えた、原宿の2号店です。場所は MANA表参道の2階（神宮前3丁目）で、明治神宮前駅から徒歩5分、原宿駅から徒歩7分です。",
+  ],
+};
+const HARAJUKU_DIFF = {
+  question: "原宿の iLe. と iLe.＋ の違いは？",
+  answer:
+    "どちらも原宿にある iLe の店舗です。iLe. は2020年創業の最初の店舗で、神宮前6丁目（明治神宮前駅 徒歩2分）にあります。iLe.＋ は2022年に nehus として開店し、2026年8月に店名を変えた2号店で、MANA表参道の2階（神宮前3丁目・明治神宮前駅 徒歩5分）にあります。在籍しているスタイリストが店ごとに違うため、担当してほしいスタイリストがいる店舗でご予約ください。",
+};
+const EXTRA_FAQ: Record<string, { question: string; answer: string }[]> = {
+  "harajuku-a": [HARAJUKU_DIFF],
+  "harajuku-b": [
+    HARAJUKU_DIFF,
+    {
+      question: "iLe.＋ は nehus（ネハス）と同じお店ですか？",
+      answer:
+        "はい。2022年3月に nehus として開店した店舗が、2026年8月1日に iLe.＋（イルプラス）へ店名を変えました。",
+    },
+  ],
+};
+// 在籍スタイリストの得意分野（スタイリスト紹介に載せているもの）を数える。多い順。
+const specialtyCounts = (() => {
+  const m = new Map<string, number>();
+  for (const st of salonStylists) for (const sp of st.specialties ?? []) m.set(sp, (m.get(sp) ?? 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+})();
+const salonNotes = SALON_NOTES[salon.slug] ?? [];
+const sibling = SIBLING[salon.slug] ? (await getSalons()).find((x) => x.slug === SIBLING[salon.slug]) : undefined;
 const salonFaq = [
   {
     question: `${salon.name}でエフェクトブリーチは受けられますか？`,
@@ -73,6 +113,7 @@ const salonFaq = [
     question: "口コミは見られますか？",
     answer: `${salon.name}の口コミは、HOT PEPPER Beauty の口コミページでご覧いただけます。`,
   },
+  ...(EXTRA_FAQ[salon.slug] ?? []),
 ];
 // 答えのあとに出すリンク（同じ順番）
 const salonFaqLinks: (null | { href: string; label: string; external?: boolean })[] = [
@@ -163,6 +204,17 @@ const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
         共同代表の2名が発案した<a href="/effect-bleach">エフェクトブリーチ</a>を軸に、ブリーチ・ハイトーン・バレイヤージュ・デザインカラーをご提案しています。
         {staffCount > 0 && `在籍スタッフは${staffCount}名です。`}
       </p>
+      {salonNotes.map((t) => <p class="salon-area__lead salon-area__more">{t}</p>)}
+      {specialtyCounts.length > 0 && (
+        <p class="salon-area__lead salon-area__more">
+          在籍スタイリストの得意分野（スタイリスト紹介より）: {specialtyCounts.map(([k, n]) => `${k} ${n}名`).join("・")}。
+        </p>
+      )}
+      {sibling && (
+        <p class="salon-area__lead salon-area__more">
+          {area.startsWith("原宿") ? "原宿" : area}には、もう1店舗 <a href={`/salons/${sibling.slug}`} set:html={brandLabel(sibling.name)} />（{sibling.address.replace(/^〒\S+\s*/, "").replace(/^東京都渋谷区/, "")}）があります。
+        </p>
+      )}
     </div>
   </section>
 
@@ -344,6 +396,9 @@ const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
     font-size: 15px;
     line-height: 2;
     margin: 0;
+  }
+  .salon-area__more {
+    margin-top: 1em;
   }
   .salon-area__lead a,
   .salon-faq__a a {
