@@ -6,7 +6,10 @@ name: Auto Blog
 # every run (success / no-op / failure) when LINE_* secrets are set.
 on:
   schedule:
-    - cron: "0 0 * * 1-5" # Mon–Fri 00:00 UTC (平日毎日・5本/週)
+    # 平日毎日・5本/週。日本時間 月〜金 06:17（UTC 日〜木 21:17）。
+    # 🔴 正時（0分）を避ける（2026-12-03）。旧「0 0 * * 1-5」は GitHub の混む時刻で、起動が
+    #    6〜9時間 → 15.7時間 → 21.2時間と遅れ、12/3 の見張りが ❌ を出した。
+    - cron: "17 21 * * 0-4"
   workflow_dispatch:
     inputs:
       topic:
@@ -107,10 +110,16 @@ jobs:
           REMAINING: ${{ steps.gen.outputs.remaining }}
           REMAINING_IMAGES: ${{ steps.gen.outputs.remaining_images }}
           EXHAUSTED: ${{ steps.gen.outputs.exhausted }}
+          ALREADY: ${{ steps.gen.outputs.already }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -z "$LINE_TOKEN" ] || [ -z "$LINE_TO" ]; then
             echo "LINE secrets not set — skipping notification."
+            exit 0
+          fi
+          if [ "$ALREADY" = "true" ] && [ "$JOB_STATUS" = "success" ]; then
+            # 今日の分は公開済み（遅れて起動した回など）。異常ではないので LINE は送らない。
+            echo "Already published today (JST) — no notification."
             exit 0
           fi
           if [ "$EXHAUSTED" = "true" ]; then
