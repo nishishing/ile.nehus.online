@@ -4,8 +4,8 @@ import type { Salon } from "~types/content";
  * 4 salons under the unified iLe brand (as of 2026.08.01).
  *
  * Address / access / phone / hours / holidays / Hot Pepper booking URLs are
- * the real, operator-confirmed values. All four salons are open year-round
- * (年中無休).
+ * the real, operator-confirmed values. iLe.（原宿・harajuku-a）は不定休、
+ * ほかの3店は年中無休（2026-12-03 オーナー確認）。
  */
 export const salons: readonly Salon[] = [
   {
@@ -18,7 +18,7 @@ export const salons: readonly Salon[] = [
     address: "〒150-0001 東京都渋谷区神宮前6-10-8 原宿NAビル 4F",
     access: "原宿駅 徒歩7分 / 明治神宮前駅 徒歩2分",
     phone: "03-6427-5235",
-    holidays: "年中無休",
+    holidays: "不定休", // オーナー 2026-12-03「いる不定休です！」（HOT PEPPER の掲載と同じ・10/12 回答とも一致）
     hotPepperUrl: "https://beauty.hotpepper.jp/slnH000499134/",
     googleMapsUrl: "https://maps.google.com/maps?cid=12648645715939724773",
     googlePlaceId: "ChIJAwvUZUSNGGAR5Y1aZEMEia8",
@@ -46,7 +46,7 @@ export const salons: readonly Salon[] = [
     hotPepperUrl: "https://beauty.hotpepper.jp/slnH000635691/",
     googleMapsUrl: "https://maps.google.com/maps?cid=15324180613848870106",
     googlePlaceId: "ChIJLW8FFVmNGGAR2qxjyhNtqtQ",
-    openedAt: "2022-01-01",
+    openedAt: "2022-03-01", // オーナー回答 2026-07-26（確定ファクト集 §2）。以前は 2022-01-01 と誤記
     renamedAt: "2026-08-01",
     hours: "10:00 — 20:00",
     description:
