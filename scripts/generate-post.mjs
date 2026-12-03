@@ -44,6 +44,19 @@ const store = read(STORE);
 const usedTopics = new Set(store.map((p) => p.topic).filter(Boolean));
 const usedSlugs = new Set(store.map((p) => p.slug));
 
+// 日付は日本時間で付ける（2026-12-03）。UTC だと朝 9時前の公開が前日付になり、
+// 18:45 の見張りが「今日の記事が無い」と ❌ を出した（12/3 06:15 JST 公開の記事が 12/2 付になった）。
+const nowJst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+const todayJst = nowJst.toISOString().slice(0, 10);
+
+// 同じ日に2本出さない（2026-12-03）。GitHub の定時起動は最大 21時間遅れた実測があり、
+// 遅れた回と手動の回・次の日の回が同じ日に重なりうる。手動（workflow_dispatch）は意図して出すので止めない。
+if (process.env.GITHUB_EVENT_NAME === "schedule" && store.some((p) => p.publishedAt === todayJst)) {
+  console.log(`generate-post: an article dated ${todayJst} (JST) already exists — skipping this scheduled run.`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `already=true\n`);
+  process.exit(0);
+}
+
 let chosen;
 if (process.env.INPUT_TOPIC && process.env.INPUT_TOPIC.trim()) {
   chosen = { topic: process.env.INPUT_TOPIC.trim(), keywords: [] };
@@ -206,10 +219,9 @@ validate(article);
 let slug = slugify(article.slug);
 while (usedSlugs.has(slug)) slug = `${slug}-2`;
 
-const now = new Date();
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const publishedAt = now.toISOString().slice(0, 10);
-const publishedAtLabel = `${MONTHS[now.getUTCMonth()]} ${now.getUTCDate()}, ${now.getUTCFullYear()}`;
+const publishedAt = todayJst;
+const publishedAtLabel = `${MONTHS[nowJst.getUTCMonth()]} ${nowJst.getUTCDate()}, ${nowJst.getUTCFullYear()}`;
 
 const post = {
   slug,
