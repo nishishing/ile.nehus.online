@@ -116,6 +116,7 @@ export const site: SiteConfig = {
           { year: "2024アワード", grade: "二つ色CC" },
           { year: "2025アワード", grade: "三つ色CCC" },
           { year: "2026アワード", grade: "三つ色CCC" },
+          { year: "2027アワード", grade: "GOLD" },
         ],
       },
       {
@@ -125,7 +126,13 @@ export const site: SiteConfig = {
           { year: "2024アワード", grade: "一つ色C" },
           { year: "2025アワード", grade: "一つ色C" },
           { year: "2026アワード", grade: "一つ色C" },
+          { year: "2027アワード", grade: "BRONZE" },
         ],
+      },
+      {
+        // 表記はオーナー決定 2026-12-03「コサカ リュータでお願いします！」（KAMI CHARISMA の登録名と同じ）
+        name: "コサカ リュータ",
+        awards: [{ year: "2027アワード", grade: "BRONZE" }],
       },
     ],
     salon: [
@@ -136,6 +143,14 @@ export const site: SiteConfig = {
         year: "2026アワード",
         detail: "iLe. 一冠（カラー）／ nehus 二冠（カラー／トリートメント&スパ）",
       },
+      // 2027アワード: オーナー報告 2026-12-03（告知文「サロン部門 iLe. COLOR / TREATMENT・SPA」）
+      { year: "2027アワード", detail: "iLe. 二冠（カラー／トリートメント&スパ）" },
+    ],
+    // Greaty∞（2027アワードから・地域とジャンル別）。オーナー報告 2026-12-03
+    greaty: [
+      { year: "2027アワード", category: "個人（関東・カラー）", who: "北原 翔（iLe.＋）" },
+      { year: "2027アワード", category: "個人（関東・カラー）", who: "美保 春陽（iLe.＋）" },
+      { year: "2027アワード", category: "サロン（中部・カラー）", who: "iLe. nagaoka" },
     ],
   },
   founderName: "西村 涼",

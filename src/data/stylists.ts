@@ -25,7 +25,7 @@ export const stylists: readonly Stylist[] = [
     position: "共同代表",
     profile:
       "バレイヤージュ第一人者。圧倒的なデザインセンスと緻密な塗り分けにより、立体感と透け感を両立させるスペシャリスト。",
-    specialties: ["ブリーチ", "ハイトーン", "メンズ"],
+    specialties: ["バレイヤージュ", "ブリーチ", "ハイトーン", "メンズ"],
     instagram: "nishishing",
     portrait: { url: "/staff/nishimura-ryo.jpg", width: 600, height: 750 },
   },
@@ -83,7 +83,7 @@ export const stylists: readonly Stylist[] = [
   {
     slug: "kosaka-ryuta",
     name: "Kosaka Ryuta",
-    nameJa: "小坂 龍太",
+    nameJa: "コサカ リュータ", // オーナー決定 2026-12-03（KAMI CHARISMA の登録名と同じ）
     salonSlug: "harajuku-a",
     position: "スタイリスト",
     instagram: "kosakanaction",

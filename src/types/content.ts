@@ -171,6 +171,8 @@ export interface SiteConfig {
     personal: { name: string; awards: { year: string; grade: string }[] }[];
     /** サロン受賞(個人とは別実績)。 */
     salon: { year: string; detail: string }[];
+    /** Greaty∞（2027アワードから）。地域・ジャンル別の個人／サロン受賞。 */
+    greaty?: { year: string; category: string; who: string }[];
   };
   /** Identity used for author-signed pages (/message, /story). */
   founderName: string;

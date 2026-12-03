@@ -37,7 +37,7 @@ const bookYear = book?.datePublished?.slice(0, 4);
           {people.map((p) => (
             <li>
               <span class="recog__who">{p.name}</span>
-              <span class="recog__what">{p.span} {p.count}年連続（最新 {p.latest}）</span>
+              <span class="recog__what">{p.count > 1 ? `${p.span} ${p.count}年連続（最新 ${p.latest}）` : `${p.span.split("〜")[1]} ${p.latest}`}</span>
             </li>
           ))}
           {salonFirst && (
