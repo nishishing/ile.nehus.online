@@ -90,7 +90,7 @@ export interface GlobalText {
     description: string;
     heading: string;
     lead: string;
-    labels: { address: string; access: string; hours: string; phone: string; everyDay: string };
+    labels: { address: string; access: string; hours: string; phone: string; everyDay: string; irregular: string };
     map: string;
     bookOn: string;
     area: Record<string, { area: string; access: string }>;
@@ -228,8 +228,8 @@ const en: GlobalText = {
     description:
       "Four iLe salons in Japan: two in Harajuku (Tokyo), one in Sakae (Nagoya) and one in Nagaoka (Niigata). Addresses, nearest stations, opening hours and booking links.",
     heading: "SALONS",
-    lead: "Two salons in Harajuku, Tokyo, one in Nagoya and one in Nagaoka. All are open every day.",
-    labels: { address: "Address", access: "Access", hours: "Hours", phone: "Phone", everyDay: "open every day" },
+    lead: "Two salons in Harajuku, Tokyo, one in Nagoya and one in Nagaoka. iLe. in Harajuku closes on irregular days; the other three are open every day.",
+    labels: { address: "Address", access: "Access", hours: "Hours", phone: "Phone", everyDay: "open every day", irregular: "closed on irregular days" },
     map: "Map (Google Maps)",
     bookOn: "Book on Hot Pepper Beauty (Japanese)",
     area: {
@@ -265,7 +265,7 @@ const en: GlobalText = {
       },
       {
         q: "When are you open?",
-        a: "All four salons are open every day. Harajuku and Nagoya: 10:00–20:00. Nagaoka: 9:00–19:00.",
+        a: "iLe. in Harajuku closes on irregular days, so please check its Hot Pepper Beauty page for days off. The other three salons are open every day. Harajuku and Nagoya: 10:00–20:00. Nagaoka: 9:00–19:00.",
       },
       {
         q: "Can I buy Irida from abroad?",
@@ -400,8 +400,8 @@ const zhTw: GlobalText = {
     description:
       "iLe 在日本的 4 間店：東京原宿 2 間、名古屋榮 1 間、新潟長岡 1 間。地址、最近車站、營業時間與預約連結。",
     heading: "SALONS",
-    lead: "東京原宿 2 間、名古屋 1 間、長岡 1 間。全年無休。",
-    labels: { address: "地址", access: "交通", hours: "營業時間", phone: "電話", everyDay: "全年無休" },
+    lead: "東京原宿 2 間、名古屋 1 間、長岡 1 間。原宿的 iLe. 為不定期公休，其他 3 間全年無休。",
+    labels: { address: "地址", access: "交通", hours: "營業時間", phone: "電話", everyDay: "全年無休", irregular: "不定期公休" },
     map: "地圖（Google 地圖）",
     bookOn: "在 Hot Pepper Beauty 預約（日文）",
     area: {
@@ -424,7 +424,7 @@ const zhTw: GlobalText = {
       { q: "店員會說英文或中文嗎？", a: "店內以日文溝通。諮詢時使用手機的翻譯 App 會很有幫助。" },
       {
         q: "營業時間是？",
-        a: "4 間店全年無休。原宿與名古屋：10:00–20:00。長岡：9:00–19:00。",
+        a: "原宿的 iLe. 為不定期公休，公休日請在 Hot Pepper Beauty 頁面確認；其他 3 間全年無休。原宿與名古屋：10:00–20:00。長岡：9:00–19:00。",
       },
       { q: "在海外買得到 Irida 嗎？", a: "網路商店僅配送日本國內。來店時可在 iLe 購買。" },
     ],
@@ -555,8 +555,8 @@ const ja: GlobalText = {
     description:
       "iLe の国内4店舗。東京・原宿に2店、名古屋・栄に1店、新潟・長岡に1店。住所・最寄り駅・営業時間・予約のリンク。",
     heading: "SALONS",
-    lead: "東京・原宿に2店、名古屋に1店、長岡に1店。どの店も年中無休です。",
-    labels: { address: "住所", access: "アクセス", hours: "営業時間", phone: "電話", everyDay: "年中無休" },
+    lead: "東京・原宿に2店、名古屋に1店、長岡に1店。原宿の iLe. は不定休、ほかの3店は年中無休です。",
+    labels: { address: "住所", access: "アクセス", hours: "営業時間", phone: "電話", everyDay: "年中無休", irregular: "不定休" },
     map: "地図（Google マップ）",
     bookOn: "ホットペッパービューティーで予約",
     area: {
@@ -577,7 +577,7 @@ const ja: GlobalText = {
         a: "ホットペッパービューティーは日本語のみです。予約のしかたのページで画面ごとに説明しています。ブラウザの翻訳機能も使えます。",
       },
       { q: "スタッフは英語を話せますか？", a: "店では日本語でやりとりします。カウンセリングでは、スマートフォンの翻訳アプリが役に立ちます。" },
-      { q: "営業時間は？", a: "4店舗とも年中無休です。原宿・名古屋は 10:00〜20:00、長岡は 9:00〜19:00。" },
+      { q: "営業時間は？", a: "原宿の iLe. は不定休です（お休みの日は Hot Pepper Beauty のページでご確認ください）。ほかの3店は年中無休です。原宿・名古屋は 10:00〜20:00、長岡は 9:00〜19:00。" },
       { q: "海外から Irida を買えますか？", a: "オンラインストアの配送は日本国内のみです。来店のときに iLe で買えます。" },
     ],
   },
