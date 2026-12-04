@@ -221,6 +221,14 @@ const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
           {area.startsWith("原宿") ? "原宿" : area}には、もう1店舗 <a href={`/salons/${sibling.slug}`} set:html={brandLabel(sibling.name)} />（{sibling.address.replace(/^〒\S+\s*/, "").replace(/^東京都渋谷区/, "")}）があります。
         </p>
       )}
+      <p class="salon-area__lead salon-area__more">
+        スタイル写真は、全店のサロンアカウント Instagram <a href="https://www.instagram.com/ile.hairsalon/" target="_blank" rel="noopener">@ile.hairsalon</a> でもご覧いただけます。
+      </p>
+      {salon.slug.startsWith("harajuku") && (
+        <p class="salon-area__lead salon-area__more">
+          原宿でブリーチの美容室を選ぶときに見てほしい点は、<a href="/journal/choosing-harajuku-bleach-salon">原宿でブリーチが得意な美容室の選び方</a>にまとめています。
+        </p>
+      )}
     </div>
   </section>
 

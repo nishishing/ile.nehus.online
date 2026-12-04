@@ -96,6 +96,8 @@ export function organizationSchema() {
       ...(site.instagramHandle
         ? [`https://www.instagram.com/${site.instagramHandle}/`]
         : []),
+      // 全店のサロンアカウント（2026-11-23 オーナー決定で全店統合）。予約・スタイル写真はこちら
+      "https://www.instagram.com/ile.hairsalon/",
       ...(site.youtubeChannelUrl ? [site.youtubeChannelUrl] : []),
       ...salons.map((s) => s.hotPepperUrl).filter((u): u is string => !!u),
     ],
