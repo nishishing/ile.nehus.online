@@ -4,18 +4,22 @@ import GlobalLayout from "~layouts/GlobalLayout.astro";
 import { readyLocalePaths, localePath, type GlobalLocale } from "~data/global/locales";
 import { t } from "~data/global/text";
 import { breadcrumbSchema, faqPageSchema, jsonLd } from "~lib/schema";
+import { showYearEnd, yearEndText } from "~data/global/year-end";
 
 export const getStaticPaths = readyLocalePaths;
 
 const locale = Astro.params.lang as GlobalLocale;
 const tx = t(locale);
 const fq = tx.faq;
+// 年末年始の間（ビルド時点で 1/5 まで）は先頭に1問足す
+const ye = showYearEnd ? yearEndText(locale) : null;
+const items = ye ? [{ q: ye.q, a: ye.all }, ...fq.items] : fq.items;
 const schemas = [
   breadcrumbSchema([
     { name: tx.nav.home, url: localePath(locale) },
     { name: tx.nav.faq, url: localePath(locale, "/faq") },
   ]),
-  faqPageSchema(fq.items.map((i) => ({ question: i.q, answer: i.a }))),
+  faqPageSchema(items.map((i) => ({ question: i.q, answer: i.a }))),
 ];
 ---
 
@@ -26,7 +30,7 @@ const schemas = [
 
   <section class="g-section">
     <dl class="faq">
-      {fq.items.map((i) => (
+      {items.map((i) => (
         <div class="g-card">
           <dt class="g-h3">{i.q}</dt>
           <dd>{i.a}</dd>

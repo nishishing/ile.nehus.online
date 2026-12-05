@@ -8,6 +8,7 @@ import BaseHead from "~components/BaseHead.astro";
 import { site } from "~data/site";
 import { READY_LOCALES, localeInfo, localePath, type GlobalLocale } from "~data/global/locales";
 import { t } from "~data/global/text";
+import { showYearEnd, yearEndText } from "~data/global/year-end";
 
 interface Props {
   locale: GlobalLocale;
@@ -41,6 +42,8 @@ const nav = [
 ];
 const isCurrent = (s: string) => (s === "" ? sub === "" : sub === s || sub.startsWith(`${s}/`));
 
+const ye = showYearEnd ? yearEndText(locale) : null;
+
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefined;
 ---
 
@@ -71,6 +74,13 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
   </head>
   <body class="g-body">
     <a href="#main" class="skip-link">{tx.skip}</a>
+    {ye && (
+      <div class="g-yearend" role="note">
+        <span class="g-yearend__badge">{ye.badge}</span>
+        <span>{ye.bar}</span>
+        <span class="g-yearend__more">｜{ye.barMore}</span>
+      </div>
+    )}
     <header class="g-header">
       <div class="g-header__bar">
         <a class="g-logo" href={localePath(locale)}>
@@ -181,6 +191,32 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
 </style>
 
 <style>
+  /* 年末年始の帯（~data/global/year-end・ビルド時点で 1/5 まで）。ヒンディー語のため字間は空けない */
+  .g-yearend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+    padding: 8px 16px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .g-yearend__badge {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 1px 8px;
+    font-size: 11px;
+    flex: none;
+  }
+  @media (max-width: 720px) {
+    .g-yearend__more {
+      display: none;
+    }
+  }
   .g-header {
     background: var(--color-ink);
     color: var(--color-white);

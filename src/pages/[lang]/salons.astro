@@ -9,6 +9,7 @@ import { getSalons } from "~lib/content";
 import { readyLocalePaths, localePath, localeInfo, type GlobalLocale } from "~data/global/locales";
 import { t } from "~data/global/text";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
+import { showYearEnd, yearEndText } from "~data/global/year-end";
 
 export const getStaticPaths = readyLocalePaths;
 
@@ -17,6 +18,7 @@ const tx = t(locale);
 const sl = tx.salons;
 const googleOk = localeInfo(locale).googleOk;
 const salons = await getSalons();
+const ye = showYearEnd ? yearEndText(locale) : null;
 const schema = breadcrumbSchema([
   { name: tx.nav.home, url: localePath(locale) },
   { name: tx.nav.salons, url: localePath(locale, "/salons") },
@@ -47,6 +49,7 @@ const schema = breadcrumbSchema([
             </div>
             {s.phone && <div><dt>{sl.labels.phone}</dt><dd>{locale === "ja" ? s.phone : `+81 ${s.phone.replace(/^0/, "")}`}</dd></div>}
           </dl>
+          {ye && <p class="yearend">{ye.salon(s.slug)}</p>}
           <p class="links">
             {s.hotPepperUrl && <a href={s.hotPepperUrl} target="_blank" rel="noopener">{sl.bookOn} ↗</a>}
             {googleOk && s.googleMapsUrl && <a href={s.googleMapsUrl} target="_blank" rel="noopener">{sl.map} ↗</a>}
@@ -87,6 +90,13 @@ const schema = breadcrumbSchema([
   }
   .specs dd {
     margin: 0;
+  }
+  .yearend {
+    margin: 0 0 12px;
+    padding: 8px 10px;
+    background: var(--color-bg);
+    font-size: 13px;
+    line-height: 1.6;
   }
   .links {
     display: flex;
