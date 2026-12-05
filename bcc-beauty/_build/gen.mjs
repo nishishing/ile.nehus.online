@@ -48,6 +48,8 @@ const services = [
   { id:"instagram", cat:"集客", name:"Instagramコンサル＆運用代行", desc:"Instagramの設計〜運用までサポート。" },
   { id:"biyoushijuku", cat:"集客", name:"美容師塾（SNS集客コンサル）", desc:"美容師専門のマンツーマン集客コンサル。SNSで新規・指名・売上を伸ばす。" }, // 2026-10-28 オーナー「美容師塾内容がちょっと変わってます！」で資料（コンサルLP_実績版_配布用_2026-10.pdf）に差し替え
   { id:"miseba", cat:"集客", name:"MISEBA（美容師のSNS分析アプリ）", desc:"今伸びている美容師リールの実データで、インスタの新規集客を伸ばす美容師専用アプリ。" }, // 2026-10-28 オーナー「あともう一つ、集客コンテンツ追加！」（資料 MISEBA紹介_配布用_2026-10.pdf・LP）
+  { id:"kuchikomi365", cat:"集客", name:"口コミ365（Googleマップ・AI検索の口コミ対策）", desc:"アンケートからAIが口コミ文を作り、Googleマップ・AI検索で選ばれるお店にするMEOツール。" }, // 2026-12-02 オーナー「こちらもサイトに載せることになりました！」（資料 Canva「口コミ365 システム 本部資料」）
+  { id:"short365", cat:"集客", name:"ショート動画365（AIでリール動画を自動生成）", desc:"ホームページや資料を読み込むだけで、AIがリール動画を自動で作るツール。" }, // 2026-12-02 同上（資料 Canva「9月版ショート動画365」）
   { id:"gita", cat:"集客", name:"美容室専門 TikTokコンサル（ギータ）", desc:"美容室特化のTikTok戦略支援。" },
 
   { id:"refundhub", cat:"予約サービス", name:"RefundHub（キャンセル請求・再予約）", desc:"キャンセル請求・再予約の導線づくり。" },
@@ -680,6 +682,8 @@ const RICH = {
   "instagram": { lineUrl: "https://lin.ee/X4xLPIW", intro: "美容室・美容師向けにInstagramのコンサルティング・運用代行を行うサービス。設計から運用までサポートします。", features: ["Instagram運用代行", "Instagramコンサル", "公式LINEで相談受付"] },
   "biyoushijuku": { lineUrl: "https://lin.ee/5WuYMGB", intro: "美容師専門の、マンツーマン集客コンサルティング（美容師塾）。今伸びている実データとあなたの数字をもとに、やることを一緒に決めて毎月伴走します。" },
   "miseba": { panelTitle: "登録・お申し込み", intro: "全国の美容師リールを毎日計測して、いま伸びている型と、あなたの動画の直し方を出す美容師専用のアプリです。", links: [{ label: "MISEBAの紹介ページを見る", href: "https://bigup-dashboard.onrender.com/lp", primary: true, note: "※登録・お支払いは、MISEBAの紹介ページから行います。" }] },
+  "kuchikomi365": { panelTitle: "資料・ご相談", intro: "来店したお客様にアンケートに答えてもらい、その回答からAIが口コミ文を作ってGoogleマップへの投稿につなげるツールです。Googleマップ・AI検索で見つけてもらえるお店づくり（MEO対策）を支援します。", links: [{ label: "口コミ365の資料を見る", href: "https://www.canva.com/design/DAHVaW39ofw/Lq680wKhm1BiUrOXy2-55w/view", primary: true }] },
+  "short365": { panelTitle: "資料・ご相談", intro: "ホームページ・サービス資料・Googleマップなどの情報を読み込ませるだけで、AIが台本・映像・ナレーションまで作り、最速3分でリール動画を仕上げるツールです。", links: [{ label: "ショート動画365の資料を見る", href: "https://www.canva.com/design/DAHTjBlZB9k/8ev7OrDYP1-XwQ4lfQMSww/view", primary: true }] },
   "gita": { lineUrl: "https://lin.ee/fpFKHWF", intro: "美容室を専門としたTikTokコンサルティングサービス。集客向けのTikTok運用を支援します。", features: ["美容室専門のTikTokコンサル", "集客向けTikTok運用支援", "公式LINEで相談受付"] },
   "refundhub": { lineUrl: "https://lin.ee/74gb9g5", intro: "キャンセル請求と再予約に対応するサービス。キャンセルによる機会損失を抑える導線をつくります。", features: ["キャンセル請求対応", "再予約対応", "公式LINEで相談受付"] },
 };
@@ -979,6 +983,7 @@ const wb = (t) => esc(t).replace(/ \/ /g, " /<wbr> ").replace(/・/g, "・<wbr>"
 const KIND = {
   "stylemanager": "自動化ツール", "tete-lab": "集客コンサル", "atsukyakumania": "集客コンサル", "ones": "集客コンサル",
   "stylepost": "自動化ツール", "freed": "TikTok", "instagram": "Instagram", "gita": "TikTok", "biyoushijuku": "Instagram", "miseba": "Instagram",
+  "kuchikomi365": "MEO対策ツール", "short365": "動画生成ツール",
   "salon-start": "開業サポート", "next-beauty-tech": "融資・事業計画の相談", "stylebase": "開業サポート",
   "mutas": "不動産", "real-estate-salon": "不動産",
   "plum-plan": "内装・空間設計", "layer-design-works": "内装施工", "sunny-side-life": "内装・空間づくり",
@@ -1002,6 +1007,7 @@ const PRICE = {
   "instagram": "3か月 7万円〜（税抜）",
   "biyoushijuku": "月3万5,000円（税込）",
   "miseba": "月2,200円〜（税込・10/31までの登録）", // 11/1 から新規は月2,750円（資料）。11/1 になったら直す
+  "short365": "月29,800円〜（税別・3か月〜）",
   "ones": "6か月 60万円〜",
   "haircamp": "1人 月2,100円〜（税別）",
   "toko": "3万円〜",
@@ -1020,6 +1026,8 @@ const POINTS = {
   "gita": ["美容室専門のコンサル", "TikTok戦略の支援"],
   "biyoushijuku": ["SNSで新規・指名・売上アップ", "数字の診断→集客の道筋づくり", "月1回の面談＋随時フォロー"], // 2026-10-28 新資料に合わせて差し替え
   "miseba": ["伸びてる美容師リールが毎日わかる", "自分の数字を毎週自動で記録", "動画をシーンごとに添削"],
+  "kuchikomi365": ["アンケートからAIが口コミ文を作成", "Googleマップ・AI検索のMEO対策", "レポートで改善点を見える化"],
+  "short365": ["資料を読み込むだけでAIが動画を作成", "最速3分でリール動画が完成", "Instagram・TikTok・YouTubeに"],
   "salon-start": ["0円開業の導線設計", "融資・事業計画も相談可"],
   "next-beauty-tech": ["融資の相談", "事業計画づくり"],
   "stylebase": ["開業準備から", "運営の立ち上げまで"],
@@ -1075,7 +1083,9 @@ const SUBGROUPS = {
     { label: "ホットペッパー", ids: ["stylemanager", "stylepost", "tete-lab", "atsukyakumania", "ones"] },
     // SNS は青い小見出しを Instagram／TikTok にして段を分ける（2026-10-27 オーナー「ここはSNSで分けましょう。…インスタなのかTikTokなのか！」）
     // 美容師塾は SNS の Instagram 段へ（2026-10-27 オーナー「これもインスタグラムのコンサルに近いので、インスタのコンサルっぽい内容と、あとSNS以外のサポートもみたいな感じで」。資料のカリキュラムも SNS運用指導が先頭）
-    { label: "SNS（Instagram・TikTok）", ids: ["instagram", "biyoushijuku", "miseba", "freed", "gita"] },
+    { label: "SNS（Instagram・TikTok）", ids: ["instagram", "biyoushijuku", "miseba", "freed", "gita", "short365"] },
+    // 2026-12-02 口コミ365 を追加。ホットペッパーでも SNS でもないので Googleマップの小分けを作った
+    { label: "Googleマップ・AI検索", ids: ["kuchikomi365"] },
   ],
 };
 
