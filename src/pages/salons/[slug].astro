@@ -61,8 +61,8 @@ const SALON_NOTES: Record<string, string[]> = {
     "KAMI CHARISMA では、サロンとして2023アワードから毎年受賞しています（2023 一冠（カラー）・2024 二冠（カラー／トリートメント&スパ）・2025 一冠（カラー）・2026 一冠（カラー）・2027 二冠（カラー／トリートメント&スパ））。",
   ],
   "harajuku-b": [
-    "iLe.＋（イルプラス）は、2022年3月に nehus（ネハス）として開店し、2026年8月1日に iLe.＋ へ店名を変えた、原宿の2号店です。場所は MANA表参道の2階（神宮前3丁目）で、明治神宮前駅から徒歩5分、原宿駅から徒歩7分です。",
-    "旧店名の nehus として、KAMI CHARISMA 2026アワードで二冠（カラー／トリートメント&スパ）を受賞しています。2027アワードでは、在籍スタイリストの北原 翔と美保 春陽が Greaty∞（関東・カラー）を受賞しました。",
+    "iLe.＋（イルプラス）は、2022年3月に開店した原宿の2号店です。場所は MANA表参道の2階（神宮前3丁目）で、明治神宮前駅から徒歩5分、原宿駅から徒歩7分です。",
+    "KAMI CHARISMA 2026アワードで二冠（カラー／トリートメント&スパ）を受賞しています（受賞時の店名と改称の経緯は、会社概要の沿革にまとめています）。2027アワードでは、在籍スタイリストの北原 翔と美保 春陽が Greaty∞（関東・カラー）を受賞しました。",
   ],
   nagaoka: [
     "KAMI CHARISMA 2027アワードで、Greaty∞（中部・カラー）のサロン部門を受賞しました。",
@@ -71,17 +71,12 @@ const SALON_NOTES: Record<string, string[]> = {
 const HARAJUKU_DIFF = {
   question: "原宿の iLe. と iLe.＋ の違いは？",
   answer:
-    "どちらも原宿にある iLe の店舗です。iLe. は2020年創業の最初の店舗で、神宮前6丁目（明治神宮前駅 徒歩2分）にあります。iLe.＋ は2022年に nehus として開店し、2026年8月に店名を変えた2号店で、MANA表参道の2階（神宮前3丁目・明治神宮前駅 徒歩5分）にあります。在籍しているスタイリストが店ごとに違うため、担当してほしいスタイリストがいる店舗でご予約ください。",
+    "どちらも原宿にある iLe の店舗です。iLe. は2020年創業の最初の店舗で、神宮前6丁目（明治神宮前駅 徒歩2分）にあります。iLe.＋ は2022年に開店した2号店で、MANA表参道の2階（神宮前3丁目・明治神宮前駅 徒歩5分）にあります。在籍しているスタイリストが店ごとに違うため、担当してほしいスタイリストがいる店舗でご予約ください。",
 };
 const EXTRA_FAQ: Record<string, { question: string; answer: string }[]> = {
   "harajuku-a": [HARAJUKU_DIFF],
   "harajuku-b": [
     HARAJUKU_DIFF,
-    {
-      question: "iLe.＋ は nehus（ネハス）と同じお店ですか？",
-      answer:
-        "はい。2022年3月に nehus として開店した店舗が、2026年8月1日に iLe.＋（イルプラス）へ店名を変えました。",
-    },
   ],
 };
 // 在籍スタイリストの得意分野（スタイリスト紹介に載せているもの）を数える。多い順。
@@ -182,9 +177,6 @@ const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
         <div><dt>Address</dt><dd>{salon.address}</dd></div>
         {salon.access && <div><dt>Access</dt><dd>{salon.access}</dd></div>}
         <div><dt>Opened</dt><dd><em>est.</em> {salon.openedAt.replace(/-/g, ".")}</dd></div>
-        {salon.renamedAt && (
-          <div><dt>Renamed</dt><dd>{salon.renamedAt.replace(/-/g, ".")} (旧 {salon.formerName})</dd></div>
-        )}
         <div><dt>Hours</dt><dd>{salon.hours}</dd></div>
         {salon.holidays && <div><dt>Holidays</dt><dd>{salon.holidays}</dd></div>}
         {salon.phone && <div><dt>Phone</dt><dd>{salon.phone}</dd></div>}

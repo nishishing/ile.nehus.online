@@ -27,7 +27,7 @@ export const salons: readonly Salon[] = [
     description:
       "創業の地。2020年8月、ここから iLe は始まった。原宿の小さな島として、すべての始まりとなった一店舗。",
     seoDescription:
-      "iLe. 原宿（iLe. Harajuku）｜明治神宮前駅 徒歩2分・原宿駅 徒歩7分。2020年創業、iLe ブランド発祥の店。独自技術「エフェクトブリーチ」による透明感のあるハイトーンカラー・ブリーチが得意。年中無休、10:00–20:00。",
+      "iLe. 原宿（iLe. Harajuku）｜明治神宮前駅 徒歩2分・原宿駅 徒歩7分。2020年創業、iLe ブランド発祥の店。独自技術「エフェクトブリーチ」による透明感のあるハイトーンカラー・ブリーチが得意。不定休、10:00–20:00。",
     badge: "— origin",
     heroImage: { url: "/salons/harajuku-a.jpg", width: 1600, height: 680 },
   },
@@ -52,8 +52,8 @@ export const salons: readonly Salon[] = [
     description:
       "同じ街の、もう一つの島。独立した空気と常連を持つ、原宿のもう一つの拠点。",
     seoDescription:
-      "iLe.＋ 原宿（旧 nehus／iLe.＋ Harajuku）｜明治神宮前駅 徒歩5分・原宿駅 徒歩7分、表参道 MANA。独自技術「エフェクトブリーチ」で、ダメージを抑えたハイトーン・デザインカラーが強み。年中無休、10:00–20:00。",
-    badge: "— formerly nehus",
+      "iLe.＋ 原宿（iLe.＋ Harajuku）｜明治神宮前駅 徒歩5分・原宿駅 徒歩7分、表参道 MANA。独自技術「エフェクトブリーチ」で、ダメージを抑えたハイトーン・デザインカラーが強み。年中無休、10:00–20:00。",
+    badge: "— since 2022", // 旧称は会社概要の沿革にまとめる（LLMO 確定施策① 2026-12-05）
     heroImage: { url: "/salons/harajuku-b.jpg", width: 1600, height: 680 },
   },
   {
@@ -73,12 +73,12 @@ export const salons: readonly Salon[] = [
     googlePlaceId: "ChIJj4dYaG6p9V8RcM1YPSYqtfM",
     openedAt: "2025-03-01",
     renamedAt: "2026-08-01",
-    hours: "9:00 — 19:00",
+    hours: "9:00 — 23:00", // HOT PEPPER と揃える（LLMO 確定施策⑤ 2026-12-05）
     description:
       "雪の街の島。地域に深く根づいた、人と人の繋がりを大切にする店舗。",
     seoDescription:
-      "iLe. 長岡（旧 nehus 長岡／iLe. Nagaoka）｜新潟県長岡市古正寺、イオン長岡店すぐ近く。地域に根ざしたサロンで、独自技術「エフェクトブリーチ」で、ダメージを抑えたハイトーンカラーが人気。年中無休、9:00–19:00。",
-    badge: "— formerly nehus 長岡",
+      "iLe. 長岡（iLe. Nagaoka）｜新潟県長岡市古正寺、イオン長岡店すぐ近く。地域に根ざしたサロンで、独自技術「エフェクトブリーチ」で、ダメージを抑えたハイトーンカラーが人気。年中無休、9:00–23:00。",
+    badge: "— since 2025",
     heroImage: { url: "/salons/nagaoka.jpg", width: 1600, height: 680 },
   },
   {
@@ -98,12 +98,12 @@ export const salons: readonly Salon[] = [
     googlePlaceId: "ChIJ4UCneQBxA2AR1hreiUdT16E",
     openedAt: "2025-11-01",
     renamedAt: "2026-08-01",
-    hours: "10:00 — 20:00",
+    hours: "10:00 — 20:30", // HOT PEPPER と揃える（LLMO 確定施策⑤ 2026-12-05）
     description:
       "中部の島。名古屋に根を張った独立したコミュニティとともに歩む店舗。",
     seoDescription:
-      "iLe. 名古屋（旧 nehus 名古屋／iLe. Nagoya）｜栄駅 徒歩9分・矢場町駅 徒歩6分、名古屋市中区栄。独自技術「エフェクトブリーチ」で透明感のあるハイトーンカラー・ブリーチを提案。年中無休、10:00–20:00。",
-    badge: "— formerly nehus 名古屋",
+      "iLe. 名古屋（iLe. Nagoya）｜栄駅 徒歩9分・矢場町駅 徒歩6分、名古屋市中区栄。独自技術「エフェクトブリーチ」で透明感のあるハイトーンカラー・ブリーチを提案。年中無休、10:00–20:30。",
+    badge: "— since 2025",
     heroImage: { url: "/salons/nagoya.jpg", width: 1600, height: 680 },
   },
 ];
