@@ -8,6 +8,7 @@
  * Each builder returns a plain object that should be
  * emitted inside <script type="application/ld+json">.
  */
+import { showYearEnd, yearEnd } from "~data/year-end";
 
 import { site } from "~data/site";
 import { salons } from "~data/salons";
@@ -178,15 +179,40 @@ const ALL_DAYS = [
  * schema.org OpeningHoursSpecification. Returns undefined if unparseable
  * so we never emit an invalid `openingHours` string.
  */
+/** "9:00" → "09:00"（schema.org の時刻は hh:mm）。 */
+const hhmm = (t: string) => t.padStart(5, "0");
+
 function openingHoursSpec(hours: string) {
   const m = hours.match(/(\d{1,2}:\d{2})\s*[—–-]\s*(\d{1,2}:\d{2})/);
   if (!m) return undefined;
   return {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ALL_DAYS,
-    opens: m[1],
-    closes: m[2],
+    opens: hhmm(m[1]),
+    closes: hhmm(m[2]),
   };
+}
+
+function yearEndSpecialHours(salon: Salon) {
+  const m = salon.hours.match(/(\d{1,2}:\d{2})\s*[—–-]\s*(\d{1,2}:\d{2})/);
+  const out: Record<string, string>[] = [];
+  if (m) {
+    out.push({
+      "@type": "OpeningHoursSpecification",
+      validFrom: yearEnd.shortDay,
+      validThrough: yearEnd.shortDay,
+      opens: hhmm(m[1]),
+      closes: yearEnd.shortCloses[salon.slug] ?? "16:00",
+    });
+  }
+  out.push({
+    "@type": "OpeningHoursSpecification",
+    validFrom: yearEnd.closedFrom,
+    validThrough: yearEnd.closedThrough,
+    opens: "00:00",
+    closes: "00:00",
+  });
+  return out;
 }
 
 export function localBusinessSchema(salon: Salon) {
@@ -213,6 +239,8 @@ export function localBusinessSchema(salon: Salon) {
           }
         : undefined,
     openingHoursSpecification: openingHoursSpec(salon.hours),
+    // 年末年始（~data/year-end・1/5 の終わりまで）。12/30 は短縮、12/31〜1/5 は休み（opens=closes=00:00）
+    specialOpeningHoursSpecification: showYearEnd ? yearEndSpecialHours(salon) : undefined,
     parentOrganization: { "@id": `${site.url}/#organization` },
     foundingDate: salon.openedAt,
     description: salon.description,

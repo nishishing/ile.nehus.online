@@ -1,3 +1,4 @@
+import { showYearEnd, yearEndAllLine } from "~data/year-end";
 // /llms.txt — llmstxt.org-style brand summary for LLM crawlers.
 //
 // Build-time generated (static endpoint) so it stays current automatically:
@@ -78,6 +79,7 @@ export const GET: APIRoute = async () => {
   const salonsSection = [
     "## 店舗",
     "",
+    ...(showYearEnd ? [yearEndAllLine, ""] : []),
     ...salons.map(
       (s) =>
         `- [${salonLabel(s.slug, s.name, s.formerName)}](${u(`/salons/${s.slug}`)}): ${s.address}｜${s.access}｜Tel ${s.phone}｜${s.hours}（${s.holidays}）`,
