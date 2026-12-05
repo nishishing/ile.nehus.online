@@ -265,7 +265,7 @@ const en: GlobalText = {
       },
       {
         q: "When are you open?",
-        a: "iLe. in Harajuku closes on irregular days, so please check its Hot Pepper Beauty page for days off. The other three salons are open every day. Harajuku and Nagoya: 10:00–20:00. Nagaoka: 9:00–19:00.",
+        a: "iLe. in Harajuku closes on irregular days, so please check its Hot Pepper Beauty page for days off. The other three salons are open every day. Harajuku: 10:00–20:00. Nagoya: 10:00–20:30. Nagaoka: 9:00–23:00.",
       },
       {
         q: "Can I buy Irida from abroad?",
@@ -424,7 +424,7 @@ const zhTw: GlobalText = {
       { q: "店員會說英文或中文嗎？", a: "店內以日文溝通。諮詢時使用手機的翻譯 App 會很有幫助。" },
       {
         q: "營業時間是？",
-        a: "原宿的 iLe. 為不定期公休，公休日請在 Hot Pepper Beauty 頁面確認；其他 3 間全年無休。原宿與名古屋：10:00–20:00。長岡：9:00–19:00。",
+        a: "原宿的 iLe. 為不定期公休，公休日請在 Hot Pepper Beauty 頁面確認；其他 3 間全年無休。原宿：10:00–20:00。名古屋：10:00–20:30。長岡：9:00–23:00。",
       },
       { q: "在海外買得到 Irida 嗎？", a: "網路商店僅配送日本國內。來店時可在 iLe 購買。" },
     ],
@@ -577,7 +577,7 @@ const ja: GlobalText = {
         a: "ホットペッパービューティーは日本語のみです。予約のしかたのページで画面ごとに説明しています。ブラウザの翻訳機能も使えます。",
       },
       { q: "スタッフは英語を話せますか？", a: "店では日本語でやりとりします。カウンセリングでは、スマートフォンの翻訳アプリが役に立ちます。" },
-      { q: "営業時間は？", a: "原宿の iLe. は不定休です（お休みの日は Hot Pepper Beauty のページでご確認ください）。ほかの3店は年中無休です。原宿・名古屋は 10:00〜20:00、長岡は 9:00〜19:00。" },
+      { q: "営業時間は？", a: "原宿の iLe. は不定休です（お休みの日は Hot Pepper Beauty のページでご確認ください）。ほかの3店は年中無休です。原宿は 10:00〜20:00、名古屋は 10:00〜20:30、長岡は 9:00〜23:00。" },
       { q: "海外から Irida を買えますか？", a: "オンラインストアの配送は日本国内のみです。来店のときに iLe で買えます。" },
     ],
   },
