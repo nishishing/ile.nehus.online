@@ -97,6 +97,7 @@ const pageSchemas = [
   ]),
   faqPageSchema(faq),
 ];
+import { showYearEnd, yearEndSalonLine } from "~data/year-end";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -136,6 +137,7 @@ const pageSchemas = [
             <div><dt>住所</dt><dd>{s.address}</dd></div>
             {s.access && <div><dt>行き方</dt><dd>{s.access}</dd></div>}
             <div><dt>営業時間</dt><dd>{s.hours.replace(/\s*—\s*/, "〜")}{s.holidays ? `（${s.holidays}）` : ""}</dd></div>
+            {showYearEnd && <div><dt>年末年始</dt><dd>{yearEndSalonLine(s.slug)}</dd></div>}
             {s.phone && <div><dt>電話</dt><dd>{s.phone}</dd></div>}
           </dl>
           <p class="area-salon__links">

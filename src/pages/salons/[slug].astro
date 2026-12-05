@@ -99,7 +99,7 @@ const salonFaq = [
   },
   {
     question: "営業時間と定休日は？",
-    answer: `営業時間は ${salon.hours.replace(/\s*—\s*/, "〜")} です。${salon.holidays ? `${salon.holidays === "年中無休" ? "定休日はなく、年中無休で営業しています" : salon.holidays === "不定休" ? "定休日は不定休です。お休みの日は HOT PEPPER Beauty のページでご確認ください" : `定休日は${salon.holidays}`}。` : ""}`,
+    answer: `営業時間は ${salon.hours.replace(/\s*—\s*/, "〜")} です。${salon.holidays ? `${salon.holidays === "年中無休" ? "定休日はなく、年中無休で営業しています" : salon.holidays === "不定休" ? "定休日は不定休です。お休みの日は HOT PEPPER Beauty のページでご確認ください" : `定休日は${salon.holidays}`}。` : ""}${showYearEnd ? yearEndSalonLine(salon.slug) : ""}`,
   },
   {
     question: "予約はどうすればいいですか？",
@@ -128,6 +128,7 @@ const salonFaqLinks: (null | { href: string; label: string; external?: boolean }
 const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
 
 
+import { showYearEnd, yearEndSalonLine } from "~data/year-end";
 ---
 
 <BaseLayout
@@ -178,6 +179,7 @@ const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
         {salon.access && <div><dt>Access</dt><dd>{salon.access}</dd></div>}
         <div><dt>Opened</dt><dd><em>est.</em> {salon.openedAt.replace(/-/g, ".")}</dd></div>
         <div><dt>Hours</dt><dd>{salon.hours}</dd></div>
+        {showYearEnd && <div><dt>Year-end</dt><dd>{yearEndSalonLine(salon.slug)}</dd></div>}
         {salon.holidays && <div><dt>Holidays</dt><dd>{salon.holidays}</dd></div>}
         {salon.phone && <div><dt>Phone</dt><dd>{salon.phone}</dd></div>}
         {salon.hotPepperUrl && (

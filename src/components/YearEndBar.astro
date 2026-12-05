@@ -1,0 +1,53 @@
+---
+/**
+ * YearEndBar — 年末年始の営業の案内（全ページ・日本語ページのみ）。
+ * 表示の有無は ~data/year-end の showYearEnd（ビルド時点）。高さは --announce-h。
+ */
+import { yearEnd } from "~data/year-end";
+---
+
+<div class="yearend" role="note" aria-label="年末年始の営業のお知らせ">
+  <span class="yearend__badge">年末年始</span>
+  <span class="yearend__text">{yearEnd.closedLabel}は全店お休み</span>
+  <span class="yearend__more">｜{yearEnd.shortDayLabel}は短縮営業（長岡 15:00・ほか 16:00 まで）</span>
+</div>
+
+<style>
+  .yearend {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    height: var(--announce-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .yearend__badge {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 2px 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    flex: none;
+  }
+  @media (max-width: 720px) {
+    .yearend {
+      gap: 9px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+    }
+    .yearend__more {
+      display: none;
+    }
+  }
+</style>
