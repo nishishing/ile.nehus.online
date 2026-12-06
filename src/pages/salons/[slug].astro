@@ -116,7 +116,7 @@ const salonFaq = [
   {
     question: "料金の目安はどこで見られますか？",
     answer:
-      "メニューと料金の目安は、このサイトの「メニュー・料金」ページに載せています。最新の価格・所要時間・クーポンは、HOT PEPPER Beauty の各店ページでご確認ください。",
+      "この店舗の通常料金は、このページの「メニュー・料金」に、HOT PEPPER Beauty の掲載と同じ内容で載せています。クーポンや最新の価格・所要時間は、HOT PEPPER Beauty の店ページでご確認ください。",
   },
   {
     question: "口コミは見られますか？",
@@ -130,13 +130,14 @@ const salonFaqLinks: (null | { href: string; label: string; external?: boolean }
   null,
   null,
   salon.hotPepperUrl ? { href: salon.hotPepperUrl, label: "HOT PEPPER Beauty で予約する", external: true } : null,
-  { href: "/menu", label: "メニュー・料金" },
+  { href: "#menu-price", label: "この店のメニュー・料金" },
   salon.hotPepperUrl ? { href: `${salon.hotPepperUrl}review/`, label: "口コミを見る（HOT PEPPER Beauty）", external: true } : null,
 ];
 const allSchemas = [...pageSchemas, faqPageSchema(salonFaq)];
 
 
 import { showYearEnd, yearEndSalonLine } from "~data/year-end";
+import { salonMenus, salonMenusCheckedAt } from "~data/salon-menus";
 ---
 
 <BaseLayout
@@ -243,6 +244,39 @@ import { showYearEnd, yearEndSalonLine } from "~data/year-end";
       )}
     </div>
   </section>
+
+  {(salonMenus[salon.slug]?.length ?? 0) > 0 && (
+    <section class="salon-price" id="menu-price" aria-labelledby="salon-price-h">
+      <div class="salon-area__inner">
+        <h2 id="salon-price-h" class="salon-area__h">メニュー・料金</h2>
+        <p class="salon-price__lead">
+          <span set:html={brandLabel(salon.name)} /> の通常料金（税込）です。HOT PEPPER Beauty の掲載と同じ内容です（{salonMenusCheckedAt.replace(/-/g, ".")} 確認）。
+          髪の長さ・状態や担当により変わることがあります。
+        </p>
+        {salonMenus[salon.slug]!.map((c) => (
+          <div class="salon-price__group">
+            <h3 class="salon-price__h">{c.category}</h3>
+            <dl class="salon-price__list">
+              {c.items.map((m) => (
+                <div class="salon-price__row">
+                  <dt>
+                    {m.name}
+                    {m.notes && m.notes.length > 0 && <span class="salon-price__note">{m.notes.join("・")}</span>}
+                  </dt>
+                  <dd>{m.price}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+        {salon.hotPepperUrl && (
+          <p class="salon-price__lead">
+            クーポン（割引の料金と対象の条件）と最新の価格は、<a href={`${salon.hotPepperUrl}coupon/`} target="_blank" rel="noopener">HOT PEPPER Beauty のクーポン・メニュー ↗</a> でご確認ください。
+          </p>
+        )}
+      </div>
+    </section>
+  )}
 
   <section class="salon-faq" aria-labelledby="salon-faq-h">
     <div class="salon-area__inner">
@@ -494,5 +528,57 @@ import { showYearEnd, yearEndSalonLine } from "~data/year-end";
     padding-left: 1.2em;
     line-height: 1.9;
     font-size: 14px;
+  }
+  .salon-price {
+    padding: 0 32px 48px;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 560px) {
+    .salon-price {
+      padding: 0 20px 40px;
+    }
+  }
+  .salon-price__lead {
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 16px;
+  }
+  .salon-price__group {
+    margin: 0 0 24px;
+  }
+  .salon-price__h {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid currentColor;
+  }
+  .salon-price__list {
+    margin: 0;
+  }
+  .salon-price__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .salon-price__row dt {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .salon-price__row dd {
+    flex: none;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .salon-price__note {
+    display: block;
+    font-size: 11.5px;
+    opacity: 0.7;
+    margin-top: 2px;
   }
 </style>
