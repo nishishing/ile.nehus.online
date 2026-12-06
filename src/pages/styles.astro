@@ -6,7 +6,10 @@
  *   「インスタの写真はスタイル写真のみでお願いしたいです！」
  *   各スタッフの最新12投稿から、髪型が主役の写真だけを選んだ（私物・食べ物・景色・告知画像・ロゴ・
  *   コラージュ・ステッカーの多いもの・自撮り・リールは外した）。1人6枚まで・横長は外した・EXIF は消した。
- *   写真ごとに担当スタッフと店舗を添える。それ以外の説明（カラー名・メニュー）は推測で書かない。
+ *   写真ごとに担当スタッフと店舗を添える。
+ * カラー名・メニュー（オーナー 2026-12-07「AIで判断か、インスタで判断でお願いします！」）:
+ *   ①投稿文に書いてあればそれ ②無ければ AI が写真から判断（言い切れないものは付けない）
+ *   ③ブリーチ回数は投稿文にあるときだけ。出どころは colorSource / menuSource（caption | ai）に残す（画面には出さない）。
  * それまでの HOT PEPPER Beauty の写真（原宿60枚＝journal-image-pool.json・名古屋/長岡＝HPB テンプレ）は
  *   このページでは使わない（journal-image-pool.json はコラムの画像として引き続き使う）。
  * 🔴 他社サロンの写真は使わない（他店の作品・他店の顧客）。長岡の高橋 雄太は、インスタが本人の別サロンの
@@ -91,11 +94,22 @@ const pageSchemas = [
               src={p.file}
               width={p.width}
               height={p.height}
-              alt={`${p.st!.nameJa}（${salon.name}・${salon.cityShort}）が手がけたヘアスタイル`}
+              alt={`${p.st!.nameJa}（${salon.name}・${salon.cityShort}）が手がけたヘアスタイル${p.colorName ? `（${p.colorName}）` : ""}`}
               loading="lazy"
               sizes="(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw"
             />
             </div>
+            {(p.colorName || p.menu) && (
+              <p class="styles-grid__label">
+                {p.colorName && <span class="styles-grid__color">{p.colorName}</span>}
+                {p.menu && (
+                  <span class="styles-grid__menu">
+                    {p.menu}
+                    {typeof p.bleachCount === "number" && `（ブリーチ${p.bleachCount}回）`}
+                  </span>
+                )}
+              </p>
+            )}
             <p class="styles-grid__credit">
               <a class="styles-grid__stylist" href={`/stylists/${p.st!.slug}`}>{p.st!.nameJa}</a>
               <a class="styles-grid__salon" href={`/salons/${salon.slug}`} set:html={brandLabel(salon.name)} />
@@ -228,6 +242,25 @@ const pageSchemas = [
   }
   .styles-group__more a {
     color: inherit;
+  }
+  .styles-grid__label {
+    margin: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.45;
+  }
+  .styles-grid__color {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .styles-grid__menu {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+  .styles-grid__label + .styles-grid__credit {
+    margin-top: 2px;
   }
   .styles-grid__credit {
     margin: 6px 0 0;
