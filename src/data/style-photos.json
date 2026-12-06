@@ -1,242 +1,1178 @@
 [
  {
-  "file": "/style-photos/nagoya-01.jpg",
+  "file": "/style-photos/ig-horibe-mihana-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "horibe-mihana"
  },
  {
-  "file": "/style-photos/nagoya-02.jpg",
+  "file": "/style-photos/ig-horibe-mihana-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "horibe-mihana"
  },
  {
-  "file": "/style-photos/nagoya-03.jpg",
+  "file": "/style-photos/ig-horibe-mihana-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "horibe-mihana"
  },
  {
-  "file": "/style-photos/nagoya-04.jpg",
+  "file": "/style-photos/ig-horibe-mihana-04.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "horibe-mihana"
  },
  {
-  "file": "/style-photos/nagoya-05.jpg",
+  "file": "/style-photos/ig-horibe-mihana-05.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "horibe-mihana"
  },
  {
-  "file": "/style-photos/nagoya-06.jpg",
+  "file": "/style-photos/ig-horibe-mihana-06.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "horibe-mihana"
  },
  {
-  "file": "/style-photos/nagoya-07.jpg",
+  "file": "/style-photos/ig-inoe-mizuki-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "inoe-mizuki"
  },
  {
-  "file": "/style-photos/nagoya-08.jpg",
+  "file": "/style-photos/ig-ishiyama-hazuki-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "ishiyama-hazuki"
  },
  {
-  "file": "/style-photos/nagoya-09.jpg",
+  "file": "/style-photos/ig-ishiyama-hazuki-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "ishiyama-hazuki"
  },
  {
-  "file": "/style-photos/nagoya-10.jpg",
+  "file": "/style-photos/ig-ishiyama-hazuki-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "ishiyama-hazuki"
  },
  {
-  "file": "/style-photos/nagoya-11.jpg",
+  "file": "/style-photos/ig-ishiyama-hazuki-04.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "ishiyama-hazuki"
  },
  {
-  "file": "/style-photos/nagoya-12.jpg",
+  "file": "/style-photos/ig-ishiyama-hazuki-05.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "ishiyama-hazuki"
  },
  {
-  "file": "/style-photos/nagoya-13.jpg",
+  "file": "/style-photos/ig-ishiyama-hazuki-06.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "ishiyama-hazuki"
  },
  {
-  "file": "/style-photos/nagoya-14.jpg",
+  "file": "/style-photos/ig-kanehara-sangi-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "kanehara-sangi"
  },
  {
-  "file": "/style-photos/nagoya-15.jpg",
+  "file": "/style-photos/ig-kanehara-sangi-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "kanehara-sangi"
  },
  {
-  "file": "/style-photos/nagoya-16.jpg",
+  "file": "/style-photos/ig-kanehara-sangi-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "kanehara-sangi"
  },
  {
-  "file": "/style-photos/nagoya-17.jpg",
+  "file": "/style-photos/ig-kanehara-sangi-04.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "kanehara-sangi"
  },
  {
-  "file": "/style-photos/nagoya-18.jpg",
+  "file": "/style-photos/ig-kanehara-sangi-05.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "kanehara-sangi"
  },
  {
-  "file": "/style-photos/nagoya-19.jpg",
+  "file": "/style-photos/ig-kanehara-sangi-06.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "kanehara-sangi"
  },
  {
-  "file": "/style-photos/nagoya-20.jpg",
+  "file": "/style-photos/ig-karino-yuri-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "karino-yuri"
  },
  {
-  "file": "/style-photos/nagoya-21.jpg",
+  "file": "/style-photos/ig-karino-yuri-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "karino-yuri"
  },
  {
-  "file": "/style-photos/nagoya-22.jpg",
+  "file": "/style-photos/ig-karino-yuri-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "karino-yuri"
  },
  {
-  "file": "/style-photos/nagoya-23.jpg",
+  "file": "/style-photos/ig-karino-yuri-04.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "karino-yuri"
  },
  {
-  "file": "/style-photos/nagoya-24.jpg",
+  "file": "/style-photos/ig-karino-yuri-05.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagoya"
+  "salon": "harajuku-a",
+  "stylist": "karino-yuri"
  },
  {
-  "file": "/style-photos/nagaoka-01.jpg",
+  "file": "/style-photos/ig-karino-yuri-06.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "karino-yuri"
  },
  {
-  "file": "/style-photos/nagaoka-02.jpg",
+  "file": "/style-photos/ig-oka-yushin-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "oka-yushin"
  },
  {
-  "file": "/style-photos/nagaoka-03.jpg",
+  "file": "/style-photos/ig-oka-yushin-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "oka-yushin"
  },
  {
-  "file": "/style-photos/nagaoka-04.jpg",
+  "file": "/style-photos/ig-oka-yushin-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "oka-yushin"
  },
  {
-  "file": "/style-photos/nagaoka-05.jpg",
+  "file": "/style-photos/ig-oka-yushin-04.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "oka-yushin"
  },
  {
-  "file": "/style-photos/nagaoka-06.jpg",
+  "file": "/style-photos/ig-oka-yushin-05.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "oka-yushin"
  },
  {
-  "file": "/style-photos/nagaoka-08.jpg",
+  "file": "/style-photos/ig-oka-yushin-06.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "oka-yushin"
  },
  {
-  "file": "/style-photos/nagaoka-09.jpg",
+  "file": "/style-photos/ig-sakai-motoki-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "sakai-motoki"
  },
  {
-  "file": "/style-photos/nagaoka-10.jpg",
+  "file": "/style-photos/ig-sakai-motoki-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "sakai-motoki"
  },
  {
-  "file": "/style-photos/nagaoka-11.jpg",
+  "file": "/style-photos/ig-sakai-motoki-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "sakai-motoki"
  },
  {
-  "file": "/style-photos/nagaoka-12.jpg",
+  "file": "/style-photos/ig-sakai-motoki-04.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "sakai-motoki"
  },
  {
-  "file": "/style-photos/nagaoka-13.jpg",
+  "file": "/style-photos/ig-sakai-motoki-05.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "sakai-motoki"
  },
  {
-  "file": "/style-photos/nagaoka-14.jpg",
+  "file": "/style-photos/ig-sakai-motoki-06.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "sakai-motoki"
  },
  {
-  "file": "/style-photos/nagaoka-15.jpg",
+  "file": "/style-photos/ig-watanabe-rina-01.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "watanabe-rina"
  },
  {
-  "file": "/style-photos/nagaoka-16.jpg",
+  "file": "/style-photos/ig-watanabe-rina-02.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "watanabe-rina"
  },
  {
-  "file": "/style-photos/nagaoka-17.jpg",
+  "file": "/style-photos/ig-watanabe-rina-03.jpg",
   "width": 960,
   "height": 1280,
-  "salon": "nagaoka"
+  "salon": "harajuku-a",
+  "stylist": "watanabe-rina"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-rina-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "watanabe-rina"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-rina-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "watanabe-rina"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-rina-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "watanabe-rina"
+ },
+ {
+  "file": "/style-photos/ig-yamazaki-ai-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "yamazaki-ai"
+ },
+ {
+  "file": "/style-photos/ig-yamazaki-ai-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "yamazaki-ai"
+ },
+ {
+  "file": "/style-photos/ig-yamazaki-ai-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "yamazaki-ai"
+ },
+ {
+  "file": "/style-photos/ig-yamazaki-ai-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "yamazaki-ai"
+ },
+ {
+  "file": "/style-photos/ig-yamazaki-ai-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "yamazaki-ai"
+ },
+ {
+  "file": "/style-photos/ig-yamazaki-ai-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-a",
+  "stylist": "yamazaki-ai"
+ },
+ {
+  "file": "/style-photos/ig-fukutani-amane-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "fukutani-amane"
+ },
+ {
+  "file": "/style-photos/ig-fukutani-amane-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "fukutani-amane"
+ },
+ {
+  "file": "/style-photos/ig-fukutani-amane-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "fukutani-amane"
+ },
+ {
+  "file": "/style-photos/ig-fukutani-amane-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "fukutani-amane"
+ },
+ {
+  "file": "/style-photos/ig-fukutani-amane-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "fukutani-amane"
+ },
+ {
+  "file": "/style-photos/ig-fukutani-amane-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "fukutani-amane"
+ },
+ {
+  "file": "/style-photos/ig-kashiwazaki-yusuke-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kashiwazaki-yusuke"
+ },
+ {
+  "file": "/style-photos/ig-kashiwazaki-yusuke-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kashiwazaki-yusuke"
+ },
+ {
+  "file": "/style-photos/ig-kashiwazaki-yusuke-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kashiwazaki-yusuke"
+ },
+ {
+  "file": "/style-photos/ig-kashiwazaki-yusuke-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kashiwazaki-yusuke"
+ },
+ {
+  "file": "/style-photos/ig-kashiwazaki-yusuke-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kashiwazaki-yusuke"
+ },
+ {
+  "file": "/style-photos/ig-kashiwazaki-yusuke-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kashiwazaki-yusuke"
+ },
+ {
+  "file": "/style-photos/ig-kawahara-ichika-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kawahara-ichika"
+ },
+ {
+  "file": "/style-photos/ig-kawahara-ichika-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kawahara-ichika"
+ },
+ {
+  "file": "/style-photos/ig-kawahara-ichika-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kawahara-ichika"
+ },
+ {
+  "file": "/style-photos/ig-kawahara-ichika-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kawahara-ichika"
+ },
+ {
+  "file": "/style-photos/ig-kawahara-ichika-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kawahara-ichika"
+ },
+ {
+  "file": "/style-photos/ig-kawahara-ichika-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kawahara-ichika"
+ },
+ {
+  "file": "/style-photos/ig-kitahara-sho-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kitahara-sho"
+ },
+ {
+  "file": "/style-photos/ig-kitahara-sho-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kitahara-sho"
+ },
+ {
+  "file": "/style-photos/ig-kitahara-sho-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kitahara-sho"
+ },
+ {
+  "file": "/style-photos/ig-kitahara-sho-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kitahara-sho"
+ },
+ {
+  "file": "/style-photos/ig-kitahara-sho-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kitahara-sho"
+ },
+ {
+  "file": "/style-photos/ig-kitahara-sho-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "kitahara-sho"
+ },
+ {
+  "file": "/style-photos/ig-miho-haruki-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "miho-haruki"
+ },
+ {
+  "file": "/style-photos/ig-nakauchi-hanae-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "nakauchi-hanae"
+ },
+ {
+  "file": "/style-photos/ig-nakauchi-hanae-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "nakauchi-hanae"
+ },
+ {
+  "file": "/style-photos/ig-nakauchi-hanae-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "nakauchi-hanae"
+ },
+ {
+  "file": "/style-photos/ig-nakauchi-hanae-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "nakauchi-hanae"
+ },
+ {
+  "file": "/style-photos/ig-nakauchi-hanae-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "nakauchi-hanae"
+ },
+ {
+  "file": "/style-photos/ig-nakauchi-hanae-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "nakauchi-hanae"
+ },
+ {
+  "file": "/style-photos/ig-ohara-ryuga-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "ohara-ryuga"
+ },
+ {
+  "file": "/style-photos/ig-ohara-ryuga-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "ohara-ryuga"
+ },
+ {
+  "file": "/style-photos/ig-ohara-ryuga-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "ohara-ryuga"
+ },
+ {
+  "file": "/style-photos/ig-ohara-ryuga-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "ohara-ryuga"
+ },
+ {
+  "file": "/style-photos/ig-ohara-ryuga-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "ohara-ryuga"
+ },
+ {
+  "file": "/style-photos/ig-ohara-ryuga-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "ohara-ryuga"
+ },
+ {
+  "file": "/style-photos/ig-sonoki-kyotaro-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sonoki-kyotaro"
+ },
+ {
+  "file": "/style-photos/ig-sonoki-kyotaro-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sonoki-kyotaro"
+ },
+ {
+  "file": "/style-photos/ig-sonoki-kyotaro-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sonoki-kyotaro"
+ },
+ {
+  "file": "/style-photos/ig-sonoki-kyotaro-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sonoki-kyotaro"
+ },
+ {
+  "file": "/style-photos/ig-sonoki-kyotaro-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sonoki-kyotaro"
+ },
+ {
+  "file": "/style-photos/ig-sonoki-kyotaro-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sonoki-kyotaro"
+ },
+ {
+  "file": "/style-photos/ig-sugita-konomu-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sugita-konomu"
+ },
+ {
+  "file": "/style-photos/ig-sugita-konomu-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "sugita-konomu"
+ },
+ {
+  "file": "/style-photos/ig-takahashi-rena-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "takahashi-rena"
+ },
+ {
+  "file": "/style-photos/ig-takahashi-rena-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "takahashi-rena"
+ },
+ {
+  "file": "/style-photos/ig-takahashi-rena-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "takahashi-rena"
+ },
+ {
+  "file": "/style-photos/ig-takahashi-rena-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "takahashi-rena"
+ },
+ {
+  "file": "/style-photos/ig-takahashi-rena-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "takahashi-rena"
+ },
+ {
+  "file": "/style-photos/ig-takahashi-rena-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "takahashi-rena"
+ },
+ {
+  "file": "/style-photos/ig-yukimatsu-hisa-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "yukimatsu-hisa"
+ },
+ {
+  "file": "/style-photos/ig-yukimatsu-hisa-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "yukimatsu-hisa"
+ },
+ {
+  "file": "/style-photos/ig-yukimatsu-hisa-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "yukimatsu-hisa"
+ },
+ {
+  "file": "/style-photos/ig-yukimatsu-hisa-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "yukimatsu-hisa"
+ },
+ {
+  "file": "/style-photos/ig-yukimatsu-hisa-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "yukimatsu-hisa"
+ },
+ {
+  "file": "/style-photos/ig-yukimatsu-hisa-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "harajuku-b",
+  "stylist": "yukimatsu-hisa"
+ },
+ {
+  "file": "/style-photos/ig-oginezawa-kyohei-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "oginezawa-kyohei"
+ },
+ {
+  "file": "/style-photos/ig-oginezawa-kyohei-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "oginezawa-kyohei"
+ },
+ {
+  "file": "/style-photos/ig-oginezawa-kyohei-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "oginezawa-kyohei"
+ },
+ {
+  "file": "/style-photos/ig-oginezawa-kyohei-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "oginezawa-kyohei"
+ },
+ {
+  "file": "/style-photos/ig-oginezawa-kyohei-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "oginezawa-kyohei"
+ },
+ {
+  "file": "/style-photos/ig-oginezawa-kyohei-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "oginezawa-kyohei"
+ },
+ {
+  "file": "/style-photos/ig-shimizu-mizuki-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shimizu-mizuki"
+ },
+ {
+  "file": "/style-photos/ig-shimizu-mizuki-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shimizu-mizuki"
+ },
+ {
+  "file": "/style-photos/ig-shimizu-mizuki-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shimizu-mizuki"
+ },
+ {
+  "file": "/style-photos/ig-shimizu-mizuki-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shimizu-mizuki"
+ },
+ {
+  "file": "/style-photos/ig-shimizu-mizuki-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shimizu-mizuki"
+ },
+ {
+  "file": "/style-photos/ig-shimizu-mizuki-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shimizu-mizuki"
+ },
+ {
+  "file": "/style-photos/ig-shindo-kanawa-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shindo-kanawa"
+ },
+ {
+  "file": "/style-photos/ig-shindo-kanawa-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shindo-kanawa"
+ },
+ {
+  "file": "/style-photos/ig-shindo-kanawa-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shindo-kanawa"
+ },
+ {
+  "file": "/style-photos/ig-shindo-kanawa-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shindo-kanawa"
+ },
+ {
+  "file": "/style-photos/ig-shindo-kanawa-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shindo-kanawa"
+ },
+ {
+  "file": "/style-photos/ig-shindo-kanawa-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "shindo-kanawa"
+ },
+ {
+  "file": "/style-photos/ig-takizawa-yoshinori-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "takizawa-yoshinori"
+ },
+ {
+  "file": "/style-photos/ig-takizawa-yoshinori-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "takizawa-yoshinori"
+ },
+ {
+  "file": "/style-photos/ig-takizawa-yoshinori-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "takizawa-yoshinori"
+ },
+ {
+  "file": "/style-photos/ig-takizawa-yoshinori-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "takizawa-yoshinori"
+ },
+ {
+  "file": "/style-photos/ig-takizawa-yoshinori-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "takizawa-yoshinori"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-miyu-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "watanabe-miyu"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-miyu-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "watanabe-miyu"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-miyu-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "watanabe-miyu"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-miyu-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "watanabe-miyu"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-miyu-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "watanabe-miyu"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-miyu-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagaoka",
+  "stylist": "watanabe-miyu"
+ },
+ {
+  "file": "/style-photos/ig-arimori-misato-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "arimori-misato"
+ },
+ {
+  "file": "/style-photos/ig-arimori-misato-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "arimori-misato"
+ },
+ {
+  "file": "/style-photos/ig-arimori-misato-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "arimori-misato"
+ },
+ {
+  "file": "/style-photos/ig-arimori-misato-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "arimori-misato"
+ },
+ {
+  "file": "/style-photos/ig-arimori-misato-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "arimori-misato"
+ },
+ {
+  "file": "/style-photos/ig-arimori-misato-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "arimori-misato"
+ },
+ {
+  "file": "/style-photos/ig-kuwamoto-atsushi-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "kuwamoto-atsushi"
+ },
+ {
+  "file": "/style-photos/ig-kuwamoto-atsushi-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "kuwamoto-atsushi"
+ },
+ {
+  "file": "/style-photos/ig-kuwamoto-atsushi-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "kuwamoto-atsushi"
+ },
+ {
+  "file": "/style-photos/ig-kuwamoto-atsushi-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "kuwamoto-atsushi"
+ },
+ {
+  "file": "/style-photos/ig-kuwamoto-atsushi-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "kuwamoto-atsushi"
+ },
+ {
+  "file": "/style-photos/ig-kuwamoto-atsushi-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "kuwamoto-atsushi"
+ },
+ {
+  "file": "/style-photos/ig-nishimura-ryuto-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "nishimura-ryuto"
+ },
+ {
+  "file": "/style-photos/ig-nishimura-ryuto-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "nishimura-ryuto"
+ },
+ {
+  "file": "/style-photos/ig-nishimura-ryuto-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "nishimura-ryuto"
+ },
+ {
+  "file": "/style-photos/ig-nishimura-ryuto-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "nishimura-ryuto"
+ },
+ {
+  "file": "/style-photos/ig-nishimura-ryuto-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "nishimura-ryuto"
+ },
+ {
+  "file": "/style-photos/ig-nishimura-ryuto-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "nishimura-ryuto"
+ },
+ {
+  "file": "/style-photos/ig-ono-shoki-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "ono-shoki"
+ },
+ {
+  "file": "/style-photos/ig-ono-shoki-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "ono-shoki"
+ },
+ {
+  "file": "/style-photos/ig-ono-shoki-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "ono-shoki"
+ },
+ {
+  "file": "/style-photos/ig-ono-shoki-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "ono-shoki"
+ },
+ {
+  "file": "/style-photos/ig-ono-shoki-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "ono-shoki"
+ },
+ {
+  "file": "/style-photos/ig-ono-shoki-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "ono-shoki"
+ },
+ {
+  "file": "/style-photos/ig-tanogami-yoshiho-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "tanogami-yoshiho"
+ },
+ {
+  "file": "/style-photos/ig-tanogami-yoshiho-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "tanogami-yoshiho"
+ },
+ {
+  "file": "/style-photos/ig-tanogami-yoshiho-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "tanogami-yoshiho"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-shika-01.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "watanabe-shika"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-shika-02.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "watanabe-shika"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-shika-03.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "watanabe-shika"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-shika-04.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "watanabe-shika"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-shika-05.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "watanabe-shika"
+ },
+ {
+  "file": "/style-photos/ig-watanabe-shika-06.jpg",
+  "width": 960,
+  "height": 1280,
+  "salon": "nagoya",
+  "stylist": "watanabe-shika"
  }
 ]

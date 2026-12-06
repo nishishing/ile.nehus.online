@@ -1,13 +1,16 @@
 ---
 /**
  * /styles — スタイルギャラリー（2026-10-14・オーナー依頼「内容量をもう少し充実させたい」）。
- * 写真は自社店舗の HOT PEPPER Beauty スタイル写真（journal-image-pool.json と同じ60枚）。
- * 名古屋・長岡は style-photos.json（2026-12-06 オーナー「栄、長岡おk」・HPB担当3 経由）。
- *    各店が HPB に自分で載せていたスタイル写真（6/4 に写したテンプレ）から選び、生成画像らしいもの・
- *    出どころの見分けがつかないものは外した。撮影情報（EXIF）は消してある。
- * 🔴 他社サロンの写真は使わない（他店の作品・他店の顧客）。写真ごとの説明データは無いので、
- *    説明文を推測で作らず、店舗名だけを添える（HPB のスタイル名・メニュー欄は検索用の語の並びで、
- *    施術内容ではない＝載せない。HPB担当3 2026-12-06）。
+ * 2026-12-07 から写真は **スタッフ本人のインスタのスタイル写真**（style-photos.json の ig-*.jpg）。
+ *   オーナー 12/6「スタッフの声かけしなくていいので、スタッフ全員分のスタイル写真を上げてください！」
+ *   「インスタの写真はスタイル写真のみでお願いしたいです！」
+ *   各スタッフの最新12投稿から、髪型が主役の写真だけを選んだ（私物・食べ物・景色・告知画像・ロゴ・
+ *   コラージュ・ステッカーの多いもの・自撮り・リールは外した）。1人6枚まで・横長は外した・EXIF は消した。
+ *   写真ごとに担当スタッフと店舗を添える。それ以外の説明（カラー名・メニュー）は推測で書かない。
+ * それまでの HOT PEPPER Beauty の写真（原宿60枚＝journal-image-pool.json・名古屋/長岡＝HPB テンプレ）は
+ *   このページでは使わない（journal-image-pool.json はコラムの画像として引き続き使う）。
+ * 🔴 他社サロンの写真は使わない（他店の作品・他店の顧客）。長岡の高橋 雄太は、インスタが本人の別サロンの
+ *   アカウントのため対象外。
  */
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
@@ -15,24 +18,32 @@ import Picture from "~components/Picture.astro";
 import { brandLabel } from "~lib/brand";
 import { getSalons } from "~lib/content";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
-import pool from "../data/journal-image-pool.json";
+import { stylists } from "~data/stylists";
 import stylePhotos from "../data/style-photos.json";
 
 const salons = await getSalons();
-// プールの store 値 → 店舗
-const STORE_TO_SALON: Record<string, string> = { ile: "harajuku-a", nehus: "harajuku-b" };
+const stylistBySlug = new Map(stylists.map((st) => [st.slug, st]));
+// 店ごとに、スタッフを順番に1枚ずつ並べる（同じ人の写真が続かないように）
+function interleave<T extends { stylist: string }>(items: T[]): T[] {
+  const byStylist = new Map<string, T[]>();
+  for (const it of items) byStylist.set(it.stylist, [...(byStylist.get(it.stylist) ?? []), it]);
+  const lists = [...byStylist.values()];
+  const out: T[] = [];
+  for (let i = 0; lists.some((l) => l.length > i); i++) for (const l of lists) if (l[i]) out.push(l[i]);
+  return out;
+}
 const groups = salons
   .map((salon) => ({
     salon,
-    photos: [
-      ...pool.filter((p) => STORE_TO_SALON[p.store] === salon.slug),
-      ...stylePhotos.filter((p) => p.salon === salon.slug),
-    ],
+    photos: interleave(stylePhotos.filter((p) => p.salon === salon.slug))
+      .map((p) => ({ ...p, st: stylistBySlug.get(p.stylist) }))
+      .filter((p) => p.st),
   }))
   .filter((g) => g.photos.length > 0);
+const photoCount = groups.reduce((n, g) => n + g.photos.length, 0);
 
 const description =
-  "iLe（イル）の原宿・名古屋・長岡の店舗で手がけたヘアスタイルの写真。ブリーチ・ハイトーン・バレイヤージュ・デザインカラーなど。最新のスタイルは各店の HOT PEPPER Beauty でもご覧いただけます。";
+  "iLe（イル）の原宿・名古屋・長岡のスタイリスト・アシスタントが手がけたヘアスタイルの写真。ブリーチ・ハイトーン・バレイヤージュ・デザインカラーなど。担当者ごとのスタイルは各スタッフのページとインスタグラムでもご覧いただけます。";
 
 const pageSchemas = [
   breadcrumbSchema([
@@ -53,8 +64,8 @@ const pageSchemas = [
 
   <section class="styles-intro" aria-label="このページについて">
     <p>
-      iLe の店舗で実際に手がけたスタイルの一部です。最新のスタイルや担当者は、
-      各店の HOT PEPPER Beauty でもご覧いただけます。
+      iLe のスタッフが手がけたスタイルを、各スタッフのインスタグラムから集めました（{photoCount}枚）。
+      写真の下の名前から、担当スタッフのページをご覧いただけます。
     </p>
     <nav class="styles-filter" aria-label="店舗で絞り込む" data-styles-filter hidden>
       <button type="button" data-filter="all" aria-pressed="true">すべて</button>
@@ -79,12 +90,15 @@ const pageSchemas = [
               src={p.file}
               width={p.width}
               height={p.height}
-              alt={`${salon.name}（${salon.cityShort}）で手がけたヘアスタイル`}
+              alt={`${p.st!.nameJa}（${salon.name}・${salon.cityShort}）が手がけたヘアスタイル`}
               loading="lazy"
               sizes="(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw"
             />
             </div>
-            <a class="styles-grid__salon" href={`/salons/${salon.slug}`} set:html={brandLabel(salon.name)} />
+            <p class="styles-grid__credit">
+              <a class="styles-grid__stylist" href={`/stylists/${p.st!.slug}`}>{p.st!.nameJa}</a>
+              <a class="styles-grid__salon" href={`/salons/${salon.slug}`} set:html={brandLabel(salon.name)} />
+            </p>
           </li>
         ))}
       </ul>
@@ -214,9 +228,25 @@ const pageSchemas = [
   .styles-group__more a {
     color: inherit;
   }
+  .styles-grid__credit {
+    margin: 6px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    line-height: 1.5;
+  }
+  .styles-grid__stylist {
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    color: inherit;
+    text-decoration: none;
+  }
+  .styles-grid__stylist:hover {
+    text-decoration: underline;
+  }
   .styles-grid__salon {
-    display: block;
-    margin-top: 6px;
+    display: inline-block;
     font-size: 11.5px;
     letter-spacing: 0.06em;
     text-decoration: none;
