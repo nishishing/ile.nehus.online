@@ -8,6 +8,7 @@ import { showYearEnd } from "~data/year-end";
 import Footer from "~components/Footer.astro";
 import Floating from "~components/Floating.astro";
 import Motion from "~components/Motion.astro";
+import GoogleAnalytics from "~components/GoogleAnalytics.astro";
 import { getJournalPosts } from "~lib/content";
 import { isUnified } from "~lib/brand-state";
 
@@ -59,6 +60,7 @@ const latestPost = hideFloating
       lang={lang}
     />
     <slot name="head" />
+    <GoogleAnalytics />
     {cfBeaconToken && (
       <script
         is:inline

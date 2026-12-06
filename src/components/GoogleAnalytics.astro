@@ -1,0 +1,21 @@
+---
+// Google アナリティクス 4（LLMO 施策⑥ 2026-12-06・プロパティ「LLMO」）。
+// 本番ドメインで開いたときだけ読み込む（プレビュー・手元の確認を数えない）。
+// 入れるのは gtag.js だけ。Google タグ（GTM-…）とは二重にしない。
+// 海外向けページ（GlobalLayout）は海外サイト担当の持ち場なので、ここからは入れていない。
+const gaId = "G-VCRPQ4PP6B";
+const gaHost = "ile-hair-harajuku.com";
+---
+
+<script is:inline define:vars={{ gaId, gaHost }}>
+  if (location.hostname === gaHost) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", gaId);
+  }
+</script>
