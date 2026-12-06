@@ -16,3 +16,9 @@
 /stylists/yokoyama-ichika /stylists 301
 /tag/nehus /story 301
 /tag/nehus/ /story 301
+
+# 2026-12-06 LLMO 確定施策④: 1店だけの地域ページは店舗ページと重なるので店舗ページへまとめる
+/area/nagoya /salons/nagoya 301
+/area/nagoya/ /salons/nagoya 301
+/area/nagaoka /salons/nagaoka 301
+/area/nagaoka/ /salons/nagaoka 301

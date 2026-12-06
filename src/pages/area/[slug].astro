@@ -1,6 +1,6 @@
 ---
 /**
- * /area/{harajuku|nagoya|nagaoka} — 地域×施術の案内ページ（2026-10-20 オーナー選択「地域×施術の専用ページ」）。
+ * /area/harajuku — 地域×施術の案内ページ（2026-10-20 オーナー選択「地域×施術の専用ページ」）。
  * 「原宿でブリーチが上手い美容室」のような、店名を入れない質問に答える入口。
  * 🔴 中身は salons.ts / site.ts（確定ファクト集準拠）と既存記事へのリンクだけ。
  *    「人気」「No.1」「一番」など比べる言い方、店ごとの得意メニュー、確かめていない数字は書かない。
@@ -27,20 +27,8 @@ export function getStaticPaths() {
       salonSlugs: ["harajuku-a", "harajuku-b"],
       articleWords: ["原宿", "表参道"],
     },
-    {
-      slug: "nagoya",
-      name: "名古屋・栄",
-      heroTitle: "NAGOYA",
-      salonSlugs: ["nagoya"],
-      articleWords: ["名古屋", "栄"],
-    },
-    {
-      slug: "nagaoka",
-      name: "新潟・長岡",
-      heroTitle: "NAGAOKA",
-      salonSlugs: ["nagaoka"],
-      articleWords: ["長岡", "新潟"],
-    },
+    // 名古屋・長岡の /area は店舗ページと中身が重なるため、/salons/nagoya・/salons/nagaoka へ 301 でまとめた
+    // （LLMO 確定施策④ 2026-12-06・public/_redirects）。1店しかない地域はここに足さない
   ] as const;
   return AREAS.map((a) => ({ params: { slug: a.slug }, props: { area: a } }));
 }
