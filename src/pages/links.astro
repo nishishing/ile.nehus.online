@@ -12,6 +12,7 @@
  * 予約の URL は src/data/salons.ts の hotPepperUrl をそのまま使う（二重に持たない）。
  */
 import BaseHead from "~components/BaseHead.astro";
+import GoogleAnalytics from "~components/GoogleAnalytics.astro";
 import { salons } from "~data/salons";
 
 const IRIDA_SHOP = "https://ileing.stores.jp";
@@ -51,6 +52,7 @@ const description =
 <html lang="ja">
   <head>
     <BaseHead title="Links — ご予約・ショップ・求人" description={description} />
+    <GoogleAnalytics />
   </head>
   <body class="links-body">
     <a href="#main" class="skip-link">本文へスキップ</a>

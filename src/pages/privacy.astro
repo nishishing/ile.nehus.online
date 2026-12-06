@@ -4,7 +4,7 @@ import PageHero from "~components/PageHero.astro";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import { site } from "~data/site";
 
-const description = `美容室 iLe を運営する ${site.companyName} のプライバシーポリシー。お客様の個人情報の取得・利用目的・管理・第三者提供・お問い合わせ窓口についての取り扱いを定めています。`;
+const description = `美容室 iLe を運営する ${site.companyName} のプライバシーポリシー。お客様の個人情報の取得・利用目的・管理・第三者提供・アクセス解析・お問い合わせ窓口についての取り扱いを定めています。`;
 
 const pageSchemas = [
   breadcrumbSchema([
@@ -47,19 +47,28 @@ const pageSchemas = [
       お客様ご本人から個人情報の開示・訂正・削除のご要望があった場合、本人確認の上、合理的な範囲で速やかに対応いたします。
     </p>
 
-    <h2>5. お問い合わせ</h2>
+    <h2>5. アクセス解析ツールについて</h2>
+    <p>
+      当社のウェブサイトでは、利用状況を把握してサイトの改善に役立てるため、Google LLC が提供するアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは Cookie を使用して、閲覧したページや滞在時間などのデータを収集します。このデータは匿名で収集されており、個人を特定するものではありません。
+    </p>
+    <p>
+      データの収集は、お使いのブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener" target="_blank">Google アナリティクス オプトアウト アドオン</a>を利用することで拒否できます。Google によるデータの取り扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener" target="_blank">Google のポリシーと規約</a>をご覧ください。
+    </p>
+
+    <h2>6. お問い合わせ</h2>
     <p>
       個人情報の取り扱いに関するお問い合わせは下記までお願いいたします。<br />
       <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
     </p>
 
-    <h2>6. 改定について</h2>
+    <h2>7. 改定について</h2>
     <p>
       本ポリシーは、法令の変更等により予告なく改定されることがあります。最新版は本ページにて公開いたします。
     </p>
 
     <p class="legal-article__meta">
       制定日：2026年8月1日<br />
+      改定日：2026年12月7日<br />
       {site.companyName}（{site.companyNameLatin}）
     </p>
   </article>
