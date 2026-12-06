@@ -2,7 +2,7 @@
 import BaseLayout from "~layouts/BaseLayout.astro";
 import { brandLabel } from "~lib/brand";
 import PageHero from "~components/PageHero.astro";
-import { getSalons, getStylists } from "~lib/content";
+import { getSalons, getStylists, getJournalPosts } from "~lib/content";
 import StylistCard from "~components/StylistCard.astro";
 import Picture from "~components/Picture.astro";
 import {
@@ -86,6 +86,14 @@ const specialtyCounts = (() => {
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 })();
 const salonNotes = SALON_NOTES[salon.slug] ?? [];
+// 関連コラム（名古屋・長岡の /area を店舗ページへまとめたときに移した・LLMO 確定施策④ 2026-12-06）
+const RELATED_WORDS: Record<string, string[]> = { nagoya: ["名古屋", "栄で"], nagaoka: ["長岡", "新潟"] };
+const relatedPosts = RELATED_WORDS[salon.slug]
+  ? (await getJournalPosts())
+      .filter((p) => RELATED_WORDS[salon.slug]!.some((w) => p.title.includes(w)))
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+      .slice(0, 6)
+  : [];
 const sibling = SIBLING[salon.slug] ? (await getSalons()).find((x) => x.slug === SIBLING[salon.slug]) : undefined;
 const salonFaq = [
   {
@@ -222,6 +230,16 @@ import { showYearEnd, yearEndSalonLine } from "~data/year-end";
         <p class="salon-area__lead salon-area__more">
           原宿でブリーチの美容室を選ぶときに見てほしい点は、<a href="/journal/choosing-harajuku-bleach-salon">原宿でブリーチが得意な美容室の選び方</a>にまとめています。
         </p>
+      )}
+      {relatedPosts.length > 0 && (
+        <>
+          <h3 class="salon-area__h3">関連コラム</h3>
+          <ul class="salon-area__posts">
+            {relatedPosts.map((p) => (
+              <li><a href={`/journal/${p.slug}`}>{p.title}</a></li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   </section>
@@ -465,5 +483,16 @@ import { showYearEnd, yearEndSalonLine } from "~data/year-end";
   }
   @media (min-width: 700px) {
     .salon-stylists__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .salon-area__h3 {
+    margin: 28px 0 10px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+  .salon-area__posts {
+    margin: 0;
+    padding-left: 1.2em;
+    line-height: 1.9;
+    font-size: 14px;
   }
 </style>
