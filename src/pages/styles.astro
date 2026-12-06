@@ -2,8 +2,12 @@
 /**
  * /styles — スタイルギャラリー（2026-10-14・オーナー依頼「内容量をもう少し充実させたい」）。
  * 写真は自社店舗の HOT PEPPER Beauty スタイル写真（journal-image-pool.json と同じ60枚）。
+ * 名古屋・長岡は style-photos.json（2026-12-06 オーナー「栄、長岡おk」・HPB担当3 経由）。
+ *    各店が HPB に自分で載せていたスタイル写真（6/4 に写したテンプレ）から選び、生成画像らしいもの・
+ *    出どころの見分けがつかないものは外した。撮影情報（EXIF）は消してある。
  * 🔴 他社サロンの写真は使わない（他店の作品・他店の顧客）。写真ごとの説明データは無いので、
- *    説明文を推測で作らず、店舗名だけを添える。
+ *    説明文を推測で作らず、店舗名だけを添える（HPB のスタイル名・メニュー欄は検索用の語の並びで、
+ *    施術内容ではない＝載せない。HPB担当3 2026-12-06）。
  */
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
@@ -12,6 +16,7 @@ import { brandLabel } from "~lib/brand";
 import { getSalons } from "~lib/content";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import pool from "../data/journal-image-pool.json";
+import stylePhotos from "../data/style-photos.json";
 
 const salons = await getSalons();
 // プールの store 値 → 店舗
@@ -19,12 +24,15 @@ const STORE_TO_SALON: Record<string, string> = { ile: "harajuku-a", nehus: "hara
 const groups = salons
   .map((salon) => ({
     salon,
-    photos: pool.filter((p) => STORE_TO_SALON[p.store] === salon.slug),
+    photos: [
+      ...pool.filter((p) => STORE_TO_SALON[p.store] === salon.slug),
+      ...stylePhotos.filter((p) => p.salon === salon.slug),
+    ],
   }))
   .filter((g) => g.photos.length > 0);
 
 const description =
-  "iLe（イル）の原宿の店舗で手がけたヘアスタイルの写真。ブリーチ・ハイトーン・バレイヤージュ・デザインカラーなど。最新のスタイルは各店の HOT PEPPER Beauty でもご覧いただけます。";
+  "iLe（イル）の原宿・名古屋・長岡の店舗で手がけたヘアスタイルの写真。ブリーチ・ハイトーン・バレイヤージュ・デザインカラーなど。最新のスタイルは各店の HOT PEPPER Beauty でもご覧いただけます。";
 
 const pageSchemas = [
   breadcrumbSchema([
@@ -65,6 +73,7 @@ const pageSchemas = [
       <ul class="styles-grid">
         {photos.map((p) => (
           <li class="styles-grid__item">
+            <div class="styles-grid__frame">
             <Picture
               class="styles-grid__img"
               src={p.file}
@@ -74,6 +83,8 @@ const pageSchemas = [
               loading="lazy"
               sizes="(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw"
             />
+            </div>
+            <a class="styles-grid__salon" href={`/salons/${salon.slug}`} set:html={brandLabel(salon.name)} />
           </li>
         ))}
       </ul>
@@ -178,19 +189,19 @@ const pageSchemas = [
       grid-template-columns: repeat(4, 1fr);
     }
   }
-  .styles-grid__item {
+  .styles-grid__frame {
     aspect-ratio: 3 / 4;
     overflow: hidden;
     background: var(--color-pearl);
   }
-  .styles-grid__item :global(.styles-grid__img) {
+  .styles-grid__frame :global(.styles-grid__img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     transition: transform 0.6s ease;
   }
-  .styles-grid__item:hover :global(.styles-grid__img) {
+  .styles-grid__frame:hover :global(.styles-grid__img) {
     transform: scale(1.03);
   }
   .styles-group__more {
@@ -202,5 +213,17 @@ const pageSchemas = [
   }
   .styles-group__more a {
     color: inherit;
+  }
+  .styles-grid__salon {
+    display: block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    opacity: 0.75;
+  }
+  .styles-grid__salon:hover {
+    opacity: 1;
+    text-decoration: underline;
   }
 </style>
