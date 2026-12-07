@@ -5,7 +5,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "horibe-mihana",
-  "igPost": "Dgcflmyo2nk"
+  "igPost": "Dgcflmyo2nk",
+  "colorName": "グレー×ブルーのインナーカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-horibe-mihana-02.jpg",
@@ -13,7 +17,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "horibe-mihana",
-  "igPost": "DgaCV9ho_xE"
+  "igPost": "DgaCV9ho_xE",
+  "colorName": "ブラウン×ブルーのインナーカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-horibe-mihana-03.jpg",
@@ -21,7 +29,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "horibe-mihana",
-  "igPost": "DgFnwB_o1aP"
+  "igPost": "DgFnwB_o1aP",
+  "colorName": "ラベンダー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-horibe-mihana-04.jpg",
@@ -29,7 +41,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "horibe-mihana",
-  "igPost": "Dfewtolnyl5"
+  "igPost": "Dfewtolnyl5",
+  "colorName": "ブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-horibe-mihana-05.jpg",
@@ -37,7 +53,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "horibe-mihana",
-  "igPost": "DfW1dYzH8-E"
+  "igPost": "DfW1dYzH8-E",
+  "colorName": "ワインレッド",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-horibe-mihana-06.jpg",
@@ -45,7 +65,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "horibe-mihana",
-  "igPost": "De9aJq5nwnJ"
+  "igPost": "De9aJq5nwnJ",
+  "colorName": "ブラック×イエロー・パープルのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-inoe-mizuki-01.jpg",
@@ -53,7 +77,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "inoe-mizuki",
-  "igPost": "DfCgiPeGQZl"
+  "igPost": "DfCgiPeGQZl",
+  "colorName": "オレンジ×パープルのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ishiyama-hazuki-01.jpg",
@@ -61,7 +89,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "ishiyama-hazuki",
-  "igPost": "DMFu2G9y5ON"
+  "igPost": "DMFu2G9y5ON",
+  "colorName": "ピンク×グリーンのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ishiyama-hazuki-02.jpg",
@@ -69,7 +101,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "ishiyama-hazuki",
-  "igPost": "DKuO8nIyIK8"
+  "igPost": "DKuO8nIyIK8",
+  "colorName": "マゼンタピンク",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ishiyama-hazuki-03.jpg",
@@ -77,7 +113,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "ishiyama-hazuki",
-  "igPost": "DgC-yTTopD5"
+  "igPost": "DgC-yTTopD5",
+  "colorName": "ベージュ×パープルのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ishiyama-hazuki-04.jpg",
@@ -85,7 +125,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "ishiyama-hazuki",
-  "igPost": "DgASub7ILot"
+  "igPost": "DgASub7ILot",
+  "colorName": "ダークパープル",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ishiyama-hazuki-05.jpg",
@@ -93,7 +137,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "ishiyama-hazuki",
-  "igPost": "DfmXi_cmtI_"
+  "igPost": "DfmXi_cmtI_",
+  "colorName": "グリーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ishiyama-hazuki-06.jpg",
@@ -101,7 +149,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "ishiyama-hazuki",
-  "igPost": "DfPGhSNIobQ"
+  "igPost": "DfPGhSNIobQ",
+  "colorName": "ブラウン×パープルのデザインカラー",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kanehara-sangi-01.jpg",
@@ -109,7 +161,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "kanehara-sangi",
-  "igPost": "DQdJ1K3EhZW"
+  "igPost": "DQdJ1K3EhZW",
+  "colorName": "オレンジ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kanehara-sangi-02.jpg",
@@ -117,7 +173,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "kanehara-sangi",
-  "igPost": "DTzEaJ6Eg2A"
+  "igPost": "DTzEaJ6Eg2A",
+  "colorName": "ホワイト×ブラック",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kanehara-sangi-03.jpg",
@@ -125,7 +185,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "kanehara-sangi",
-  "igPost": "DOGc5G4ksRV"
+  "igPost": "DOGc5G4ksRV",
+  "colorName": "ブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kanehara-sangi-04.jpg",
@@ -133,7 +197,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "kanehara-sangi",
-  "igPost": "Dgi6AYZCOmm"
+  "igPost": "Dgi6AYZCOmm",
+  "colorName": "ライトブルー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kanehara-sangi-05.jpg",
@@ -141,7 +209,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "kanehara-sangi",
-  "igPost": "Dgd5m4LmIw5"
+  "igPost": "Dgd5m4LmIw5",
+  "colorName": "ピンクのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kanehara-sangi-06.jpg",
@@ -149,7 +221,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "kanehara-sangi",
-  "igPost": "DgYy1WpmN-u"
+  "igPost": "DgYy1WpmN-u",
+  "colorName": "ペールピンク×ピンク",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-karino-yuri-01.jpg",
@@ -157,7 +233,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "karino-yuri",
-  "igPost": "DfVsmolhmCn"
+  "igPost": "DfVsmolhmCn",
+  "colorName": "ラベンダーピンク",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-karino-yuri-02.jpg",
@@ -173,7 +253,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "karino-yuri",
-  "igPost": "Ddba_9MJ3Ql"
+  "igPost": "Ddba_9MJ3Ql",
+  "colorName": "ホワイトベージュのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-karino-yuri-04.jpg",
@@ -181,7 +265,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "karino-yuri",
-  "igPost": "DXtyZU7iT1P"
+  "igPost": "DXtyZU7iT1P",
+  "colorName": "ペールピンク",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-karino-yuri-05.jpg",
@@ -189,7 +277,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "karino-yuri",
-  "igPost": "DZIF_sOJhZz"
+  "igPost": "DZIF_sOJhZz",
+  "colorName": "オレンジ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-karino-yuri-06.jpg",
@@ -197,7 +289,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "karino-yuri",
-  "igPost": "DZckZMXJ5FB"
+  "igPost": "DZckZMXJ5FB",
+  "colorName": "ピンク×ブルー×パープルのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oka-yushin-01.jpg",
@@ -205,7 +301,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "oka-yushin",
-  "igPost": "DbvRWazlOkv"
+  "igPost": "DbvRWazlOkv",
+  "colorName": "オリーブ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oka-yushin-02.jpg",
@@ -213,7 +313,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "oka-yushin",
-  "igPost": "DcWaBaelCF4"
+  "igPost": "DcWaBaelCF4",
+  "colorName": "ボルドーブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oka-yushin-03.jpg",
@@ -221,7 +325,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "oka-yushin",
-  "igPost": "DZclgIXg2jK"
+  "igPost": "DZclgIXg2jK",
+  "colorName": "ホワイト",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oka-yushin-04.jpg",
@@ -229,7 +337,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "oka-yushin",
-  "igPost": "DfyG8Awk8mr"
+  "igPost": "DfyG8Awk8mr",
+  "colorName": "オレンジブラウン",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oka-yushin-05.jpg",
@@ -237,7 +349,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "oka-yushin",
-  "igPost": "DdwDClPB3z6"
+  "igPost": "DdwDClPB3z6",
+  "colorName": "ピンクブラウン",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oka-yushin-06.jpg",
@@ -245,7 +361,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "oka-yushin",
-  "igPost": "DdGoCj-lN1A"
+  "igPost": "DdGoCj-lN1A",
+  "colorName": "ミントベージュ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sakai-motoki-01.jpg",
@@ -253,7 +373,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "sakai-motoki",
-  "igPost": "Db-b-9klD9r"
+  "igPost": "Db-b-9klD9r",
+  "colorName": "ブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sakai-motoki-02.jpg",
@@ -261,7 +385,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "sakai-motoki",
-  "igPost": "DQb2f-rD3px"
+  "igPost": "DQb2f-rD3px",
+  "colorName": "ブラック×ベージュのメッシュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sakai-motoki-03.jpg",
@@ -269,7 +397,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "sakai-motoki",
-  "igPost": "DXo_wjCk_Os"
+  "igPost": "DXo_wjCk_Os",
+  "colorName": "ピンク×オレンジのポイントカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sakai-motoki-04.jpg",
@@ -277,7 +409,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "sakai-motoki",
-  "igPost": "DgkEAPNE4iQ"
+  "igPost": "DgkEAPNE4iQ",
+  "colorName": "プラチナブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sakai-motoki-05.jpg",
@@ -285,7 +421,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "sakai-motoki",
-  "igPost": "DghqUKHk1_h"
+  "igPost": "DghqUKHk1_h",
+  "colorName": "イエローブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sakai-motoki-06.jpg",
@@ -293,7 +433,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "sakai-motoki",
-  "igPost": "DgXmuxuEwZX"
+  "igPost": "DgXmuxuEwZX",
+  "colorName": "イエローブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-rina-01.jpg",
@@ -301,7 +445,9 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "watanabe-rina",
-  "igPost": "DeZOWykAd0C"
+  "igPost": "DeZOWykAd0C",
+  "menu": "カット",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-watanabe-rina-02.jpg",
@@ -309,7 +455,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "watanabe-rina",
-  "igPost": "DcpCUQTEk8G"
+  "igPost": "DcpCUQTEk8G",
+  "colorName": "ブラック×オレンジ×ブロンドのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-rina-03.jpg",
@@ -317,7 +467,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "watanabe-rina",
-  "igPost": "DghuhakHeTM"
+  "igPost": "DghuhakHeTM",
+  "colorName": "オレンジブラウン",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-rina-04.jpg",
@@ -325,7 +479,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "watanabe-rina",
-  "igPost": "DgXWH-1HdSy"
+  "igPost": "DgXWH-1HdSy",
+  "colorName": "ブラック×ピンクのブロッキングカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-rina-05.jpg",
@@ -333,7 +491,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "watanabe-rina",
-  "igPost": "DgPj0o1HYLf"
+  "igPost": "DgPj0o1HYLf",
+  "colorName": "ブラック×シルバーのメッシュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-rina-06.jpg",
@@ -341,7 +503,9 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "watanabe-rina",
-  "igPost": "DgKsPhQnQo6"
+  "igPost": "DgKsPhQnQo6",
+  "menu": "カット",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-yamazaki-ai-01.jpg",
@@ -349,7 +513,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "yamazaki-ai",
-  "igPost": "DgfD2MgH2tv"
+  "igPost": "DgfD2MgH2tv",
+  "colorName": "ブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-yamazaki-ai-02.jpg",
@@ -357,7 +525,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "yamazaki-ai",
-  "igPost": "DgUpmFdTONn"
+  "igPost": "DgUpmFdTONn",
+  "colorName": "ブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yamazaki-ai-03.jpg",
@@ -365,7 +537,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "yamazaki-ai",
-  "igPost": "DgKcl6gnz8e"
+  "igPost": "DgKcl6gnz8e",
+  "colorName": "ピンクベージュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yamazaki-ai-04.jpg",
@@ -373,7 +549,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "yamazaki-ai",
-  "igPost": "Df65y2PzPJb"
+  "igPost": "Df65y2PzPJb",
+  "colorName": "ラベンダー",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yamazaki-ai-05.jpg",
@@ -381,7 +561,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "yamazaki-ai",
-  "igPost": "Df1q7Mkz_6_"
+  "igPost": "Df1q7Mkz_6_",
+  "colorName": "ブルーのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yamazaki-ai-06.jpg",
@@ -389,7 +573,11 @@
   "height": 1280,
   "salon": "harajuku-a",
   "stylist": "yamazaki-ai",
-  "igPost": "DfzOhL4H2pP"
+  "igPost": "DfzOhL4H2pP",
+  "colorName": "ブラウン×レッドのグラデーション",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-fukutani-amane-01.jpg",
@@ -397,7 +585,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "fukutani-amane",
-  "igPost": "Dgm6pX5k8oT"
+  "igPost": "Dgm6pX5k8oT",
+  "colorName": "パープル×ブロンドのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-fukutani-amane-02.jpg",
@@ -405,7 +597,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "fukutani-amane",
-  "igPost": "DgaPcLgxor6"
+  "igPost": "DgaPcLgxor6",
+  "colorName": "レッド×ピンクのグラデーション",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-fukutani-amane-03.jpg",
@@ -413,7 +609,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "fukutani-amane",
-  "igPost": "DfuZCjUnZY2"
+  "igPost": "DfuZCjUnZY2",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-fukutani-amane-04.jpg",
@@ -421,7 +621,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "fukutani-amane",
-  "igPost": "DfHtimOATaX"
+  "igPost": "DfHtimOATaX",
+  "colorName": "ミントグリーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-fukutani-amane-05.jpg",
@@ -429,7 +633,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "fukutani-amane",
-  "igPost": "De68kBngb18"
+  "igPost": "De68kBngb18",
+  "colorName": "ブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-fukutani-amane-06.jpg",
@@ -437,7 +645,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "fukutani-amane",
-  "igPost": "DehCjlXhPQr"
+  "igPost": "DehCjlXhPQr",
+  "colorName": "グリーン×ブラックのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kashiwazaki-yusuke-01.jpg",
@@ -445,7 +657,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kashiwazaki-yusuke",
-  "igPost": "DUGN7edj7o5"
+  "igPost": "DUGN7edj7o5",
+  "colorName": "ペールピンク",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kashiwazaki-yusuke-02.jpg",
@@ -453,7 +669,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kashiwazaki-yusuke",
-  "igPost": "DZKJL0LPnlX"
+  "igPost": "DZKJL0LPnlX",
+  "colorName": "ライトブルー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kashiwazaki-yusuke-03.jpg",
@@ -461,7 +681,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kashiwazaki-yusuke",
-  "igPost": "Dgh6wVzk1Rf"
+  "igPost": "Dgh6wVzk1Rf",
+  "colorName": "オレンジベージュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kashiwazaki-yusuke-04.jpg",
@@ -469,7 +693,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kashiwazaki-yusuke",
-  "igPost": "DgBuYCvPXaS"
+  "igPost": "DgBuYCvPXaS",
+  "colorName": "ピンク",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kashiwazaki-yusuke-05.jpg",
@@ -477,7 +705,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kashiwazaki-yusuke",
-  "igPost": "Df4ML4tPia6"
+  "igPost": "Df4ML4tPia6",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kashiwazaki-yusuke-06.jpg",
@@ -485,7 +717,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kashiwazaki-yusuke",
-  "igPost": "DfrzAXLPKVN"
+  "igPost": "DfrzAXLPKVN",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kawahara-ichika-01.jpg",
@@ -493,7 +729,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kawahara-ichika",
-  "igPost": "DgmwhPwI5dn"
+  "igPost": "DgmwhPwI5dn",
+  "colorName": "ブラック×オレンジ×ホワイトのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kawahara-ichika-02.jpg",
@@ -501,7 +741,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kawahara-ichika",
-  "igPost": "Dfo88XbH1XS"
+  "igPost": "Dfo88XbH1XS",
+  "colorName": "パープル",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kawahara-ichika-03.jpg",
@@ -509,7 +753,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kawahara-ichika",
-  "igPost": "Dfj_SkNE-jQ"
+  "igPost": "Dfj_SkNE-jQ",
+  "colorName": "オレンジ×ローライト",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kawahara-ichika-04.jpg",
@@ -517,7 +765,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kawahara-ichika",
-  "igPost": "DfPR8i8kieg"
+  "igPost": "DfPR8i8kieg",
+  "colorName": "ピンク×イエロー×グリーンのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kawahara-ichika-05.jpg",
@@ -525,7 +777,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kawahara-ichika",
-  "igPost": "DeehVnik5QV"
+  "igPost": "DeehVnik5QV",
+  "colorName": "ブラウン",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kawahara-ichika-06.jpg",
@@ -533,7 +789,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kawahara-ichika",
-  "igPost": "DdllB0xlLmg"
+  "igPost": "DdllB0xlLmg",
+  "colorName": "ターコイズ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kitahara-sho-01.jpg",
@@ -541,7 +801,9 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kitahara-sho",
-  "igPost": "Df1_gU7H99S"
+  "igPost": "Df1_gU7H99S",
+  "menu": "カット＋パーマ",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kitahara-sho-02.jpg",
@@ -549,7 +811,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kitahara-sho",
-  "igPost": "DcD_n5JFNCC"
+  "igPost": "DcD_n5JFNCC",
+  "colorName": "ブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kitahara-sho-03.jpg",
@@ -557,7 +823,9 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kitahara-sho",
-  "igPost": "Df9y80mH6Rp"
+  "igPost": "Df9y80mH6Rp",
+  "menu": "カット",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kitahara-sho-04.jpg",
@@ -565,7 +833,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kitahara-sho",
-  "igPost": "DfZvtqMHwbH"
+  "igPost": "DfZvtqMHwbH",
+  "colorName": "ブロンド×ブラウン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kitahara-sho-05.jpg",
@@ -573,7 +845,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kitahara-sho",
-  "igPost": "Db3JRFflC2M"
+  "igPost": "Db3JRFflC2M",
+  "colorName": "ボルドー",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kitahara-sho-06.jpg",
@@ -581,7 +857,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "kitahara-sho",
-  "igPost": "DVTcv9cko3S"
+  "igPost": "DVTcv9cko3S",
+  "colorName": "ブラック×グリーンのポイントカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-miho-haruki-01.jpg",
@@ -589,7 +869,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "miho-haruki",
-  "igPost": "DP-FJ98kgBA"
+  "igPost": "DP-FJ98kgBA",
+  "colorName": "ホワイト×オレンジのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nakauchi-hanae-01.jpg",
@@ -597,7 +881,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "nakauchi-hanae",
-  "igPost": "DcV0SRGI7Yg"
+  "igPost": "DcV0SRGI7Yg",
+  "colorName": "ベージュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nakauchi-hanae-02.jpg",
@@ -605,7 +893,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "nakauchi-hanae",
-  "igPost": "DcQZYjOI4AP"
+  "igPost": "DcQZYjOI4AP",
+  "colorName": "グレージュ×ピンクのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nakauchi-hanae-03.jpg",
@@ -613,7 +905,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "nakauchi-hanae",
-  "igPost": "DZe74vLEqRB"
+  "igPost": "DZe74vLEqRB",
+  "colorName": "ボルドー",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nakauchi-hanae-04.jpg",
@@ -621,7 +917,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "nakauchi-hanae",
-  "igPost": "DZKXDh3FO1F"
+  "igPost": "DZKXDh3FO1F",
+  "colorName": "レッドブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nakauchi-hanae-05.jpg",
@@ -629,7 +929,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "nakauchi-hanae",
-  "igPost": "DVQ6StuEsUl"
+  "igPost": "DVQ6StuEsUl",
+  "colorName": "オレンジ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nakauchi-hanae-06.jpg",
@@ -637,7 +941,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "nakauchi-hanae",
-  "igPost": "DVBF9-7kp2T"
+  "igPost": "DVBF9-7kp2T",
+  "colorName": "ピンク",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ohara-ryuga-01.jpg",
@@ -645,7 +953,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "ohara-ryuga",
-  "igPost": "DfChh4yE9Fr"
+  "igPost": "DfChh4yE9Fr",
+  "colorName": "ベージュブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ohara-ryuga-02.jpg",
@@ -653,7 +965,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "ohara-ryuga",
-  "igPost": "DVivD7ZE06H"
+  "igPost": "DVivD7ZE06H",
+  "colorName": "グリーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ohara-ryuga-03.jpg",
@@ -661,7 +977,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "ohara-ryuga",
-  "igPost": "DgnEJqSkyi2"
+  "igPost": "DgnEJqSkyi2",
+  "colorName": "ブラック×グリーンのインナーカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ohara-ryuga-04.jpg",
@@ -669,7 +989,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "ohara-ryuga",
-  "igPost": "DgkVOF5xntg"
+  "igPost": "DgkVOF5xntg",
+  "colorName": "イエローブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ohara-ryuga-05.jpg",
@@ -677,7 +1001,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "ohara-ryuga",
-  "igPost": "Dgh0RJix6Jz"
+  "igPost": "Dgh0RJix6Jz",
+  "colorName": "ラベンダーベージュ",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ohara-ryuga-06.jpg",
@@ -685,7 +1013,9 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "ohara-ryuga",
-  "igPost": "DgchmXyk6hs"
+  "igPost": "DgchmXyk6hs",
+  "menu": "カット",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-sonoki-kyotaro-01.jpg",
@@ -693,7 +1023,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "sonoki-kyotaro",
-  "igPost": "Dgh17tOv4by"
+  "igPost": "Dgh17tOv4by",
+  "colorName": "ラベンダー×シルバーのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sonoki-kyotaro-02.jpg",
@@ -701,7 +1035,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "sonoki-kyotaro",
-  "igPost": "DgUwNOmI_sx"
+  "igPost": "DgUwNOmI_sx",
+  "colorName": "ブロンド×ブラウンのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sonoki-kyotaro-03.jpg",
@@ -709,7 +1047,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "sonoki-kyotaro",
-  "igPost": "DgCpS3DE7K1"
+  "igPost": "DgCpS3DE7K1",
+  "colorName": "ブラック×ブロンドのメッシュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sonoki-kyotaro-04.jpg",
@@ -717,7 +1059,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "sonoki-kyotaro",
-  "igPost": "Df7NzDIxmzc"
+  "igPost": "Df7NzDIxmzc",
+  "colorName": "イエローブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sonoki-kyotaro-05.jpg",
@@ -725,7 +1071,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "sonoki-kyotaro",
-  "igPost": "DfUfU6qnzY6"
+  "igPost": "DfUfU6qnzY6",
+  "colorName": "ブラック×シルバーのメッシュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-sonoki-kyotaro-06.jpg",
@@ -733,7 +1083,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "sonoki-kyotaro",
-  "igPost": "DZCulywRcz0"
+  "igPost": "DZCulywRcz0",
+  "colorName": "ブロンド×グリーンのポイントカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takahashi-rena-01.jpg",
@@ -741,7 +1095,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "takahashi-rena",
-  "igPost": "DgaG4EMExaX"
+  "igPost": "DgaG4EMExaX",
+  "colorName": "ブラウン×ベージュのハイライト",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takahashi-rena-02.jpg",
@@ -749,7 +1107,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "takahashi-rena",
-  "igPost": "DgXogRtTUO-"
+  "igPost": "DgXogRtTUO-",
+  "colorName": "ホワイトのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takahashi-rena-03.jpg",
@@ -757,7 +1119,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "takahashi-rena",
-  "igPost": "DgUxQCOT96a"
+  "igPost": "DgUxQCOT96a",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-takahashi-rena-04.jpg",
@@ -765,7 +1131,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "takahashi-rena",
-  "igPost": "DfzNENZzL_1"
+  "igPost": "DfzNENZzL_1",
+  "colorName": "ブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-takahashi-rena-05.jpg",
@@ -773,7 +1143,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "takahashi-rena",
-  "igPost": "DfpPZYBTvGn"
+  "igPost": "DfpPZYBTvGn",
+  "colorName": "アイスブルー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takahashi-rena-06.jpg",
@@ -781,7 +1155,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "takahashi-rena",
-  "igPost": "DfmdAM_vNRf"
+  "igPost": "DfmdAM_vNRf",
+  "colorName": "ユニコーンカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yukimatsu-hisa-01.jpg",
@@ -789,7 +1167,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "yukimatsu-hisa",
-  "igPost": "Dgcut8OGNyf"
+  "igPost": "Dgcut8OGNyf",
+  "colorName": "ブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yukimatsu-hisa-02.jpg",
@@ -797,7 +1179,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "yukimatsu-hisa",
-  "igPost": "DgFxcnLmAcw"
+  "igPost": "DgFxcnLmAcw",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yukimatsu-hisa-03.jpg",
@@ -805,7 +1191,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "yukimatsu-hisa",
-  "igPost": "DfuToQrmBBp"
+  "igPost": "DfuToQrmBBp",
+  "colorName": "ブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yukimatsu-hisa-04.jpg",
@@ -813,7 +1203,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "yukimatsu-hisa",
-  "igPost": "Dfle-z9mC1N"
+  "igPost": "Dfle-z9mC1N",
+  "colorName": "ブルーグリーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yukimatsu-hisa-05.jpg",
@@ -821,7 +1215,11 @@
   "height": 1280,
   "salon": "harajuku-b",
   "stylist": "yukimatsu-hisa",
-  "igPost": "DferXuSGHNU"
+  "igPost": "DferXuSGHNU",
+  "colorName": "イエローブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-yukimatsu-hisa-06.jpg",
@@ -837,7 +1235,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "oginezawa-kyohei",
-  "igPost": "DgmiIDmPb1l"
+  "igPost": "DgmiIDmPb1l",
+  "colorName": "ブロンドベージュ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oginezawa-kyohei-02.jpg",
@@ -845,7 +1247,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "oginezawa-kyohei",
-  "igPost": "Dgj6Of6Evt4"
+  "igPost": "Dgj6Of6Evt4",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-oginezawa-kyohei-03.jpg",
@@ -853,7 +1259,9 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "oginezawa-kyohei",
-  "igPost": "Dgewfw1E0Xy"
+  "igPost": "Dgewfw1E0Xy",
+  "menu": "ハイライト＋カット",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-oginezawa-kyohei-04.jpg",
@@ -861,7 +1269,12 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "oginezawa-kyohei",
-  "igPost": "DgcdVplk-uJ"
+  "igPost": "DgcdVplk-uJ",
+  "colorName": "ベージュのハイライト",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption",
+  "bleachCount": 1
  },
  {
   "file": "/style-photos/ig-oginezawa-kyohei-05.jpg",
@@ -869,7 +1282,12 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "oginezawa-kyohei",
-  "igPost": "DgKTbr6k-_G"
+  "igPost": "DgKTbr6k-_G",
+  "colorName": "ディープブルー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption",
+  "bleachCount": 1
  },
  {
   "file": "/style-photos/ig-oginezawa-kyohei-06.jpg",
@@ -877,7 +1295,12 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "oginezawa-kyohei",
-  "igPost": "DgFAXBOkyLq"
+  "igPost": "DgFAXBOkyLq",
+  "colorName": "ミルクティーグレージュ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption",
+  "bleachCount": 1
  },
  {
   "file": "/style-photos/ig-shimizu-mizuki-01.jpg",
@@ -885,7 +1308,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shimizu-mizuki",
-  "igPost": "DfJmqDDTpTl"
+  "igPost": "DfJmqDDTpTl",
+  "colorName": "ブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shimizu-mizuki-02.jpg",
@@ -893,7 +1320,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shimizu-mizuki",
-  "igPost": "DfB6SkkTntp"
+  "igPost": "DfB6SkkTntp",
+  "colorName": "グレージュ",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shimizu-mizuki-03.jpg",
@@ -901,7 +1332,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shimizu-mizuki",
-  "igPost": "Dfgn7TMToNG"
+  "igPost": "Dfgn7TMToNG",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shimizu-mizuki-04.jpg",
@@ -909,7 +1344,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shimizu-mizuki",
-  "igPost": "DgXdb7JTv_X"
+  "igPost": "DgXdb7JTv_X",
+  "colorName": "ピンクベージュ×ブラックのツートーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shimizu-mizuki-05.jpg",
@@ -917,7 +1356,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shimizu-mizuki",
-  "igPost": "Ddz7Pu1Tr_M"
+  "igPost": "Ddz7Pu1Tr_M",
+  "colorName": "ボルドー",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shimizu-mizuki-06.jpg",
@@ -925,7 +1368,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shimizu-mizuki",
-  "igPost": "DdGcF_ozTKG"
+  "igPost": "DdGcF_ozTKG",
+  "colorName": "オレンジブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shindo-kanawa-01.jpg",
@@ -933,7 +1380,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shindo-kanawa",
-  "igPost": "Dgmn_0eI9W6"
+  "igPost": "Dgmn_0eI9W6",
+  "colorName": "オレンジ×パープルのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-shindo-kanawa-02.jpg",
@@ -941,7 +1392,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shindo-kanawa",
-  "igPost": "DgfIoC1Iw-2"
+  "igPost": "DgfIoC1Iw-2",
+  "colorName": "ブロンド×ブルーのポイントカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-shindo-kanawa-03.jpg",
@@ -949,7 +1404,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shindo-kanawa",
-  "igPost": "DgZ4z0Io3l-"
+  "igPost": "DgZ4z0Io3l-",
+  "colorName": "レッド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shindo-kanawa-04.jpg",
@@ -957,7 +1416,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shindo-kanawa",
-  "igPost": "DgCtQuqoyM1"
+  "igPost": "DgCtQuqoyM1",
+  "colorName": "ホワイト×ブラックのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shindo-kanawa-05.jpg",
@@ -965,7 +1428,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shindo-kanawa",
-  "igPost": "Df11s8_oyNN"
+  "igPost": "Df11s8_oyNN",
+  "colorName": "ホワイトシルバー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-shindo-kanawa-06.jpg",
@@ -973,7 +1440,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "shindo-kanawa",
-  "igPost": "De_7_O3JQ5w"
+  "igPost": "De_7_O3JQ5w",
+  "colorName": "オレンジ×ローライト",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takizawa-yoshinori-01.jpg",
@@ -981,7 +1452,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "takizawa-yoshinori",
-  "igPost": "Dgh8bXRgTsw"
+  "igPost": "Dgh8bXRgTsw",
+  "colorName": "ペールピンク",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-takizawa-yoshinori-02.jpg",
@@ -989,7 +1464,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "takizawa-yoshinori",
-  "igPost": "DfDyuoeAqBs"
+  "igPost": "DfDyuoeAqBs",
+  "colorName": "パープル",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takizawa-yoshinori-03.jpg",
@@ -997,7 +1476,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "takizawa-yoshinori",
-  "igPost": "Df5bBhEn1YF"
+  "igPost": "Df5bBhEn1YF",
+  "colorName": "グレージュのグラデーション",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-takizawa-yoshinori-04.jpg",
@@ -1005,7 +1488,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "takizawa-yoshinori",
-  "igPost": "DewUjClArfr"
+  "igPost": "DewUjClArfr",
+  "colorName": "オレンジ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-takizawa-yoshinori-05.jpg",
@@ -1013,7 +1500,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "takizawa-yoshinori",
-  "igPost": "DdOnpLrA7oJ"
+  "igPost": "DdOnpLrA7oJ",
+  "colorName": "グレージュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-miyu-01.jpg",
@@ -1021,7 +1512,9 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "watanabe-miyu",
-  "igPost": "De4PebKFHxp"
+  "igPost": "De4PebKFHxp",
+  "menu": "カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-watanabe-miyu-02.jpg",
@@ -1029,7 +1522,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "watanabe-miyu",
-  "igPost": "DZIPux1T1D2"
+  "igPost": "DZIPux1T1D2",
+  "colorName": "レッド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-miyu-03.jpg",
@@ -1037,7 +1534,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "watanabe-miyu",
-  "igPost": "DdNo1fBxzNI"
+  "igPost": "DdNo1fBxzNI",
+  "colorName": "ベージュ",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-miyu-04.jpg",
@@ -1053,7 +1554,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "watanabe-miyu",
-  "igPost": "DfUZc6kTI33"
+  "igPost": "DfUZc6kTI33",
+  "colorName": "ピンク",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-miyu-06.jpg",
@@ -1061,7 +1566,11 @@
   "height": 1280,
   "salon": "nagaoka",
   "stylist": "watanabe-miyu",
-  "igPost": "DeRXUm-FDsG"
+  "igPost": "DeRXUm-FDsG",
+  "colorName": "ミント×グリーンのローライト",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-arimori-misato-01.jpg",
@@ -1069,7 +1578,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "arimori-misato",
-  "igPost": "DcQyMnWCZgo"
+  "igPost": "DcQyMnWCZgo",
+  "colorName": "ミント",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-arimori-misato-02.jpg",
@@ -1077,7 +1590,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "arimori-misato",
-  "igPost": "DgKifDnJta1"
+  "igPost": "DgKifDnJta1",
+  "colorName": "レッド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-arimori-misato-03.jpg",
@@ -1085,7 +1602,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "arimori-misato",
-  "igPost": "DdbjMFRiUzT"
+  "igPost": "DdbjMFRiUzT",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-arimori-misato-04.jpg",
@@ -1093,7 +1614,9 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "arimori-misato",
-  "igPost": "Df2AXsOJxSL"
+  "igPost": "Df2AXsOJxSL",
+  "menu": "カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-arimori-misato-05.jpg",
@@ -1101,7 +1624,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "arimori-misato",
-  "igPost": "DbLQkOSiTVF"
+  "igPost": "DbLQkOSiTVF",
+  "colorName": "オレンジ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-arimori-misato-06.jpg",
@@ -1109,7 +1636,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "arimori-misato",
-  "igPost": "DdoUR1uJrKO"
+  "igPost": "DdoUR1uJrKO",
+  "colorName": "ブラウン",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kuwamoto-atsushi-01.jpg",
@@ -1117,7 +1648,9 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "kuwamoto-atsushi",
-  "igPost": "DgcZWRjIGg3"
+  "igPost": "DgcZWRjIGg3",
+  "menu": "カット＋パーマ",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kuwamoto-atsushi-02.jpg",
@@ -1125,7 +1658,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "kuwamoto-atsushi",
-  "igPost": "DgUrZlxoBJh"
+  "igPost": "DgUrZlxoBJh",
+  "colorName": "ベージュ×オレンジのデザインカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-kuwamoto-atsushi-03.jpg",
@@ -1133,7 +1670,9 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "kuwamoto-atsushi",
-  "igPost": "DgPgThcKnhQ"
+  "igPost": "DgPgThcKnhQ",
+  "menu": "カット",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kuwamoto-atsushi-04.jpg",
@@ -1141,7 +1680,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "kuwamoto-atsushi",
-  "igPost": "Df4cGL9GmMw"
+  "igPost": "Df4cGL9GmMw",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kuwamoto-atsushi-05.jpg",
@@ -1149,7 +1692,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "kuwamoto-atsushi",
-  "igPost": "Dft56mOK-ZG"
+  "igPost": "Dft56mOK-ZG",
+  "colorName": "ミルクティーベージュ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-kuwamoto-atsushi-06.jpg",
@@ -1157,7 +1704,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "kuwamoto-atsushi",
-  "igPost": "DfpA2S1Gn-4"
+  "igPost": "DfpA2S1Gn-4",
+  "colorName": "ブラック×グリーンのポイントカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nishimura-ryuto-01.jpg",
@@ -1165,7 +1716,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "nishimura-ryuto",
-  "igPost": "Dc7sWWGGLPd"
+  "igPost": "Dc7sWWGGLPd",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nishimura-ryuto-02.jpg",
@@ -1173,7 +1728,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "nishimura-ryuto",
-  "igPost": "DfipUi4AQ2G"
+  "igPost": "DfipUi4AQ2G",
+  "colorName": "ホワイトピンク",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-nishimura-ryuto-03.jpg",
@@ -1181,7 +1740,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "nishimura-ryuto",
-  "igPost": "Df3YH2YDkr1"
+  "igPost": "Df3YH2YDkr1",
+  "colorName": "ミルクティー",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nishimura-ryuto-04.jpg",
@@ -1189,7 +1752,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "nishimura-ryuto",
-  "igPost": "DeOhdZghyLu"
+  "igPost": "DeOhdZghyLu",
+  "colorName": "ブラック×ブラウンのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nishimura-ryuto-05.jpg",
@@ -1197,7 +1764,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "nishimura-ryuto",
-  "igPost": "DggeZXaGHFr"
+  "igPost": "DggeZXaGHFr",
+  "colorName": "ブラック×ベージュのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-nishimura-ryuto-06.jpg",
@@ -1205,7 +1776,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "nishimura-ryuto",
-  "igPost": "DgTrvWlGBmD"
+  "igPost": "DgTrvWlGBmD",
+  "colorName": "ホワイトブロンド×ブラウンのデザインカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ono-shoki-01.jpg",
@@ -1213,7 +1788,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "ono-shoki",
-  "igPost": "DfuRVqhE-Gb"
+  "igPost": "DfuRVqhE-Gb",
+  "colorName": "ミルクティーベージュ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-ono-shoki-02.jpg",
@@ -1221,7 +1800,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "ono-shoki",
-  "igPost": "DfpTo7pk-J7"
+  "igPost": "DfpTo7pk-J7",
+  "colorName": "ペールブルーのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ono-shoki-03.jpg",
@@ -1229,7 +1812,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "ono-shoki",
-  "igPost": "DdJfcfGk6zq"
+  "igPost": "DdJfcfGk6zq",
+  "colorName": "ホワイトブロンド",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ono-shoki-04.jpg",
@@ -1237,7 +1824,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "ono-shoki",
-  "igPost": "De6rY98zNdP"
+  "igPost": "De6rY98zNdP",
+  "colorName": "ブルー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-ono-shoki-05.jpg",
@@ -1245,7 +1836,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "ono-shoki",
-  "igPost": "Ddlp5gVkw86"
+  "igPost": "Ddlp5gVkw86",
+  "colorName": "ベージュ×ブラックのツートーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-ono-shoki-06.jpg",
@@ -1253,7 +1848,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "ono-shoki",
-  "igPost": "Db8ApvRk3_J"
+  "igPost": "Db8ApvRk3_J",
+  "colorName": "くすんだブルー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "caption"
  },
  {
   "file": "/style-photos/ig-tanogami-yoshiho-01.jpg",
@@ -1261,7 +1860,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "tanogami-yoshiho",
-  "igPost": "Df7YY3LK9h-"
+  "igPost": "Df7YY3LK9h-",
+  "colorName": "ダークパープル",
+  "colorSource": "ai",
+  "menu": "カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-tanogami-yoshiho-02.jpg",
@@ -1269,7 +1872,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "tanogami-yoshiho",
-  "igPost": "Dfcp04hKOR4"
+  "igPost": "Dfcp04hKOR4",
+  "colorName": "ライトブルー×オレンジのデザインカラー",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-tanogami-yoshiho-03.jpg",
@@ -1277,7 +1884,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "tanogami-yoshiho",
-  "igPost": "DdbSGYgzDPw"
+  "igPost": "DdbSGYgzDPw",
+  "colorName": "ピンクのルーツカラー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-shika-01.jpg",
@@ -1285,7 +1896,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "watanabe-shika",
-  "igPost": "DgKd_wVETDv"
+  "igPost": "DgKd_wVETDv",
+  "colorName": "イエローブロンド",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-shika-02.jpg",
@@ -1293,7 +1908,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "watanabe-shika",
-  "igPost": "Df6MgV5CmE-"
+  "igPost": "Df6MgV5CmE-",
+  "colorName": "ペールブルー",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-shika-03.jpg",
@@ -1301,7 +1920,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "watanabe-shika",
-  "igPost": "Df1z6VSM_wj"
+  "igPost": "Df1z6VSM_wj",
+  "colorName": "ミルクティーベージュ",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-shika-04.jpg",
@@ -1309,7 +1932,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "watanabe-shika",
-  "igPost": "DgjFsq7TLc9"
+  "igPost": "DgjFsq7TLc9",
+  "colorName": "ピンク",
+  "colorSource": "caption",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-shika-05.jpg",
@@ -1317,7 +1944,11 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "watanabe-shika",
-  "igPost": "DfjylQsGhmU"
+  "igPost": "DfjylQsGhmU",
+  "colorName": "ブロンド×ブラウンのツートーン",
+  "colorSource": "ai",
+  "menu": "ブリーチ＋カラー",
+  "menuSource": "ai"
  },
  {
   "file": "/style-photos/ig-watanabe-shika-06.jpg",
@@ -1325,6 +1956,10 @@
   "height": 1280,
   "salon": "nagoya",
   "stylist": "watanabe-shika",
-  "igPost": "DfePpJYkeiT"
+  "igPost": "DfePpJYkeiT",
+  "colorName": "チョコレートブラウン",
+  "colorSource": "caption",
+  "menu": "カラー",
+  "menuSource": "ai"
  }
 ]
