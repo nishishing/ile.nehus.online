@@ -6,7 +6,8 @@
  *   「インスタの写真はスタイル写真のみでお願いしたいです！」
  *   各スタッフの最新12投稿から、髪型が主役の写真だけを選んだ（私物・食べ物・景色・告知画像・ロゴ・
  *   コラージュ・ステッカーの多いもの・自撮り・リールは外した）。1人6枚まで・横長は外した・EXIF は消した。
- *   写真ごとに担当スタッフと店舗を添える。
+ *   写真ごとに担当スタッフと店舗を添える。写真を押すとその写真のインスタ投稿（igPost）を新しいタブで開く
+ *   （オーナー 2026-12-07「スタイルの写真をクリックしたら、スタッフのInstagramに飛べるようにできますか！」）。
  * カラー名・メニュー（オーナー 2026-12-07「AIで判断か、インスタで判断でお願いします！」）:
  *   ①投稿文に書いてあればそれ ②無ければ AI が写真から判断（言い切れないものは付けない）
  *   ③ブリーチ回数は投稿文にあるときだけ。出どころは colorSource / menuSource（caption | ai）に残す（画面には出さない）。
@@ -69,7 +70,7 @@ const pageSchemas = [
   <section class="styles-intro" aria-label="このページについて">
     <p>
       iLe のスタッフが手がけたスタイルを、各スタッフのインスタグラムから集めました（{photoCount}枚）。
-      写真の下の名前から、担当スタッフのページをご覧いただけます。
+      写真を押すと、そのスタッフのインスタグラムの投稿が開きます。写真の下の名前から、担当スタッフのページをご覧いただけます。
     </p>
     <nav class="styles-filter" aria-label="店舗で絞り込む" data-styles-filter hidden>
       <button type="button" data-filter="all" aria-pressed="true">すべて</button>
@@ -88,7 +89,12 @@ const pageSchemas = [
       <ul class="styles-grid">
         {photos.map((p) => (
           <li class="styles-grid__item">
-            <div class="styles-grid__frame">
+            <a
+              class="styles-grid__frame"
+              href={`https://www.instagram.com/p/${p.igPost}/`}
+              target="_blank"
+              rel="noopener"
+            >
             <Picture
               class="styles-grid__img"
               src={p.file}
@@ -98,7 +104,9 @@ const pageSchemas = [
               loading="lazy"
               sizes="(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw"
             />
-            </div>
+              <span class="styles-grid__ig" aria-hidden="true">Instagram ↗</span>
+              <span class="sr-only">（インスタグラムの投稿を新しいタブで開く）</span>
+            </a>
             {(p.colorName || p.menu) && (
               <p class="styles-grid__label">
                 {p.colorName && <span class="styles-grid__color">{p.colorName}</span>}
@@ -219,6 +227,8 @@ const pageSchemas = [
     }
   }
   .styles-grid__frame {
+    position: relative;
+    display: block;
     aspect-ratio: 3 / 4;
     overflow: hidden;
     background: var(--color-pearl);
@@ -230,8 +240,32 @@ const pageSchemas = [
     display: block;
     transition: transform 0.6s ease;
   }
-  .styles-grid__frame:hover :global(.styles-grid__img) {
+  .styles-grid__frame:hover :global(.styles-grid__img),
+  .styles-grid__frame:focus-visible :global(.styles-grid__img) {
     transform: scale(1.03);
+  }
+  .styles-grid__ig {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .styles-grid__frame:hover .styles-grid__ig,
+  .styles-grid__frame:focus-visible .styles-grid__ig {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .styles-grid__ig {
+      opacity: 1;
+    }
   }
   .styles-group__more {
     max-width: 1400px;
