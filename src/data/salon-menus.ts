@@ -204,14 +204,16 @@ export const salonMenus: Record<string, MenuCategory[]> = {
           "name": "3stepトリートメント",
           "price": "¥4,400",
           "notes": [
-            "単品不可"
+            "単品不可",
+            "シャンプーブローは +3,300"
           ]
         },
         {
           "name": "5stepトリートメント",
           "price": "¥8,800～",
           "notes": [
-            "単品不可"
+            "単品不可",
+            "シャンプーブローは +3,300"
           ]
         },
         {
@@ -349,14 +351,16 @@ export const salonMenus: Record<string, MenuCategory[]> = {
           "name": "3stepシステムトリートメント",
           "price": "¥4,400",
           "notes": [
-            "単品不可"
+            "単品不可",
+            "シャンプーブローは +3,000"
           ]
         },
         {
           "name": "5stepトリートメント",
           "price": "¥8,800",
           "notes": [
-            "単品不可"
+            "単品不可",
+            "シャンプーブローは +3,000"
           ]
         },
         {
