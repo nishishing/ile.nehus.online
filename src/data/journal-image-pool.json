@@ -1434,24 +1434,14 @@
     "height": 1280,
     "store": "ile",
     "keywords": [
-      "ウルフ",
-      "オリーブ",
-      "グレージュ",
-      "ダブルカラー",
-      "バレイヤージュ",
-      "パーマ",
-      "ピンク",
-      "ブリーチ",
-      "ブルー",
-      "ベージュ",
-      "ボブ",
-      "レイヤー",
+      "ブロンド",
+      "金髪",
+      "ブリーチ毛",
       "ロング",
-      "前髪",
-      "縮毛矯正",
-      "韓国",
-      "顔周り"
-    ]
+      "ブリーチ",
+      "ハイトーン"
+    ],
+    "alt": "ブロンドのヘアスタイル"
   },
   {
     "file": "/journal/pool/ile-TMP-0306.jpg",
@@ -1459,24 +1449,16 @@
     "height": 1280,
     "store": "ile",
     "keywords": [
-      "ウルフ",
-      "オリーブ",
-      "グレージュ",
-      "ダブルカラー",
       "デザインカラー",
-      "バレイヤージュ",
-      "パーマ",
-      "ピンク",
-      "ブリーチ",
+      "パープル",
       "ブルー",
-      "ベージュ",
-      "ホワイト",
-      "ボブ",
-      "レイヤー",
+      "紫",
+      "グラデーション",
       "ロング",
-      "縮毛矯正",
-      "韓国"
-    ]
+      "ブリーチ",
+      "ハイトーン"
+    ],
+    "alt": "ブルー×パープルのデザインカラーのヘアスタイル"
   },
   {
     "file": "/journal/pool/nehus-TMP-0171.jpg",
@@ -1484,24 +1466,14 @@
     "height": 1477,
     "store": "nehus",
     "keywords": [
-      "ウルフ",
-      "オリーブ",
-      "グレージュ",
-      "ダブルカラー",
-      "バレイヤージュ",
-      "パーマ",
-      "ピンク",
-      "ブリーチ",
-      "ブルー",
-      "ベージュ",
-      "ボブ",
-      "ミディアム",
+      "ブロンド",
+      "金髪",
+      "ブリーチ毛",
       "レイヤー",
-      "ロング",
-      "縮毛矯正",
-      "韓国",
-      "顔周り"
-    ]
+      "ブリーチ",
+      "ハイトーン"
+    ],
+    "alt": "ブロンドのヘアスタイル"
   },
   {
     "file": "/journal/pool/nehus-TMP-0185.jpg",
@@ -1509,23 +1481,848 @@
     "height": 1280,
     "store": "nehus",
     "keywords": [
-      "ウルフ",
-      "オリーブ",
-      "グレージュ",
-      "ダブルカラー",
-      "バレイヤージュ",
-      "パーマ",
-      "ピンク",
+      "ベージュ",
+      "ミルクティー",
+      "レイヤー",
       "ブリーチ",
+      "ハイトーン"
+    ],
+    "alt": "ベージュのヘアスタイル"
+  },
+  {
+    "file": "/journal/pool/ig-horibe-mihana-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "horibe-mihana",
+    "alt": "グレー×ブルーのインナーカラーのヘアスタイル",
+    "keywords": [
+      "スモーキー",
+      "くすみ",
       "ブルー",
+      "グレー",
+      "寒色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-horibe-mihana-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "horibe-mihana",
+    "alt": "ラベンダーのヘアスタイル",
+    "keywords": [
+      "ラベンダー",
+      "パープル",
+      "紫",
+      "寒色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-inoe-mizuki-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "inoe-mizuki",
+    "alt": "オレンジ×パープルのデザインカラーのヘアスタイル",
+    "keywords": [
+      "デザインカラー",
+      "オレンジ",
+      "パープル",
+      "ポイントカラー",
+      "暖色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-ishiyama-hazuki-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "ishiyama-hazuki",
+    "alt": "ベージュ×パープルのデザインカラーのヘアスタイル",
+    "keywords": [
+      "デザインカラー",
+      "パープル",
       "ベージュ",
       "ボブ",
-      "レイヤー",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kanehara-sangi-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "kanehara-sangi",
+    "alt": "オレンジのヘアスタイル",
+    "keywords": [
+      "オレンジ",
+      "カッパー",
+      "暖色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kanehara-sangi-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "kanehara-sangi",
+    "alt": "ライトブルーのヘアスタイル",
+    "keywords": [
+      "ブルー",
+      "青",
+      "寒色",
+      "ボブ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-karino-yuri-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "karino-yuri",
+    "alt": "ペールピンクのヘアスタイル",
+    "keywords": [
+      "ペールピンク",
+      "ピンク",
+      "グラデーション",
+      "バレイヤージュ",
       "ロング",
-      "前髪",
-      "縮毛矯正",
-      "韓国",
-      "顔周り"
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-karino-yuri-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "karino-yuri",
+    "alt": "オレンジのヘアスタイル",
+    "keywords": [
+      "オレンジ",
+      "カッパー",
+      "暖色",
+      "ロング",
+      "ツヤ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-oka-yushin-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "oka-yushin",
+    "alt": "オレンジブラウンのヘアスタイル",
+    "keywords": [
+      "オレンジブラウン",
+      "カッパー",
+      "オレンジ",
+      "暖色"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-oka-yushin-06.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "oka-yushin",
+    "alt": "ミントベージュのヘアスタイル",
+    "keywords": [
+      "ミント",
+      "イエロー",
+      "グリーン",
+      "マット",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-sakai-motoki-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "sakai-motoki",
+    "alt": "ブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "乾かす",
+      "ドライヤー",
+      "ダメージ"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-sakai-motoki-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "sakai-motoki",
+    "alt": "プラチナブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ホワイト",
+      "白",
+      "プラチナ",
+      "ロング"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-watanabe-rina-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "watanabe-rina",
+    "alt": "ブラック×オレンジ×ブロンドのデザインカラーのヘアスタイル",
+    "keywords": [
+      "デザインカラー",
+      "メッシュ",
+      "オレンジ",
+      "コントラスト",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-yamazaki-ai-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "yamazaki-ai",
+    "alt": "ブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ボブ",
+      "ツヤ",
+      "ブラッシング",
+      "ブラシ"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-yamazaki-ai-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "ile",
+    "stylist": "yamazaki-ai",
+    "alt": "ラベンダーのヘアスタイル",
+    "keywords": [
+      "ラベンダー",
+      "マフラー",
+      "冬",
+      "暗め"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-fukutani-amane-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "fukutani-amane",
+    "alt": "ミントグリーンのヘアスタイル",
+    "keywords": [
+      "ミント",
+      "グリーン",
+      "くすみ",
+      "寒色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-fukutani-amane-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "fukutani-amane",
+    "alt": "ブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ボブ",
+      "におい"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kashiwazaki-yusuke-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "kashiwazaki-yusuke",
+    "alt": "ライトブルーのヘアスタイル",
+    "keywords": [
+      "メンズ",
+      "シルバー",
+      "ブルー",
+      "ショート",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kashiwazaki-yusuke-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "kashiwazaki-yusuke",
+    "alt": "ピンクのヘアスタイル",
+    "keywords": [
+      "ピンク",
+      "暖色",
+      "ロング",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kawahara-ichika-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "kawahara-ichika",
+    "alt": "オレンジ×ローライトのヘアスタイル",
+    "keywords": [
+      "オレンジ",
+      "カッパー",
+      "ローライト",
+      "暖色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kawahara-ichika-06.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "kawahara-ichika",
+    "alt": "ターコイズのヘアスタイル",
+    "keywords": [
+      "ターコイズ",
+      "ブルー",
+      "グリーン",
+      "緑",
+      "青",
+      "寒色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kitahara-sho-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "kitahara-sho",
+    "alt": "ブロンドのヘアスタイル",
+    "keywords": [
+      "メンズ",
+      "ショート",
+      "ブロンド",
+      "金髪",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-miho-haruki-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "miho-haruki",
+    "alt": "ホワイト×オレンジのデザインカラーのヘアスタイル",
+    "keywords": [
+      "メンズ",
+      "ホワイト",
+      "オレンジ",
+      "デザインカラー",
+      "ポイントカラー",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-nakauchi-hanae-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "nakauchi-hanae",
+    "alt": "オレンジのヘアスタイル",
+    "keywords": [
+      "オレンジ",
+      "カッパー",
+      "暖色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-ohara-ryuga-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "ohara-ryuga",
+    "alt": "ベージュブロンドのヘアスタイル",
+    "keywords": [
+      "ベージュ",
+      "ブロンド",
+      "ロング",
+      "レイヤー",
+      "回数",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-ohara-ryuga-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "ohara-ryuga",
+    "alt": "イエローブロンドのヘアスタイル",
+    "keywords": [
+      "イエロー",
+      "レモン",
+      "ブロンド",
+      "黄色",
+      "黄ばみ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-sonoki-kyotaro-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "sonoki-kyotaro",
+    "alt": "ラベンダー×シルバーのデザインカラーのヘアスタイル",
+    "keywords": [
+      "ラベンダー",
+      "シルバー",
+      "パープル",
+      "デザインカラー",
+      "ボブ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-sonoki-kyotaro-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "sonoki-kyotaro",
+    "alt": "ブラック×ブロンドのメッシュのヘアスタイル",
+    "keywords": [
+      "メッシュ",
+      "ハイライト",
+      "マフラー",
+      "冬",
+      "コントラスト",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-takahashi-rena-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "takahashi-rena",
+    "alt": "ブラウン×ベージュのハイライトのヘアスタイル",
+    "keywords": [
+      "ハイライト",
+      "バレイヤージュ",
+      "ブラウン",
+      "ベージュ",
+      "回数",
+      "立体感"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-takahashi-rena-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "takahashi-rena",
+    "alt": "アイスブルーのヘアスタイル",
+    "keywords": [
+      "ブルー",
+      "青",
+      "寒色",
+      "ボブ",
+      "色落ち",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-yukimatsu-hisa-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "yukimatsu-hisa",
+    "alt": "ブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ウルフ"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-yukimatsu-hisa-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nehus",
+    "stylist": "yukimatsu-hisa",
+    "alt": "ブルーグリーンのヘアスタイル",
+    "keywords": [
+      "ブルー",
+      "グリーン",
+      "緑",
+      "青",
+      "寒色",
+      "ウルフ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-oginezawa-kyohei-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "oginezawa-kyohei",
+    "alt": "ホワイトブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ホワイト",
+      "白",
+      "ロング",
+      "オイル",
+      "サウナ",
+      "温泉"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-oginezawa-kyohei-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "oginezawa-kyohei",
+    "alt": "ベージュのハイライトのヘアスタイル",
+    "keywords": [
+      "ハイライト",
+      "ベージュ",
+      "ショート",
+      "回数",
+      "立体感"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-shimizu-mizuki-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "shimizu-mizuki",
+    "alt": "ホワイトブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ホワイト",
+      "白",
+      "ロング",
+      "オイル",
+      "濡れた髪"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-shimizu-mizuki-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "shimizu-mizuki",
+    "alt": "ボルドーのヘアスタイル",
+    "keywords": [
+      "ボルドー",
+      "レッド",
+      "赤",
+      "暗め",
+      "暖色"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-shindo-kanawa-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "shindo-kanawa",
+    "alt": "レッドのヘアスタイル",
+    "keywords": [
+      "レッド",
+      "赤",
+      "暖色",
+      "ボブ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-shindo-kanawa-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "shindo-kanawa",
+    "alt": "ホワイトシルバーのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ホワイト",
+      "白",
+      "シルバー",
+      "ロング"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-takizawa-yoshinori-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "takizawa-yoshinori",
+    "alt": "グレージュのグラデーションのヘアスタイル",
+    "keywords": [
+      "グレージュ",
+      "グラデーション",
+      "バレイヤージュ",
+      "くすみ",
+      "スモーキー",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-takizawa-yoshinori-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "takizawa-yoshinori",
+    "alt": "グレージュのヘアスタイル",
+    "keywords": [
+      "グレージュ",
+      "バレイヤージュ",
+      "ハイライト",
+      "くすみ",
+      "スモーキー",
+      "ロング",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-watanabe-miyu-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "nagaoka",
+    "stylist": "watanabe-miyu",
+    "alt": "レッドのヘアスタイル",
+    "keywords": [
+      "レッド",
+      "赤",
+      "ボルドー",
+      "ロング",
+      "暖色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-arimori-misato-01.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "arimori-misato",
+    "alt": "ミントのヘアスタイル",
+    "keywords": [
+      "ミント",
+      "グリーン",
+      "緑",
+      "寒色",
+      "ボブ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-arimori-misato-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "arimori-misato",
+    "alt": "レッドのヘアスタイル",
+    "keywords": [
+      "レッド",
+      "赤",
+      "ボブ",
+      "暖色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kuwamoto-atsushi-04.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "kuwamoto-atsushi",
+    "alt": "ホワイトブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ホワイト",
+      "白",
+      "ウルフ"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-kuwamoto-atsushi-05.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "kuwamoto-atsushi",
+    "alt": "ミルクティーベージュのヘアスタイル",
+    "keywords": [
+      "ミルクティー",
+      "ベージュ",
+      "ウルフ",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-nishimura-ryuto-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "nishimura-ryuto",
+    "alt": "ホワイトピンクのヘアスタイル",
+    "keywords": [
+      "ピンク",
+      "ペールピンク",
+      "暖色",
+      "ボブ",
+      "色を変え"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-nishimura-ryuto-06.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "nishimura-ryuto",
+    "alt": "ホワイトブロンド×ブラウンのデザインカラーのヘアスタイル",
+    "keywords": [
+      "メンズ",
+      "ショート",
+      "ハイライト",
+      "ホワイト",
+      "ブロンド",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-ono-shoki-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "ono-shoki",
+    "alt": "ペールブルーのルーツカラーのヘアスタイル",
+    "keywords": [
+      "ルーツカラー",
+      "シャドールーツ",
+      "ブルー",
+      "根元",
+      "寒色",
+      "ブリーチ",
+      "ハイトーン"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-ono-shoki-03.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "ono-shoki",
+    "alt": "ホワイトブロンドのヘアスタイル",
+    "keywords": [
+      "ブリーチ",
+      "ハイトーン",
+      "ブリーチ毛",
+      "ブロンド",
+      "金髪",
+      "ホワイト",
+      "白",
+      "ウルフ",
+      "ロング"
+    ]
+  },
+  {
+    "file": "/journal/pool/ig-tanogami-yoshiho-02.jpg",
+    "width": 960,
+    "height": 1280,
+    "store": "sakae",
+    "stylist": "tanogami-yoshiho",
+    "alt": "ライトブルー×オレンジのデザインカラーのヘアスタイル",
+    "keywords": [
+      "ブルー",
+      "オレンジ",
+      "デザインカラー",
+      "色を変え",
+      "ブリーチ",
+      "ハイトーン"
     ]
   }
 ]

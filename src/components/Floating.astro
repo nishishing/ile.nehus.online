@@ -87,6 +87,9 @@ const image = post.ogImage ?? post.eyecatch;
     overflow: hidden;
     background: linear-gradient(180deg, #6f7278 0%, #2a2c30 100%);
   }
+  .floating__img :global(.floating__photo) {
+    object-position: 50% 18%;
+  }
   .floating__photo {
     filter: grayscale(100%) contrast(1.02);
   }
