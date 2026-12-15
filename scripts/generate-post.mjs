@@ -239,7 +239,7 @@ const post = {
 };
 
 // ---- アイキャッチ -----------------------------------------------------------
-// 自社4店(ile/nehus/sakae/nagaoka)の HPB スタイル写真を、リポジトリ内のプールから
+// 自社4店(ile/nehus/sakae/nagaoka)の HPB スタイル写真と、/styles で公開済みのスタッフのインスタ写真を、リポジトリ内のプールから
 // 記事に合うものを選んで付ける。🔴 他社サロンの写真は入れない（別の店の作品・別の店の顧客）。
 // CI からは Mac のテンプレ置き場が見えないので、プールを先にリポジトリへ置いてある。
 const pool = read(IMAGE_POOL);
@@ -250,18 +250,22 @@ const postText = `${post.title} ${post.topic} ${post.summary} ${post.keywords.jo
 const region = /名古屋|栄/.test(postText) ? ["sakae"]
   : /長岡|新潟/.test(postText) ? ["nagaoka"]
   : /原宿|表参道/.test(postText) ? ["ile", "nehus"] : null;
+// 題とテーマに出る語は本文の要約より重く見る（「レッド・ボルドー」の記事に赤い髪の写真を付けるため・2026-12-16）
+const headText = `${post.title} ${post.topic}`;
 const scored = free
   .map((img) => {
-    let score = img.keywords.filter((k) => postText.includes(k)).length;
+    let score = img.keywords.reduce((n, k) => n + (headText.includes(k) ? 3 : postText.includes(k) ? 1 : 0), 0);
+    // 「メンズ」の写真はメンズの記事のために取っておく
+    if (img.keywords.includes("メンズ") && !headText.includes("メンズ")) score -= 5;
     if (region) score += region.includes(img.store) ? 3 : -2;
     return { img, score };
   })
   .sort((a, b) => b.score - a.score);
-const picked = scored[0]?.score > 0 ? scored[0].img : free[0];
+const picked = scored[0]?.score > 0 ? scored[0].img : (free.find((i) => !i.keywords.includes("メンズ")) ?? free[0]);
 if (picked) {
   const hit = picked.keywords.filter((k) => postText.includes(k)).slice(0, 2);
   post.eyecatch = { url: picked.file, width: picked.width, height: picked.height };
-  post.eyecatchAlt = hit.length ? `${hit.join("・")}のヘアスタイル` : "iLe のヘアカラースタイル";
+  post.eyecatchAlt = picked.alt ?? (hit.length ? `${hit.join("・")}のヘアスタイル` : "iLe のヘアカラースタイル");
 }
 const remainingImages = Math.max(0, free.length - (picked ? 1 : 0));
 console.log(`generate-post: eyecatch = ${post.eyecatch?.url ?? "(なし)"} / remaining images = ${remainingImages}`);

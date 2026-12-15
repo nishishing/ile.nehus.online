@@ -222,6 +222,8 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
     width: 100%;
     max-height: 70vh;
     object-fit: cover;
+    /* 縦長の写真を横長に切り抜くとき、真ん中だと服が写る。髪が入る高さに合わせる（2026-12-16） */
+    object-position: 50% 18%;
   }
   .journal-article {
     padding: 110px 32px 140px;
