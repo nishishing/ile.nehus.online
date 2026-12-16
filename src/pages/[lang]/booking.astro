@@ -8,6 +8,8 @@ import { brandLabel } from "~lib/brand";
 import { getSalons } from "~lib/content";
 import { readyLocalePaths, localePath, localeInfo, type GlobalLocale } from "~data/global/locales";
 import { t } from "~data/global/text";
+import { visitGuide } from "~data/global/visit";
+import Picture from "~components/Picture.astro";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 
 export const getStaticPaths = readyLocalePaths;
@@ -15,6 +17,7 @@ export const getStaticPaths = readyLocalePaths;
 const locale = Astro.params.lang as GlobalLocale;
 const tx = t(locale);
 const b = tx.booking;
+const v = visitGuide(locale);
 const salons = await getSalons();
 const schemas = [
   breadcrumbSchema([
@@ -39,6 +42,52 @@ const schemas = [
   <section class="g-section">
     <p>{b.lead}</p>
   </section>
+
+  {v && (
+    <>
+      <section class="g-section">
+        <h2 class="g-h2">{v.photosH}</h2>
+        <ul class="photos">
+          {v.photos.map((p) => (
+            <li><Picture src={p.src} alt={p.alt} width={960} height={1280} loading="eager" /></li>
+          ))}
+        </ul>
+        <p class="g-muted">{v.photosNote}</p>
+      </section>
+
+      <section class="g-section" id="price">
+        <h2 class="g-h2">{v.priceH}</h2>
+        <p>{v.priceLead}</p>
+        <table class="price">
+          <thead>
+            <tr><th scope="col">{v.cols.menu}</th><th scope="col">{v.cols.price}</th><th scope="col">{v.cols.time}</th></tr>
+          </thead>
+          <tbody>
+            {v.table.map((row) => (
+              <tr><th scope="row">{row.menu}</th><td>{row.price}</td><td>{row.time}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <ul class="notes">
+          {v.notes.map((n) => <li>{n}</li>)}
+        </ul>
+      </section>
+
+      <section class="g-section">
+        <h2 class="g-h2">{v.payH}</h2>
+        <ul class="notes">
+          {v.pay.map((p) => <li>{p}</li>)}
+        </ul>
+      </section>
+
+      <section class="g-section">
+        <h2 class="g-h2">{v.bringH}</h2>
+        <ul class="notes">
+          {v.bring.map((p) => <li>{p}</li>)}
+        </ul>
+      </section>
+    </>
+  )}
 
   <section class="g-section">
     <h2 class="g-h2">{b.stepsH}</h2>
@@ -83,9 +132,51 @@ const schemas = [
     padding: 0;
     list-style: none;
   }
+  .notes {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .notes li + li {
+    margin-top: 4px;
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .photos li {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+  .price {
+    width: 100%;
+    margin: 16px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .price th,
+  .price td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .price th {
+    font-weight: 500;
+  }
+  .price td {
+    font-variant-numeric: tabular-nums;
+  }
   @media (min-width: 720px) {
     .salons {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .photos {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
   .steps p,
