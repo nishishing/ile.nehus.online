@@ -45,6 +45,9 @@ const all = (re, s) => [...s.matchAll(re)];
 
 const titleMap = new Map(); // title -> [pages]
 const canonMap = new Map(); // canonical -> [pages]
+// わざと別のページを正規にしているページ（ページ → 正規のパス）。ここに無い重複はエラーのまま。
+// /ja/irida: 日本語の Irida は /irida に寄せる（2026-12-16）
+const CANONICAL_TO_OTHER = new Map([["/ja/irida", "/irida"]]);
 
 for (const file of walk(DIST)) {
   const page = file.replace(`${DIST}/`, "/").replace(/\/index\.html$/, "/");
@@ -85,9 +88,11 @@ for (const file of walk(DIST)) {
     if (!noindex) {
       const cPath = canonical.replace(SITE, "").replace(/\/$/, "") || "/";
       const pPath = page.replace(/\/$/, "").replace(/\.html$/, "") || "/";
-      if (cPath !== pPath) warn(page, `canonical "${cPath}" != page path "${pPath}"`);
+      const expected = CANONICAL_TO_OTHER.get(pPath);
+      if (expected && cPath !== expected) err(page, `canonical "${cPath}" should be "${expected}"`);
+      if (!expected && cPath !== pPath) warn(page, `canonical "${cPath}" != page path "${pPath}"`);
     }
-    if (!noindex) (canonMap.get(canonical) ?? canonMap.set(canonical, []).get(canonical)).push(page);
+    if (!noindex && !CANONICAL_TO_OTHER.has(page.replace(/\/$/, ""))) (canonMap.get(canonical) ?? canonMap.set(canonical, []).get(canonical)).push(page);
   }
 
   // OGP

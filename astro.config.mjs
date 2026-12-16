@@ -32,7 +32,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/draft/") && !page.includes("/_"),
+      // /ja/irida は canonical が /irida なので載せない
+      filter: (page) => !page.includes("/draft/") && !page.includes("/_") && !/\/ja\/irida\/?$/.test(page),
       serialize(item) {
         const lastmod = lastmodByUrl.get(item.url.replace(/\/$/, ""));
         if (lastmod) item.lastmod = new Date(`${lastmod}T00:00:00+09:00`).toISOString();
