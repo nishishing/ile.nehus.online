@@ -94,6 +94,14 @@ on 2026-08-01.
 
 ---
 
+**予約への道・料金・計測（2026-12-16）**
+- 予約の枠は `src/components/BookingBlock.astro`（記事・技術・料金・FAQ・スタッフ・店舗のページ）。新規の行き先は HOT PEPPER Beauty だけ。
+- 料金は店ごとに違うので、**4店の金額を並べない**（オーナー決定 2026-12-16）・**共通の目安（「¥7,700〜」など）も書かない**。/menu・/effect-bleach は `PriceLinks.astro` で各店の料金表（`/salons/<slug>#menu-price` ← `salon-menus.ts`）へ案内する。
+- GA4 のイベント: `booking_click`（HOT PEPPER へ進んだ）・`tel_click`・`line_click`・`shop_click`（Irida のネットのお店）・`review_click`。値は `salon_id`・`page_language`・`place`。海外向けページと同じ名前。
+- `/irida` の商品は STORES の商品ページへ直接つなぐ。お店に出ていない商品は載せない。
+
+---
+
 ## Tech stack
 
 | Layer | Choice | Reason |

@@ -9,6 +9,7 @@
  */
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
+import BookingBlock from "~components/BookingBlock.astro";
 import { brandLabel } from "~lib/brand";
 import { getJournalPosts } from "~lib/content";
 import { site } from "~data/site";
@@ -185,6 +186,8 @@ const pageSchemas = [
       </ul>
     </div>
   </section>
+
+  <BookingBlock place="on-color" />
 </BaseLayout>
 
 <style>
@@ -194,7 +197,7 @@ const pageSchemas = [
     z-index: 1;
   }
   .oc-section--last {
-    padding-bottom: 120px;
+    padding-bottom: 72px;
   }
   .oc-inner {
     max-width: 860px;

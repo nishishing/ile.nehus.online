@@ -7,42 +7,40 @@ import { brandLabel } from "~lib/brand";
 import { site } from "~data/site";
 
 const SHOP = "https://ileing.stores.jp";
+const item = (id: string) => `${SHOP}/items/${id}`;
 
 const description =
-  "Irida（イリーダ）— iLe が手がけるプレミアムヘアケア。Bonding Plex シャンプー&トリートメント、repair milk、moist / silky oil。サロン品質のケアを、あなたの毎日に。";
+  "Irida（イリーダ）— iLe が手がけるプレミアムヘアケア。Bonding Plex シャンプー&トリートメント、repair milk、moist / silky oil、organic balm。サロン品質のケアを、あなたの毎日に。";
 
 // Ingredients featured on the Bonding Plex line.
 const ingredients = ["BAOBAB OIL", "ARGAN OIL", "OLIVE LEAF EXTRACT"];
 
-// Product lineup (names / volume / price are from the official store).
+// 商品名・容量・価格・行き先は公式オンラインストア（STORES）の商品ページ（2026-12-16 確認）。
+// 🔴 お店に出ていない商品は載せない。シャンプー＋トリートメントのセットは 2026-07 から単品だけの販売なので外した
+//    （セットをお店に戻したら、ここにも戻す）。
 const products = [
-  {
-    name: "Bonding Plex シャンプー & トリートメント",
-    en: "Irida Bonding Plex Shampoo & Treatment",
-    volume: "各300ml セット",
-    price: "¥5,500",
-    badge: "NEW",
-    desc: "5年の歳月をかけて完成した、ブリーチ毛も健康毛も美しく仕上げる Irida のフラッグシップ。",
-  },
   {
     name: "Bonding Plex シャンプー",
     en: "Irida Bonding Plex Shampoo",
     volume: "300ml",
-    price: "STORESにて",
+    price: "¥2,970",
+    href: item("6a36b9d85f5ac5565fb84d52"),
     desc: "少量でも豊かな泡立ち。うるおいを守りながら、軽やかにしっとりまとまる洗い上がりへ。",
   },
   {
     name: "Bonding Plex トリートメント",
     en: "Irida Bonding Plex Treatment",
     volume: "300ml",
-    price: "STORESにて",
+    price: "¥2,970",
+    href: item("6a36ba1d5f5ac5565fb84d8a"),
     desc: "重さでごまかさない。補修力と軽やかさを両立し、指通りのよい柔らかな質感へ導く。",
   },
   {
     name: "repair milk（洗い流さないトリートメント）",
     en: "Repair Milk",
-    volume: "140ml／業務用 400ml",
-    price: "¥3,300／¥8,800",
+    volume: "140ml",
+    price: "¥3,300",
+    href: item("63eb4b6ee2f3b6756627cc82"),
     desc: "髪を補修しながら毎日の扱いやすさを支える、アウトバスのリペアミルク。",
   },
   {
@@ -50,6 +48,7 @@ const products = [
     en: "Moist Oil",
     volume: "100ml",
     price: "¥3,300",
+    href: item("5fce3844df515926fe472843"),
     desc: "しっとりとした艶感とまとまりを与えるヘアオイル。",
   },
   {
@@ -57,7 +56,16 @@ const products = [
     en: "Silky Oil",
     volume: "100ml",
     price: "¥3,300",
+    href: item("5fce3889df515904614731a1"),
     desc: "軽やかでサラリとした指通りに仕上げる、艶なしタイプのヘアオイル。",
+  },
+  {
+    name: "organic balm（ヘアバーム）",
+    en: "Organic Balm",
+    volume: "30g",
+    price: "¥3,300",
+    href: item("60eac9b8ec87710bc508fa8b"),
+    desc: "スタイリングに使うヘアバーム。香りをリニューアルしました。",
   },
 ];
 
@@ -81,23 +89,24 @@ const pageSchemas = [
     parentOrganization: { "@id": `${site.url}/#organization` },
     sameAs: [SHOP],
   },
-  {
+  ...[
+    { id: "6a36b9d85f5ac5565fb84d52", name: "Irida Bonding Plex Shampoo", image: "/irida/shampoo.jpg", label: "シャンプー" },
+    { id: "6a36ba1d5f5ac5565fb84d8a", name: "Irida Bonding Plex Treatment", image: "/irida/treatment.jpg", label: "トリートメント" },
+  ].map((p) => ({
     "@context": "https://schema.org",
     "@type": "Product",
-    name: "Irida Bonding Plex Shampoo & Treatment",
-    image: absUrl("/irida/shampoo.jpg"),
-    description:
-      "5年の歳月をかけて完成した Irida のシャンプー＆トリートメント。バオバブオイル・アルガンオイル・オリーブ葉エキス配合。ブリーチ毛も健康毛も、より扱いやすく美しく。",
+    name: p.name,
+    image: absUrl(p.image),
+    description: `5年の歳月をかけて完成した Irida の${p.label}（300ml）。バオバブオイル・アルガンオイル・オリーブ葉エキス配合。ブリーチ毛も健康毛も、より扱いやすく美しく。`,
     brand: { "@id": `${site.url}/irida#brand` },
     category: "ヘアケア",
     offers: {
       "@type": "Offer",
-      price: "5500",
+      price: "2970",
       priceCurrency: "JPY",
-      availability: "https://schema.org/InStock",
-      url: SHOP,
+      url: item(p.id),
     },
-  },
+  })),
 ];
 ---
 
@@ -174,12 +183,12 @@ const pageSchemas = [
     <h2 class="irida-lineup__h">Lineup</h2>
     <div class="irida-lineup__grid">
       {products.map((p) => (
-        <a class="irida-card" href={SHOP} target="_blank" rel="noopener">
-          {p.badge && <span class="irida-card__badge">{p.badge}</span>}
+        <a class="irida-card" href={p.href} target="_blank" rel="noopener">
           <h3 class="irida-card__name">{p.name}</h3>
           <p class="irida-card__en">{p.en}</p>
           <p class="irida-card__desc">{p.desc}</p>
           <p class="irida-card__meta"><span>{p.volume}</span><span class="irida-card__price">{p.price}</span></p>
+          <p class="irida-card__buy">ネットのお店で買う ↗</p>
         </a>
       ))}
     </div>
@@ -355,17 +364,6 @@ const pageSchemas = [
     transition: border-color 0.2s, transform 0.2s;
   }
   .irida-card:hover { border-color: var(--color-fg); transform: translateY(-2px); }
-  .irida-card__badge {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
-    padding: 4px 9px;
-    background: var(--color-ink);
-    color: var(--color-white);
-  }
   .irida-card__name {
     font-family: var(--font-display);
     font-weight: 400;
@@ -402,6 +400,11 @@ const pageSchemas = [
     color: var(--color-fg-muted);
   }
   .irida-card__price { color: var(--color-fg); }
+  .irida-card__buy {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 14px 0 0;
+  }
 
   /* Shop CTA */
   .irida-shop {

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
+import BookingBlock from "~components/BookingBlock.astro";
 import {
   faqPageSchema,
   breadcrumbSchema,
@@ -77,11 +78,13 @@ const groupedFaq = categories.map((cat) => ({
       </div>
     ))}
   </section>
+
+  <BookingBlock place="faq" />
 </BaseLayout>
 
 <style>
   .faq-section {
-    padding: 110px 32px 140px;
+    padding: 110px 32px 72px;
     max-width: 980px;
     margin: 0 auto;
     position: relative;
