@@ -2,7 +2,7 @@
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
 import BookingBlock from "~components/BookingBlock.astro";
-import PriceCompare from "~components/PriceCompare.astro";
+import PriceLinks from "~components/PriceLinks.astro";
 import Picture from "~components/Picture.astro";
 import { site } from "~data/site";
 import {
@@ -31,8 +31,6 @@ const principles = [
   },
 ];
 
-// 料金は4店の料金表（salon-menus.ts ← HOT PEPPER Beauty）から出す。共通の目安は置かない（2026-12-16）
-const menuRows = ["ブリーチ＋カラー", "カット＋ブリーチ＋カラー", "ブリーチ2回＋カラー", "バレイヤージュ＋カラー"];
 
 // Style gallery — real Effect Bleach / color work from the salons' own Hot
 // Pepper galleries, self-hosted + a low-saturation cool grade (cool-mono lean
@@ -219,7 +217,7 @@ const pageSchemas = [
   <section class="eb-menu" aria-labelledby="eb-menu-h">
     <div class="eb-menu__inner">
       <h2 id="eb-menu-h" class="eb-section-h">Menu</h2>
-      <PriceCompare only={menuRows} />
+      <PriceLinks />
     </div>
   </section>
 

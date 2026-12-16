@@ -2,11 +2,11 @@
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
 import BookingBlock from "~components/BookingBlock.astro";
-import PriceCompare from "~components/PriceCompare.astro";
+import PriceLinks from "~components/PriceLinks.astro";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 
 const description =
-  "iLe（イル）4店のメニュー・料金。カット、カラー、ブリーチ、バレイヤージュ、縮毛矯正の通常料金を、原宿2店・名古屋・長岡で並べて見られます。";
+  "iLe（イル）のメニュー・料金。料金は店舗ごとに違うため、原宿2店・名古屋・長岡の各店の料金表へご案内します。カット、カラー、ブリーチ、バレイヤージュ、縮毛矯正など。";
 
 const pageSchemas = [
   breadcrumbSchema([
@@ -27,8 +27,8 @@ const pageSchemas = [
 
   <section class="menu-section">
     <div class="menu-inner">
-      <h2 class="menu-h">4店の通常料金</h2>
-      <PriceCompare />
+      <h2 class="menu-h">お店を選んで料金を見る</h2>
+      <PriceLinks />
       <nav class="menu-links" aria-label="関連ページ">
         <a href="/effect-bleach">エフェクトブリーチとは</a>
         <a href="/technology">技術について</a>

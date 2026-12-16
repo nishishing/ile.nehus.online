@@ -1,6 +1,5 @@
 import type { FaqItem } from "~types/content";
 import { showYearEnd, yearEndAllLine } from "./year-end";
-import { priceLine } from "./menu-compare";
 
 /**
  * FAQ — LLMO最重要。
@@ -52,7 +51,7 @@ export const faqItems: readonly FaqItem[] = [
   {
     question: "エフェクトブリーチの料金はいくらですか？",
     answer:
-      `料金は店舗ごとに違います。HOT PEPPER Beauty に掲載している通常料金（税込）は、ブリーチ＋カラーが ${priceLine("ブリーチ＋カラー")}、ブリーチ2回＋カラーが ${priceLine("ブリーチ2回＋カラー")}です。髪の長さ・状態・担当・ブリーチの回数で変わるため、施術前のカウンセリングでご確認ください。`,
+      "料金は店舗ごとに違います。各店の通常料金（税込）は、店舗ページの「メニュー・料金」に、HOT PEPPER Beauty の掲載と同じ内容で載せています。髪の長さ・状態・担当・ブリーチの回数で変わるため、施術前のカウンセリングでご確認ください。",
     category: "salon",
   },
   {
