@@ -3,11 +3,27 @@
 // 本番ドメインで開いたときだけ読み込む（プレビュー・手元の確認を数えない）。
 // 入れるのは gtag.js だけ。Google タグ（GTM-…）とは二重にしない。
 // 海外向けページ（GlobalLayout）は海外サイト担当の持ち場なので、ここからは入れていない。
+//
+// 予約・電話・LINE・ネットのお店へ進んだ数（2026-12-16）。押したリンクの行き先で分ける:
+//   booking_click … HOT PEPPER Beauty の店・クーポン・スタイルのページ（口コミページは review_click）
+//   tel_click … 電話／line_click … LINE（いまは採用ページだけ）／shop_click … Irida のネットのお店
+// salon_id = どの店か（HOT PEPPER の店の番号。例 H000499134。電話は salons.ts の番号と照らす）、
+// place = どの枠か（data-cta-place。無ければ other）、page_language = ja。
+// booking_click・salon_id・page_language は海外向けページ（GlobalLayout・#254）と同じ名前（1つの表で比べるため）。
+// ⚠️ 分かるのは「進んだ」まで。HOT PEPPER の中で予約が完了したかは GA4 では見えない。
+import { salons } from "~data/salons";
+
 const gaId = "G-VCRPQ4PP6B";
 const gaHost = "ile-hair-harajuku.com";
+// [照らす文字, 店の番号]
+const salonKeys = salons.flatMap((s) => {
+  const id = s.hotPepperUrl?.match(/slnH(\d+)/)?.[1];
+  if (!id) return [];
+  return [[`slnH${id}`, `H${id}`], ...(s.phone ? [[s.phone.replace(/-/g, ""), `H${id}`]] : [])];
+});
 ---
 
-<script is:inline define:vars={{ gaId, gaHost }}>
+<script is:inline define:vars={{ gaId, gaHost, salonKeys }}>
   if (location.hostname === gaHost) {
     var s = document.createElement("script");
     s.async = true;
@@ -17,5 +33,27 @@ const gaHost = "ile-hair-harajuku.com";
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", gaId);
+
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var h = a.href;
+      var name =
+        /^tel:/.test(h) ? "tel_click"
+        : /^https:\/\/beauty\.hotpepper\.jp\/slnH\d+\/review\//.test(h) ? "review_click"
+        : /^https:\/\/beauty\.hotpepper\.jp\//.test(h) ? "booking_click"
+        : /^https:\/\/(line\.me|lin\.ee)\//.test(h) ? "line_click"
+        : /^https:\/\/ileing\.stores\.jp/.test(h) ? "shop_click"
+        : "";
+      if (!name) return;
+      var hit = salonKeys.filter(function (k) { return h.indexOf(k[0]) !== -1; })[0];
+      var box = a.closest("[data-cta-place]");
+      window.gtag("event", name, {
+        salon_id: hit ? hit[1] : "none",
+        page_language: document.documentElement.lang || "ja",
+        place: box ? box.getAttribute("data-cta-place") : "other",
+        link_url: h
+      });
+    });
   }
 </script>

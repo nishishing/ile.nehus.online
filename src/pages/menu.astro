@@ -1,33 +1,12 @@
 ---
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
+import BookingBlock from "~components/BookingBlock.astro";
+import PriceCompare from "~components/PriceCompare.astro";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 
 const description =
-  "iLe（イル）のメニュー・料金目安。エフェクトブリーチ＋カラー、ダブルエフェクトブリーチ、ケアブリーチ、デザインカットなど。原宿・名古屋・長岡。";
-
-const groups = [
-  {
-    label: "Cut",
-    items: [
-      { name: "デザインカット（シャンプー・ブロー込）", price: "¥7,700〜" },
-    ],
-  },
-  {
-    label: "Bleach & Color",
-    items: [
-      { name: "エフェクトブリーチ ＋ カラー（全頭）", price: "¥18,700〜" },
-      { name: "ダブルエフェクトブリーチ（2回）＋ カラー", price: "¥25,300〜" },
-      { name: "ケアブリーチ（リタッチ）＋ カラー", price: "¥16,500〜" },
-    ],
-  },
-  {
-    label: "Cut + Color Set",
-    items: [
-      { name: "カット ＋ エフェクトブリーチ ＋ カラー", price: "¥24,200〜" },
-    ],
-  },
-];
+  "iLe（イル）4店のメニュー・料金。カット、カラー、ブリーチ、バレイヤージュ、縮毛矯正の通常料金を、原宿2店・名古屋・長岡で並べて見られます。";
 
 const pageSchemas = [
   breadcrumbSchema([
@@ -48,84 +27,35 @@ const pageSchemas = [
 
   <section class="menu-section">
     <div class="menu-inner">
-      {groups.map((g) => (
-        <div class="menu-group">
-          <h2 class="menu-group__h">{g.label}</h2>
-          <dl class="menu-list">
-            {g.items.map((m) => (
-              <div class="menu-row">
-                <dt>{m.name}</dt>
-                <dd>{m.price}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      ))}
-
-      <p class="menu-note">
-        料金は目安です（税込）。髪の長さ・状態により変動します。
-        最新の価格・所要時間・クーポンは、各店の <strong>Hot Pepper Beauty</strong> ページをご確認ください。
-      </p>
+      <h2 class="menu-h">4店の通常料金</h2>
+      <PriceCompare />
       <nav class="menu-links" aria-label="関連ページ">
         <a href="/effect-bleach">エフェクトブリーチとは</a>
         <a href="/technology">技術について</a>
         <a href="/faq">よくある質問</a>
         <a href="/reviews">お客様の声</a>
       </nav>
-      <p class="menu-note">
-        店舗ごとの通常料金（HOT PEPPER Beauty の掲載と同じ内容）は、各店ページの「メニュー・料金」に載せています:
-        <a href="/salons/harajuku-a#menu-price">iLe.（原宿）</a>／<a href="/salons/harajuku-b#menu-price">iLe.＋（原宿）</a>／<a href="/salons/nagoya#menu-price">iLe. nagoya</a>／<a href="/salons/nagaoka#menu-price">iLe. nagaoka</a>
-      </p>
-      <a class="menu-cta" href="/salons">店舗別の予約はこちら →</a>
     </div>
   </section>
+
+  <BookingBlock place="menu" />
 </BaseLayout>
 
 <style>
   .menu-section {
-    padding: 100px 32px 140px;
+    padding: 100px 32px 72px;
     position: relative;
     z-index: 1;
   }
   .menu-inner {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
   }
-  .menu-group {
-    margin-bottom: 56px;
-  }
-  .menu-group__h {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--color-fg-muted);
-    margin: 0 0 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-ink);
-  }
-  .menu-list {
-    margin: 0;
-  }
-  .menu-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--color-mist);
-  }
-  .menu-row dt {
-    font-size: 15px;
-    line-height: 1.6;
-  }
-  .menu-row dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    color: var(--color-fg);
+  .menu-h {
+    font-family: var(--font-jp);
+    font-weight: 500;
+    font-size: 20px;
+    margin: 0 0 20px;
   }
   .menu-links {
     display: flex;
@@ -147,24 +77,5 @@ const pageSchemas = [
   .menu-links a:hover {
     color: var(--color-fg);
     border-color: var(--color-fg);
-  }
-  .menu-note {
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--color-fg-subtle);
-    margin: 40px 0 0;
-  }
-  .menu-note strong {
-    color: var(--color-fg-muted);
-  }
-  .menu-cta {
-    display: inline-block;
-    margin-top: 36px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    padding: 16px 32px;
-    border: 1px solid var(--color-ink);
   }
 </style>

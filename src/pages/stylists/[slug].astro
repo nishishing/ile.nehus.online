@@ -2,6 +2,7 @@
 import BaseLayout from "~layouts/BaseLayout.astro";
 import { brandLabel } from "~lib/brand";
 import PageHero from "~components/PageHero.astro";
+import BookingBlock from "~components/BookingBlock.astro";
 import { getStylists, getSalonBySlug } from "~lib/content";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import { site } from "~data/site";
@@ -119,11 +120,15 @@ const pageSchemas = [
       </div>
     </div>
   </section>
+
+  {salon && (
+    <BookingBlock place="stylist" slugs={[salon.slug]} heading="在籍店舗の予約" lead="空き状況の確認とご予約は、HOT PEPPER Beauty の店舗のページで行えます。" />
+  )}
 </BaseLayout>
 
 <style>
   .stylist-detail {
-    padding: 110px 32px;
+    padding: 110px 32px 72px;
     position: relative;
     z-index: 1;
   }

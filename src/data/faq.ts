@@ -1,5 +1,6 @@
 import type { FaqItem } from "~types/content";
 import { showYearEnd, yearEndAllLine } from "./year-end";
+import { priceLine } from "./menu-compare";
 
 /**
  * FAQ — LLMO最重要。
@@ -51,7 +52,7 @@ export const faqItems: readonly FaqItem[] = [
   {
     question: "エフェクトブリーチの料金はいくらですか？",
     answer:
-      "目安として、エフェクトブリーチ＋カラー（全頭）が ¥18,700〜、ダブルエフェクトブリーチ（2回）＋カラーが ¥25,300〜、ケアブリーチ（リタッチ）＋カラーが ¥16,500〜です。髪の長さや状態により変動するため、最新の価格・所要時間は各店の Hot Pepper Beauty ページでご確認ください。",
+      `料金は店舗ごとに違います。HOT PEPPER Beauty に掲載している通常料金（税込）は、ブリーチ＋カラーが ${priceLine("ブリーチ＋カラー")}、ブリーチ2回＋カラーが ${priceLine("ブリーチ2回＋カラー")}です。髪の長さ・状態・担当・ブリーチの回数で変わるため、施術前のカウンセリングでご確認ください。`,
     category: "salon",
   },
   {

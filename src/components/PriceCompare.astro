@@ -1,0 +1,88 @@
+---
+/** 4店の通常料金を並べた表（中身は menu-compare.ts ← salon-menus.ts ← HOT PEPPER Beauty）。 */
+import { COMPARE_SHOPS, menuCompare } from "~data/menu-compare";
+import { salonMenusCheckedAt } from "~data/salon-menus";
+
+interface Props {
+  /** 出す行の名前。省くと全部 */
+  only?: readonly string[];
+}
+const { only } = Astro.props;
+const rows = only ? menuCompare.filter((r) => only.includes(r.label)) : menuCompare;
+---
+
+<div class="pc">
+  {rows.map((r) => (
+    <div class="pc__row">
+      <h3 class="pc__label">{r.label}</h3>
+      <dl class="pc__shops">
+        {COMPARE_SHOPS.map((s, i) => (
+          <div>
+            <dt>{s.label}<span>{s.area}</span></dt>
+            <dd>{r.prices[i] ?? "—"}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ))}
+  <p class="pc__note">
+    各店の通常料金（税込）です。HOT PEPPER Beauty の掲載と同じ金額です（{salonMenusCheckedAt.replace(/-/g, ".")} 確認）。「—」は掲載が無いメニューです。
+    髪の長さ・状態・担当により変わり、ロング料金などの条件は店ごとに違います。条件とほかのメニューは、各店の料金表をご覧ください:
+    {COMPARE_SHOPS.map((s, i) => (
+      <>{i > 0 && "／"}<a href={`/salons/${s.slug}#menu-price`}>{s.label}</a></>
+    ))}
+  </p>
+</div>
+
+<style>
+  .pc__row {
+    padding: 20px 0 22px;
+    border-bottom: 1px solid var(--color-mist);
+  }
+  .pc__row:first-child {
+    border-top: 1px solid var(--color-ink);
+  }
+  .pc__label {
+    font-family: var(--font-jp);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .pc__shops {
+    margin: 0;
+    display: grid;
+    gap: 12px 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 720px) {
+    .pc__shops {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .pc__shops dt {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-fg-muted);
+  }
+  .pc__shops dt span {
+    display: block;
+    font-size: 11px;
+  }
+  .pc__shops dd {
+    margin: 2px 0 0;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .pc__note {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--color-fg-muted);
+    margin: 24px 0 0;
+    text-align: left;
+  }
+  .pc__note a {
+    border-bottom: 1px solid currentColor;
+  }
+</style>

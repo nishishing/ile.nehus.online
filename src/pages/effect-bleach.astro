@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
+import BookingBlock from "~components/BookingBlock.astro";
+import PriceCompare from "~components/PriceCompare.astro";
 import Picture from "~components/Picture.astro";
 import { site } from "~data/site";
 import {
@@ -29,13 +31,8 @@ const principles = [
   },
 ];
 
-// Menu (price guide carried over from the existing site; tax/■店舗により変動の可能性)
-const menu = [
-  { name: "エフェクトブリーチ ＋ カラー（全頭）", price: "¥18,700〜" },
-  { name: "ダブルエフェクトブリーチ（2回）＋ カラー", price: "¥25,300〜" },
-  { name: "ケアブリーチ（リタッチ）＋ カラー", price: "¥16,500〜" },
-  { name: "カット ＋ エフェクトブリーチ ＋ カラー", price: "¥24,200〜" },
-];
+// 料金は4店の料金表（salon-menus.ts ← HOT PEPPER Beauty）から出す。共通の目安は置かない（2026-12-16）
+const menuRows = ["ブリーチ＋カラー", "カット＋ブリーチ＋カラー", "ブリーチ2回＋カラー", "バレイヤージュ＋カラー"];
 
 // Style gallery — real Effect Bleach / color work from the salons' own Hot
 // Pepper galleries, self-hosted + a low-saturation cool grade (cool-mono lean
@@ -222,17 +219,7 @@ const pageSchemas = [
   <section class="eb-menu" aria-labelledby="eb-menu-h">
     <div class="eb-menu__inner">
       <h2 id="eb-menu-h" class="eb-section-h">Menu</h2>
-      <dl class="eb-menu__list">
-        {menu.map((m) => (
-          <div class="eb-menu__row">
-            <dt>{m.name}</dt>
-            <dd>{m.price}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="eb-menu__note">
-        — 料金は目安です。最新の価格・所要時間は各店の Hot Pepper Beauty をご確認ください。
-      </p>
+      <PriceCompare only={menuRows} />
     </div>
   </section>
 
@@ -262,6 +249,8 @@ const pageSchemas = [
       </dl>
     </div>
   </section>
+
+  <BookingBlock place="effect-bleach" />
 
   <section class="eb-where">
     <div class="eb-where__inner">
@@ -567,35 +556,6 @@ const pageSchemas = [
   .eb-menu__inner {
     max-width: 720px;
     margin: 0 auto;
-  }
-  .eb-menu__list {
-    margin: 0;
-  }
-  .eb-menu__row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--color-mist);
-  }
-  .eb-menu__row dt {
-    font-size: 15px;
-    line-height: 1.6;
-  }
-  .eb-menu__row dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    color: var(--color-fg);
-  }
-  .eb-menu__note {
-    font-size: 12.5px;
-    line-height: 1.8;
-    color: var(--color-fg-subtle);
-    margin: 24px 0 0;
   }
 
   .eb-academy {
