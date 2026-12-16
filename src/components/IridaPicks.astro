@@ -20,7 +20,7 @@ const list = keys.map((k) => iridaProducts.find((p) => p.key === k)!);
       <li>
         <a href={p.href} target="_blank" rel="noopener">
           <span class="picks__body">
-            <span class="picks__name">{p.name}</span>
+            <span class="picks__name">{p.name}{p.kind && `（${p.kind}）`}</span>
             <span class="picks__desc">{p.desc}</span>
           </span>
           <span class="picks__meta"><span>{p.price}（{p.volume}）</span><span class="picks__go">商品を見る ↗</span></span>

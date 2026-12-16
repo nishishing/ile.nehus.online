@@ -12,6 +12,8 @@ export type IridaKey = "shampoo" | "treatment" | "repair-milk" | "moist-oil" | "
 export interface IridaProduct {
   key: IridaKey;
   name: string;
+  /** 何の商品か（名前だけでは伝わらないもの） */
+  kind?: string;
   en: string;
   volume: string;
   price: string;
@@ -44,7 +46,8 @@ export const iridaProducts: readonly IridaProduct[] = [
   },
   {
     key: "repair-milk",
-    name: "リペアミルク（洗い流さないトリートメント）",
+    name: "リペアミルク",
+    kind: "洗い流さないトリートメント",
     en: "Repair Milk",
     volume: "140ml",
     price: "¥3,300",
@@ -54,7 +57,8 @@ export const iridaProducts: readonly IridaProduct[] = [
   },
   {
     key: "moist-oil",
-    name: "モイストオイル（艶ありのヘアオイル）",
+    name: "モイストオイル",
+    kind: "艶ありのヘアオイル",
     en: "Moist Oil",
     volume: "100ml",
     price: "¥3,300",
@@ -64,7 +68,8 @@ export const iridaProducts: readonly IridaProduct[] = [
   },
   {
     key: "silky-oil",
-    name: "シルキーオイル（艶なしのヘアオイル）",
+    name: "シルキーオイル",
+    kind: "艶なしのヘアオイル",
     en: "Silky Oil",
     volume: "100ml",
     price: "¥3,300",
@@ -74,7 +79,8 @@ export const iridaProducts: readonly IridaProduct[] = [
   },
   {
     key: "organic-balm",
-    name: "オーガニックバーム（ヘアバーム）",
+    name: "オーガニックバーム",
+    kind: "ヘアバーム",
     en: "Organic Balm",
     volume: "30g",
     price: "¥3,300",
