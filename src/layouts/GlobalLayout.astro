@@ -81,17 +81,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
           });
         </script>
         <GoogleAnalytics />
-        {/* 予約ボタン（ホットペッパーの店ページへのリンク）を押した数。店は URL の slnH… で分かる */}
-        <script is:inline>
-          document.addEventListener("click", function (e) {
-            var a = e.target instanceof Element && e.target.closest('a[href*="beauty.hotpepper.jp/sln"]');
-            if (!a || !window.gtag) return;
-            window.gtag("event", "booking_click", {
-              salon_id: (a.href.match(/sln(H\d+)/) || [])[1],
-              page_language: document.documentElement.lang,
-            });
-          });
-        </script>
+        {/* 予約ボタンの計測（booking_click）は GoogleAnalytics.astro の中で送る（#255）。ここでは送らない（二重になる） */}
       </>
     )}
     {cfBeaconToken && (
