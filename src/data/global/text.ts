@@ -33,7 +33,7 @@ export interface GlobalText {
   menu: string;
   languageLabel: string;
   nav: { home: string; journal: string; booking: string; irida: string; salons: string; faq: string };
-  footer: { mainSite: string; operatedBy: string };
+  footer: { mainSite: string; privacy: string; operatedBy: string };
   readMore: string;
   jaNote: string;
   home: {
@@ -124,7 +124,7 @@ const en: GlobalText = {
     salons: "Salons",
     faq: "FAQ",
   },
-  footer: { mainSite: "Main website (Japanese)", operatedBy: "Operated by ing inc." },
+  footer: { mainSite: "Main website (Japanese)", privacy: "Privacy policy (Japanese)", operatedBy: "Operated by ing inc." },
   readMore: "Read more",
   jaNote: "(Japanese)",
   home: {
@@ -297,7 +297,7 @@ const zhTw: GlobalText = {
     salons: "店鋪",
     faq: "常見問題",
   },
-  footer: { mainSite: "官方網站（日文）", operatedBy: "營運：ing inc.（株式會社 ing）" },
+  footer: { mainSite: "官方網站（日文）", privacy: "隱私權政策（日文）", operatedBy: "營運：ing inc.（株式會社 ing）" },
   readMore: "閱讀全文",
   jaNote: "（日文）",
   home: {
@@ -452,7 +452,7 @@ const ja: GlobalText = {
     salons: "店舗",
     faq: "よくある質問",
   },
-  footer: { mainSite: "公式サイト（日本語）", operatedBy: "運営: 株式会社ing" },
+  footer: { mainSite: "公式サイト（日本語）", privacy: "プライバシーポリシー", operatedBy: "運営: 株式会社ing" },
   readMore: "続きを読む",
   jaNote: "",
   home: {
