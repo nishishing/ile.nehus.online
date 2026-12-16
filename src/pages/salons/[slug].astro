@@ -318,6 +318,10 @@ import { salonMenus, salonMenusCheckedAt } from "~data/salon-menus";
 </BaseLayout>
 
 <style>
+  /* 料金ページなどから #menu-price へ来たとき、見出しが上の帯に隠れないように */
+  #menu-price {
+    scroll-margin-top: 130px;
+  }
   .salon-atmos {
     margin: 0;
     width: 100%;
