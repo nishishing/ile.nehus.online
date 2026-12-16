@@ -10,7 +10,7 @@ export const ko: GlobalText = {
   menu: "메뉴",
   languageLabel: "언어",
   nav: { home: "홈", journal: "칼럼", booking: "예약 방법", irida: "Irida", salons: "매장", faq: "자주 묻는 질문" },
-  footer: { mainSite: "공식 사이트 (일본어)", operatedBy: "운영: ing inc. (주식회사 ing)" },
+  footer: { mainSite: "공식 사이트 (일본어)", privacy: "개인정보 처리방침 (일본어)", operatedBy: "운영: ing inc. (주식회사 ing)" },
   readMore: "더 읽기",
   jaNote: "(일본어)",
   home: {
@@ -52,7 +52,7 @@ export const ko: GlobalText = {
       "예약은 Hot Pepper Beauty에서 받고 있습니다. 사이트가 일본어로만 되어 있어서, 화면마다 무엇이 쓰여 있고 어디를 누르면 되는지 설명합니다. 브라우저의 번역 기능도 쓸 수 있습니다.",
     stepsH: "예약 순서",
     steps: [
-      { h: "매장 페이지 열기", p: "아래에서 매장을 골라 Hot Pepper Beauty 매장 페이지를 열고 「空席確認・予約する」(빈자리 확인·예약)를 누릅니다." },
+      { h: "매장 페이지 열기", p: "아래에서 매장을 골라 Hot Pepper Beauty 매장 페이지를 열고 「空席確認・予約する」(예약 가능 시간 확인·예약)를 누릅니다." },
       {
         h: "STEP 1 「クーポン・メニューを選ぶ」— 메뉴 선택",
         p: "쿠폰이나 메뉴를 고르고 「このクーポンで空席確認・予約する」를 누릅니다. 각각 「新規」(첫 방문), 「再来」(재방문), 「全員」(모두) 표시가 있습니다. 처음이라면 「新規」나 「全員」을 고르세요.",
@@ -67,8 +67,8 @@ export const ko: GlobalText = {
     tipsH: "알아 두면 좋은 점",
     tips: [
       "매장에서는 일본어로 소통합니다. 상담할 때 스마트폰 번역 앱이 도움이 됩니다.",
-      "블리치와 하이톤 컬러는 몇 시간이 걸리는 경우가 많습니다. 예약 화면에 나오는 예상 소요 시간을 확인해 주세요.",
-      "원하는 헤어스타일 사진을 가져오시고, 지금까지 받은 블리치·컬러·펌·매직 이력을 알려 주세요.",
+      "탈색(블리치)과 하이톤 컬러는 몇 시간이 걸리는 경우가 많습니다. 예약 화면에 나오는 예상 소요 시간을 확인해 주세요.",
+      "원하는 헤어스타일 사진을 가져오시고, 지금까지 받은 탈색, 염색, 펌, 매직 이력을 알려 주세요.",
     ],
     salonsH: "매장 선택",
     bookOn: "Hot Pepper Beauty에서 예약 (일본어)",
@@ -142,7 +142,7 @@ export const hi: GlobalText = {
   menu: "मेन्यू",
   languageLabel: "भाषा",
   nav: { home: "होम", journal: "लेख", booking: "बुकिंग कैसे करें", irida: "Irida", salons: "सैलून", faq: "सामान्य प्रश्न" },
-  footer: { mainSite: "मुख्य वेबसाइट (जापानी)", operatedBy: "संचालक: ing inc." },
+  footer: { mainSite: "मुख्य वेबसाइट (जापानी)", privacy: "गोपनीयता नीति (जापानी)", operatedBy: "संचालक: ing inc." },
   readMore: "आगे पढ़ें",
   jaNote: "(जापानी)",
   home: {
@@ -274,7 +274,7 @@ export const zhCn: GlobalText = {
   menu: "菜单",
   languageLabel: "语言",
   nav: { home: "首页", journal: "专栏", booking: "预约方式", irida: "Irida", salons: "门店", faq: "常见问题" },
-  footer: { mainSite: "官方网站（日文）", operatedBy: "运营：ing inc.（株式会社 ing）" },
+  footer: { mainSite: "官方网站（日文）", privacy: "隐私政策（日文）", operatedBy: "运营：ing inc.（株式会社 ing）" },
   readMore: "阅读全文",
   jaNote: "（日文）",
   home: {

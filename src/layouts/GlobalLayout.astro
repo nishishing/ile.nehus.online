@@ -5,6 +5,7 @@
  * hreflang は「同じページの、公開している言語版」だけを出す（`alternates` で絞れる）。
  */
 import BaseHead from "~components/BaseHead.astro";
+import GoogleAnalytics from "~components/GoogleAnalytics.astro";
 import { site } from "~data/site";
 import { READY_LOCALES, localeInfo, localePath, type GlobalLocale } from "~data/global/locales";
 import { t } from "~data/global/text";
@@ -52,6 +53,8 @@ const isCurrent = (s: string) => (s === "" ? sub === "" : sub === s || sub.start
 
 const ye = showYearEnd ? yearEndText(locale) : null;
 
+const consentRegions = ["AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"];
+
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefined;
 ---
 
@@ -72,6 +75,24 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
     ))}
     {isCanonicalPage && xDefault && <link rel="alternate" hreflang="x-default" href={`${site.url}${seoHrefOf(xDefault.code)}`} />}
     <slot name="head" />
+    {/* アナリティクス（2026-12-16）。中国本土では Google を読まないので zh-cn には入れない。
+        欧州（EEA・英国・スイス）では同意なしに Cookie を置かない＝設定は config より先に渡す。 */}
+    {info.googleOk && (
+      <>
+        <script is:inline define:vars={{ consentRegions }}>
+          window.dataLayer = window.dataLayer || [];
+          (function () { window.dataLayer.push(arguments); })("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            region: consentRegions,
+          });
+        </script>
+        <GoogleAnalytics />
+        {/* 予約ボタンの計測（booking_click）は GoogleAnalytics.astro の中で送る（#255）。ここでは送らない（二重になる） */}
+      </>
+    )}
     {cfBeaconToken && (
       <script
         is:inline
@@ -145,7 +166,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
         ))}
       </ul>
       <p class="g-footer__meta">
-        <a href="/">{tx.footer.mainSite}</a> · <a href={`https://www.instagram.com/${site.instagramHandle}/`} target="_blank" rel="noopener">Instagram @{site.instagramHandle}</a>
+        <a href="/">{tx.footer.mainSite}</a> · <a href="/privacy">{tx.footer.privacy}</a> · <a href={`https://www.instagram.com/${site.instagramHandle}/`} target="_blank" rel="noopener">Instagram @{site.instagramHandle}</a>
       </p>
       <p class="g-footer__meta">{tx.footer.operatedBy} · © {new Date().getFullYear()} iLe</p>
     </footer>
