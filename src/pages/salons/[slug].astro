@@ -2,6 +2,7 @@
 import BaseLayout from "~layouts/BaseLayout.astro";
 import { brandLabel } from "~lib/brand";
 import PageHero from "~components/PageHero.astro";
+import BookingBlock from "~components/BookingBlock.astro";
 import { getSalons, getStylists, getJournalPosts } from "~lib/content";
 import StylistCard from "~components/StylistCard.astro";
 import Picture from "~components/Picture.astro";
@@ -190,7 +191,7 @@ import { salonMenus, salonMenusCheckedAt } from "~data/salon-menus";
         <div><dt>Hours</dt><dd>{salon.hours}</dd></div>
         {showYearEnd && <div><dt>Year-end</dt><dd>{yearEndSalonLine(salon.slug)}</dd></div>}
         {salon.holidays && <div><dt>Holidays</dt><dd>{salon.holidays}</dd></div>}
-        {salon.phone && <div><dt>Phone</dt><dd>{salon.phone}</dd></div>}
+        {salon.phone && <div><dt>Phone</dt><dd><a href={`tel:${salon.phone.replace(/-/g, "")}`}>{salon.phone}</a></dd></div>}
         {salon.hotPepperUrl && (
           <div>
             <dt>Booking</dt>
@@ -204,6 +205,8 @@ import { salonMenus, salonMenusCheckedAt } from "~data/salon-menus";
       </dl>
     </div>
   </section>
+
+  <BookingBlock place="salon" slugs={[salon.slug]} heading="この店舗を予約する" lead="空き状況の確認とご予約は、HOT PEPPER Beauty の店舗のページで行えます。" />
 
   <section class="salon-area" aria-labelledby="salon-area-h">
     <div class="salon-area__inner">
@@ -315,6 +318,10 @@ import { salonMenus, salonMenusCheckedAt } from "~data/salon-menus";
 </BaseLayout>
 
 <style>
+  /* 料金ページなどから #menu-price へ来たとき、見出しが上の帯に隠れないように */
+  #menu-price {
+    scroll-margin-top: 130px;
+  }
   .salon-atmos {
     margin: 0;
     width: 100%;
