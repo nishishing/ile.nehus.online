@@ -5,69 +5,18 @@ import Picture from "~components/Picture.astro";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import { brandLabel } from "~lib/brand";
 import { site } from "~data/site";
+import { IRIDA_SHOP, iridaProducts } from "~data/irida";
 
-const SHOP = "https://ileing.stores.jp";
+const SHOP = IRIDA_SHOP;
 const item = (id: string) => `${SHOP}/items/${id}`;
 
+// 題と説明には、お客様が検索する言葉（イリーダ・リペアミルク・ヘアオイル・シャンプー）を入れる（2026-12-16）
+const title = "Irida（イリーダ）リペアミルク・シャンプー・ヘアオイル";
 const description =
-  "Irida（イリーダ）— iLe が手がけるプレミアムヘアケア。Bonding Plex シャンプー&トリートメント、repair milk、moist / silky oil、organic balm。サロン品質のケアを、あなたの毎日に。";
+  "Irida（イリーダ）は、原宿の美容室 iLe が手がけるヘアケアブランド。リペアミルク、モイストオイル・シルキーオイル、ボンディングプレックス シャンプー&トリートメント、ヘアバームの特長・香り・価格と、公式オンラインストアのご案内。";
 
 // Ingredients featured on the Bonding Plex line.
 const ingredients = ["BAOBAB OIL", "ARGAN OIL", "OLIVE LEAF EXTRACT"];
-
-// 商品名・容量・価格・行き先は公式オンラインストア（STORES）の商品ページ（2026-12-16 確認）。
-// 🔴 お店に出ていない商品は載せない。シャンプー＋トリートメントのセットは 2026-07 から単品だけの販売なので外した
-//    （セットをお店に戻したら、ここにも戻す）。
-const products = [
-  {
-    name: "Bonding Plex シャンプー",
-    en: "Irida Bonding Plex Shampoo",
-    volume: "300ml",
-    price: "¥2,970",
-    href: item("6a36b9d85f5ac5565fb84d52"),
-    desc: "少量でも豊かな泡立ち。うるおいを守りながら、軽やかにしっとりまとまる洗い上がりへ。",
-  },
-  {
-    name: "Bonding Plex トリートメント",
-    en: "Irida Bonding Plex Treatment",
-    volume: "300ml",
-    price: "¥2,970",
-    href: item("6a36ba1d5f5ac5565fb84d8a"),
-    desc: "重さでごまかさない。補修力と軽やかさを両立し、指通りのよい柔らかな質感へ導く。",
-  },
-  {
-    name: "repair milk（洗い流さないトリートメント）",
-    en: "Repair Milk",
-    volume: "140ml",
-    price: "¥3,300",
-    href: item("63eb4b6ee2f3b6756627cc82"),
-    desc: "髪を補修しながら毎日の扱いやすさを支える、アウトバスのリペアミルク。",
-  },
-  {
-    name: "moist oil（艶ありオイル）",
-    en: "Moist Oil",
-    volume: "100ml",
-    price: "¥3,300",
-    href: item("5fce3844df515926fe472843"),
-    desc: "しっとりとした艶感とまとまりを与えるヘアオイル。",
-  },
-  {
-    name: "silky oil（艶なしオイル）",
-    en: "Silky Oil",
-    volume: "100ml",
-    price: "¥3,300",
-    href: item("5fce3889df515904614731a1"),
-    desc: "軽やかでサラリとした指通りに仕上げる、艶なしタイプのヘアオイル。",
-  },
-  {
-    name: "organic balm（ヘアバーム）",
-    en: "Organic Balm",
-    volume: "30g",
-    price: "¥3,300",
-    href: item("60eac9b8ec87710bc508fa8b"),
-    desc: "スタイリングに使うヘアバーム。香りをリニューアルしました。",
-  },
-];
 
 const absUrl = (p: string) => `${site.url}${p}`;
 
@@ -110,7 +59,7 @@ const pageSchemas = [
 ];
 ---
 
-<BaseLayout title="Irida — Premium Hair Care" description={description} ogImage="/irida/shampoo.jpg">
+<BaseLayout title={title} description={description} ogImage="/irida/shampoo.jpg">
   <Fragment slot="head">
     {pageSchemas.map((schema) => (
       <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
@@ -181,12 +130,13 @@ const pageSchemas = [
   <!-- Lineup -->
   <section class="irida-lineup">
     <h2 class="irida-lineup__h">Lineup</h2>
+    <p class="irida-lineup__lead">商品を選ぶと、公式オンラインストアのその商品のページが開きます。</p>
     <div class="irida-lineup__grid">
-      {products.map((p) => (
-        <a class="irida-card" href={p.href} target="_blank" rel="noopener">
+      {iridaProducts.map((p) => (
+        <a class="irida-card" id={p.key} href={p.href} target="_blank" rel="noopener">
           <h3 class="irida-card__name">{p.name}</h3>
           <p class="irida-card__en">{p.en}</p>
-          <p class="irida-card__desc">{p.desc}</p>
+          <p class="irida-card__desc">{p.desc}{p.scent && <><br />香り：{p.scent}</>}</p>
           <p class="irida-card__meta"><span>{p.volume}</span><span class="irida-card__price">{p.price}</span></p>
           <p class="irida-card__buy">ネットのお店で買う ↗</p>
         </a>
@@ -345,7 +295,14 @@ const pageSchemas = [
     font-size: clamp(28px, 4vw, 44px);
     text-transform: uppercase;
     text-align: center;
-    margin: 0 0 48px;
+    margin: 0 0 12px;
+  }
+  .irida-lineup__lead {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--color-fg-muted);
+    margin: 0 0 40px;
   }
   .irida-lineup__grid {
     display: grid;
@@ -365,6 +322,8 @@ const pageSchemas = [
   }
   .irida-card:hover { border-color: var(--color-fg); transform: translateY(-2px); }
   .irida-card__name {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     font-family: var(--font-display);
     font-weight: 400;
     font-size: 19px;

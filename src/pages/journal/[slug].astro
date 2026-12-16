@@ -2,6 +2,8 @@
 import BaseLayout from "~layouts/BaseLayout.astro";
 import PageHero from "~components/PageHero.astro";
 import BookingBlock from "~components/BookingBlock.astro";
+import IridaPicks from "~components/IridaPicks.astro";
+import { iridaPicks } from "~data/irida";
 import { brandLabel } from "~lib/brand";
 import Prose from "~components/Prose.astro";
 import Picture from "~components/Picture.astro";
@@ -186,6 +188,8 @@ const allSchemas = post.faq?.length ? [...pageSchemas, faqPageSchema([...post.fa
 
   {/* 読み終わった人が、そのまま店を選んで予約へ進めるように（2026-12-16） */}
   <BookingBlock place="journal" />
+
+  {iridaPicks[post.slug] && <IridaPicks keys={iridaPicks[post.slug]} />}
 
   {related.length > 0 && (
     <nav class="journal-related" aria-labelledby="related-h">
