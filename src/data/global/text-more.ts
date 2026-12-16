@@ -10,7 +10,7 @@ export const ko: GlobalText = {
   menu: "메뉴",
   languageLabel: "언어",
   nav: { home: "홈", journal: "칼럼", booking: "예약 방법", irida: "Irida", salons: "매장", faq: "자주 묻는 질문" },
-  footer: { mainSite: "공식 사이트 (일본어)", operatedBy: "운영: ing inc. (주식회사 ing)" },
+  footer: { mainSite: "공식 사이트 (일본어)", privacy: "개인정보 처리방침 (일본어)", operatedBy: "운영: ing inc. (주식회사 ing)" },
   readMore: "더 읽기",
   jaNote: "(일본어)",
   home: {
@@ -142,7 +142,7 @@ export const hi: GlobalText = {
   menu: "मेन्यू",
   languageLabel: "भाषा",
   nav: { home: "होम", journal: "लेख", booking: "बुकिंग कैसे करें", irida: "Irida", salons: "सैलून", faq: "सामान्य प्रश्न" },
-  footer: { mainSite: "मुख्य वेबसाइट (जापानी)", operatedBy: "संचालक: ing inc." },
+  footer: { mainSite: "मुख्य वेबसाइट (जापानी)", privacy: "गोपनीयता नीति (जापानी)", operatedBy: "संचालक: ing inc." },
   readMore: "आगे पढ़ें",
   jaNote: "(जापानी)",
   home: {
@@ -274,7 +274,7 @@ export const zhCn: GlobalText = {
   menu: "菜单",
   languageLabel: "语言",
   nav: { home: "首页", journal: "专栏", booking: "预约方式", irida: "Irida", salons: "门店", faq: "常见问题" },
-  footer: { mainSite: "官方网站（日文）", operatedBy: "运营：ing inc.（株式会社 ing）" },
+  footer: { mainSite: "官方网站（日文）", privacy: "隐私政策（日文）", operatedBy: "运营：ing inc.（株式会社 ing）" },
   readMore: "阅读全文",
   jaNote: "（日文）",
   home: {
