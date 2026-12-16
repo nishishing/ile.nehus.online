@@ -1,0 +1,106 @@
+---
+/**
+ * ホームケアの記事の下に出す Irida の案内（2026-12-16）。商品のページ（STORES）へ直接つなぐ。
+ * 出す記事と商品は data/irida.ts の iridaPicks。予約の枠（BookingBlock）より控えめに見せる。
+ */
+import { iridaProducts, type IridaKey } from "~data/irida";
+
+interface Props {
+  keys: readonly IridaKey[];
+}
+const { keys } = Astro.props;
+const list = keys.map((k) => iridaProducts.find((p) => p.key === k)!);
+---
+
+<section class="picks" data-cta-place="journal-irida" aria-labelledby="picks-h">
+  <h2 id="picks-h" class="picks__h">ご自宅でのケアに</h2>
+  <p class="picks__lead">iLe が手がけるヘアケアブランド <a href="/irida">Irida（イリーダ）</a> から、この記事に合うものをご紹介します。</p>
+  <ul class="picks__list">
+    {list.map((p) => (
+      <li>
+        <a href={p.href} target="_blank" rel="noopener">
+          <span class="picks__body">
+            <span class="picks__name">{p.name}{p.kind && `（${p.kind}）`}</span>
+            <span class="picks__desc">{p.desc}</span>
+          </span>
+          <span class="picks__meta"><span>{p.price}（{p.volume}）</span><span class="picks__go">商品を見る ↗</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .picks {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 32px 56px;
+    position: relative;
+    z-index: 1;
+  }
+  .picks__h {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 10px;
+  }
+  .picks__lead {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--color-fg-muted);
+    margin: 0 0 20px;
+  }
+  .picks__lead a {
+    border-bottom: 1px solid currentColor;
+  }
+  .picks__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-mist);
+  }
+  .picks__list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-mist);
+  }
+  .picks__body {
+    display: grid;
+    gap: 6px;
+  }
+  .picks__name {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .picks__desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--color-fg-muted);
+  }
+  .picks__meta {
+    flex: none;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .picks__go {
+    font-weight: 500;
+  }
+  @media (max-width: 560px) {
+    .picks__list a {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .picks__meta {
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+</style>
