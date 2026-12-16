@@ -16,6 +16,8 @@ const SHOP = "https://ileing.stores.jp";
 const locale = Astro.params.lang as GlobalLocale;
 const tx = t(locale);
 const ir = tx.irida;
+// 日本語は本サイトの /irida が正規のページ（同じ商品・価格で、あちらのほうが詳しい。2026-12-16）
+const JA_CANONICAL = "/irida";
 const schemas = [
   breadcrumbSchema([
     { name: tx.nav.home, url: localePath(locale) },
@@ -26,7 +28,7 @@ const schemas = [
     "@type": "Brand",
     "@id": `${site.url}/irida#brand`,
     name: "Irida",
-    url: `${site.url}${localePath(locale, "/irida")}`,
+    url: `${site.url}${locale === "ja" ? JA_CANONICAL : localePath(locale, "/irida")}`,
     inLanguage: localeInfo(locale).hreflang,
     parentOrganization: { "@id": `${site.url}/#organization` },
     sameAs: [SHOP],
@@ -34,7 +36,7 @@ const schemas = [
 ];
 ---
 
-<GlobalLayout locale={locale} sub="/irida" title={ir.title} description={ir.description} eyebrow="— Hair care by iLe" heading={ir.heading}>
+<GlobalLayout locale={locale} sub="/irida" title={ir.title} description={ir.description} eyebrow="— Hair care by iLe" heading={ir.heading} jaCanonical={JA_CANONICAL}>
   <Fragment slot="head">
     {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} is:inline />)}
   </Fragment>

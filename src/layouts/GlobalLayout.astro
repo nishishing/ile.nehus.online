@@ -23,10 +23,18 @@ interface Props {
   alternates?: GlobalLocale[];
   /** 言語版の URL が localePath(言語, sub) と違うとき（例: 日本語コラム元の記事の ja は /journal/<slug>） */
   altHrefs?: Partial<Record<GlobalLocale, string>>;
+  /**
+   * 同じ内容の日本語ページが本サイト側にあるとき、そのパス（例: "/irida"）。
+   * 検索エンジンには本サイト側を日本語版として伝える（canonical と hreflang の ja）。画面の言語切替は /ja のまま。
+   */
+  jaCanonical?: string;
 }
 
-const { locale, sub, title, description, eyebrow, heading, ogType = "website", alternates, altHrefs } = Astro.props;
+const { locale, sub, title, description, eyebrow, heading, ogType = "website", alternates, altHrefs, jaCanonical } = Astro.props;
 const hrefOf = (code: GlobalLocale) => altHrefs?.[code] ?? localePath(code, sub);
+const seoHrefOf = (code: GlobalLocale) => (code === "ja" && jaCanonical ? jaCanonical : hrefOf(code));
+// 正規のページが本サイト側にあるときは、このページから hreflang を出さない（組は正規のページどうしで返し合う）
+const isCanonicalPage = !(locale === "ja" && jaCanonical);
 const info = localeInfo(locale);
 const tx = t(locale);
 const langs = READY_LOCALES.filter((l) => !alternates || alternates.includes(l.code));
@@ -57,11 +65,12 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefin
       lang={info.htmlLang}
       ogLocale={info.ogLocale}
       googleFonts={info.googleOk}
+      canonical={isCanonicalPage ? undefined : `${site.url}${jaCanonical}`}
     />
-    {langs.map((l) => (
-      <link rel="alternate" hreflang={l.hreflang} href={`${site.url}${hrefOf(l.code)}`} />
+    {isCanonicalPage && langs.map((l) => (
+      <link rel="alternate" hreflang={l.hreflang} href={`${site.url}${seoHrefOf(l.code)}`} />
     ))}
-    {xDefault && <link rel="alternate" hreflang="x-default" href={`${site.url}${hrefOf(xDefault.code)}`} />}
+    {isCanonicalPage && xDefault && <link rel="alternate" hreflang="x-default" href={`${site.url}${seoHrefOf(xDefault.code)}`} />}
     <slot name="head" />
     {cfBeaconToken && (
       <script

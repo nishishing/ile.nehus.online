@@ -6,6 +6,7 @@ import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import { brandLabel } from "~lib/brand";
 import { site } from "~data/site";
 import { IRIDA_SHOP, iridaProducts } from "~data/irida";
+import { READY_LOCALES } from "~data/global/locales";
 
 const SHOP = IRIDA_SHOP;
 const item = (id: string) => `${SHOP}/items/${id}`;
@@ -61,6 +62,11 @@ const pageSchemas = [
 
 <BaseLayout title={title} description={description} ogImage="/irida/shampoo.jpg">
   <Fragment slot="head">
+    {/* 海外向けの /<言語>/irida と hreflang で返し合う。日本語側はこのページ（/ja/irida の canonical もここ） */}
+    {READY_LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l.hreflang} href={`${site.url}${l.code === "ja" ? "/irida" : `/${l.code}/irida`}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${site.url}/en/irida`} />
     {pageSchemas.map((schema) => (
       <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
     ))}
