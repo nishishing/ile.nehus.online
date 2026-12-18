@@ -27,13 +27,14 @@ const rows = cases.map((c) => {
 
 {rows.length > 0 && (
   <section class="hc" id="cases" aria-labelledby="hc-h">
-    <div class="hc__inner">
+    {/* 見出し・説明・1件ずつを section の直下に置く。
+        Motion.astro は section の直下の要素を「8%が画面に入ったら」表示する。
+        全件を1つの箱に包むと箱が縦に長すぎて8%に届かず、透明のまま出なかった（2026-12-18 本番で発生）。 */}
       <h2 id="hc-h" class="hc__h">お悩み別の施術事例</h2>
       <p class="hc__lead">
         黒染めやセルフカラー、ブリーチのムラなど、履歴のある髪を iLe でどう仕上げたかの実例です。
         仕上がりは髪の状態によって変わります。同じ施術で同じ色になるとは限りません。
       </p>
-      <div class="hc__list">
         {rows.map(({ c, st, salon }) => (
           <article class="hc__item">
             <p class="hc__concern">{c.concern}</p>
@@ -66,17 +67,15 @@ const rows = cases.map((c) => {
             </dl>
           </article>
         ))}
-      </div>
-    </div>
   </section>
 )}
 
 <style>
   .hc { padding: 72px 32px 0; position: relative; z-index: 1; }
-  .hc__inner { max-width: 920px; margin: 0 auto; }
+  .hc > * { max-width: 920px; margin-left: auto; margin-right: auto; }
   .hc__h { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; margin: 0 0 16px; }
   .hc__lead { line-height: 1.9; margin: 0 0 32px; }
-  .hc__list { display: grid; gap: 48px; }
+  .hc__item + .hc__item { margin-top: 48px; }
   .hc__concern { font-size: 12px; letter-spacing: 0.08em; margin: 0 0 6px; color: #666; }
   .hc__title { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
   .hc__answer { margin: 0 0 16px; line-height: 1.9; }
