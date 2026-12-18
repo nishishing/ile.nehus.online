@@ -9,12 +9,15 @@ import { readyLocalePaths, localePath, type GlobalLocale } from "~data/global/lo
 import { t } from "~data/global/text";
 import { articlesFor } from "~data/global/articles";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
+import Picture from "~components/Picture.astro";
+import { HERO_PHOTO, photoText } from "~data/global/photos";
 
 export const getStaticPaths = readyLocalePaths;
 
 const locale = Astro.params.lang as GlobalLocale;
 const tx = t(locale);
 const h = tx.home;
+const ph = photoText(locale);
 
 const eb = site.effectBleach;
 const kami = site.kamiCharisma;
@@ -41,6 +44,10 @@ const schema = breadcrumbSchema([{ name: tx.nav.home, url: localePath(locale) }]
   <Fragment slot="head">
     <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
   </Fragment>
+
+  <figure class="hero">
+    <Picture src={HERO_PHOTO.src} alt={ph.heroAlt} width={HERO_PHOTO.width} height={HERO_PHOTO.height} loading="eager" />
+  </figure>
 
   <section class="g-section">
     <p class="lead">{h.lead}</p>
@@ -104,6 +111,14 @@ const schema = breadcrumbSchema([{ name: tx.nav.home, url: localePath(locale) }]
 </GlobalLayout>
 
 <style>
+  .hero {
+    margin: 0 0 8px;
+  }
+  .hero :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .lead {
     font-size: 17px;
   }
