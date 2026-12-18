@@ -32,6 +32,7 @@ const rows = cases.map((c) => {
           <article class="hc__item">
             <p class="hc__concern">{c.concern}</p>
             <h3 class="hc__title">{c.title}</h3>
+            <p class="hc__answer">{c.answer}</p>
             <div class="hc__photos">
               <figure>
                 <Picture src={c.before.url} width={c.before.width} height={c.before.height} alt={c.before.alt} loading="lazy" />
@@ -46,6 +47,9 @@ const rows = cases.map((c) => {
               <div><dt>施術前の履歴</dt><dd>{c.history}</dd></div>
               <div><dt>施術</dt><dd>{c.treatment}</dd></div>
               {c.bleachCount && <div><dt>ブリーチ</dt><dd>{c.bleachCount}</dd></div>}
+              {c.duration && <div><dt>かかった時間</dt><dd>{c.duration}</dd></div>}
+              {c.texture && <div><dt>仕上がりの手触り</dt><dd>{c.texture}</dd></div>}
+              {c.care && <div><dt>この色を保つには</dt><dd>{c.care}</dd></div>}
               <div>
                 <dt>担当</dt>
                 <dd>
@@ -68,7 +72,8 @@ const rows = cases.map((c) => {
   .hc__lead { line-height: 1.9; margin: 0 0 32px; }
   .hc__list { display: grid; gap: 48px; }
   .hc__concern { font-size: 12px; letter-spacing: 0.08em; margin: 0 0 6px; color: #666; }
-  .hc__title { font-size: 17px; font-weight: 600; margin: 0 0 16px; }
+  .hc__title { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+  .hc__answer { margin: 0 0 16px; line-height: 1.9; }
   .hc__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; max-width: 480px; }
   .hc__photos figure { margin: 0; }
   .hc__photos :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; }

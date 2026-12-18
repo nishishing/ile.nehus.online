@@ -6,7 +6,7 @@
  *
  * 🔴 載せる前に必ず:
  *   - お客様ごとの掲載の同意を確かめ、その日付を consentConfirmedAt に入れる（無い事例はページに出ない）
- *   - 配合・薬剤名・工程の細かさは書かない（会員向けの内容を守る）
+ *   - 配合・薬剤名・工程の細かさは書かない（会員向けの内容を守る）。「必ず」「傷まない」と言い切らない
  *   - 施術前と仕上がりは同じ方の写真。顔が写るものは避ける
  *   - 担当店は ai-company/org/staff-public.json の salonSlug に合わせる
  * 🔴 このリポは public。同意が取れる前の事例（文・写真とも）をここへ入れない。
@@ -25,14 +25,22 @@ export type HairCaseConcern =
 export type HairCase = {
   id: string;
   concern: HairCaseConcern;
-  /** 見出し（例「黒染め2回の髪からオレンジへ」） */
+  /** 見出し。お客様が聞く形の質問（例「黒染めを2回した髪でも、明るいオレンジにできる？」） */
   title: string;
+  /** 1文目の答え（例「状態によってはできます。」）。店名・担当者名は書かない（担当欄に自動で出る） */
+  answer: string;
   /** 施術前の履歴（いつ・何をしたか） */
   history: string;
   /** やったこと（配合・薬剤名・工程の細かさは書かない） */
   treatment: string;
   /** ブリーチの回数（記録で確かめられたときだけ。例「1回」「2回」「なし」） */
   bleachCount?: string;
+  /** かかった時間（担当に確かめたものだけ） */
+  duration?: string;
+  /** 仕上がりの手触り（担当に確かめたものだけ） */
+  texture?: string;
+  /** この色を保つには（担当に確かめたものだけ） */
+  care?: string;
   /** 担当者（src/data/stylists.ts の slug） */
   stylistSlug: string;
   before: MicroCMSImage & { alt: string };
