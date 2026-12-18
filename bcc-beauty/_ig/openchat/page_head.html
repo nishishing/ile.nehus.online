@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fc;--ink:#0f1a2b;--muted:#5f6c82;--line:#e1e8f1;--blue:#1f63d6;--tint:#e8f0fd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.grid{position:absolute;inset:0 0 auto 0;height:760px;background-image:linear-gradient(rgba(31,99,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,99,214,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+.mark{position:absolute;left:50%;top:330px;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:440px;line-height:1;color:rgba(31,99,214,.05);letter-spacing:.02em}
+.bar{position:relative;height:110px;display:flex;align-items:center;padding:0 64px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+.bar b{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:600;letter-spacing:.06em}
+.hero{position:relative;text-align:center;padding-top:44px}
+.eb{color:var(--blue);font-family:'Inter','Zen Kaku Gothic New',sans-serif;font-weight:600;font-size:28px;letter-spacing:.12em}
+h1{margin-top:26px;font-size:74px;line-height:1.38;font-weight:700;letter-spacing:.02em}
+.hl{background:linear-gradient(transparent 64%,var(--tint) 64%)}
+.sub{margin-top:26px;font-size:30px;line-height:1.8;color:var(--muted)}
+.sub b{color:var(--ink);font-weight:700}
+.cards{position:relative;margin:36px 64px 0;display:flex;flex-direction:column;gap:16px}
+.c{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 36px;display:flex;gap:26px;align-items:flex-start;box-shadow:0 10px 30px rgba(15,26,43,.04)}
+.n{flex:none;width:64px;height:64px;border-radius:50%;background:var(--tint);color:var(--blue);font-family:'Inter',sans-serif;font-weight:600;font-size:28px;display:grid;place-items:center}
+.c h2{font-size:36px;font-weight:700;line-height:1.35}
+.c p{margin-top:8px;font-size:25px;color:var(--muted);line-height:1.6}
+.btn{position:absolute;left:150px;right:150px;bottom:60px;height:104px;border-radius:999px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700;letter-spacing:.04em}
+.hero{padding-top:34px}.cards{margin-top:28px;gap:14px}.c{padding:22px 36px}.btn{bottom:52px}</style></head><body><div class="grid"></div><div class="mark">BCC</div><div class="bar"><b>BCC</b></div>
