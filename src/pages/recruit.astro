@@ -6,6 +6,8 @@ import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import { brandLabel } from "~lib/brand";
 import { site } from "~data/site";
 import { salons } from "~data/salons";
+// 応募の LINE は店舗別の求人ページと共通（src/data/recruit.ts）
+import { lineNewGrad, lineCareer, storeRecruits, tourStoresLabel } from "~data/recruit";
 
 const description = `iLe（${site.companyName}）の採用情報。美容師（スタイリスト・アシスタント）を募集。エフェクトブリーチを開発した技術集団のもと、原宿・名古屋・長岡の4店舗で共に島をつくる仲間を募集しています。`;
 
@@ -45,11 +47,6 @@ const pillars = [
   },
 ];
 
-// 応募の窓口（オーナー 2026-11-22）: 新卒＝新卒採用の LINE、中途（スタイリスト・アシスタント）＝中途採用の LINE。
-// 中途はオーナーから管理画面の URL（manager.line.biz/account/@685cqoby）で届いたので、
-// 誰でも開ける友だち追加の URL（line.me/R/ti/p/@685cqoby）にしている。
-const lineNewGrad = "https://lin.ee/uLbyK5P";
-const lineCareer = "https://line.me/R/ti/p/@685cqoby";
 
 type Position = {
   id: string;
@@ -118,8 +115,9 @@ const steps = [
   },
   {
     n: "02",
-    title: "面談・サロン見学",
-    body: "店舗の空気を感じてもらいながら、これまでのことと、これからやりたいことを聞かせてください。給与・待遇などの条件も、このときに詳しくご説明します。",
+    // 2026-12-18 オーナー「見学は東京だけやっていない！」「東京の場合は、実際お客様としてご体験ください！」（音声入力で「トークン」と入った分を東京と読んだ）
+    title: "面談",
+    body: `これまでのことと、これからやりたいことを聞かせてください。給与・待遇などの条件も、このときに詳しくご説明します。サロン見学は${tourStoresLabel}の店舗で受け付けています。原宿の2店舗は見学を行っていないので、お店の雰囲気を知りたい方は、実際にお客様としてご来店のうえご体験ください。`,
   },
   {
     n: "03",
@@ -343,6 +341,14 @@ const pageSchemas = [
   <!-- Positions -->
   <section class="recruit-positions" id="positions">
     <h2 class="recruit-h2">Open <em>Positions</em></h2>
+    <nav class="recruit-stores" aria-labelledby="recruit-stores-h">
+      <h3 id="recruit-stores-h" class="recruit-stores__h">店舗ごとの求人</h3>
+      <ul class="recruit-stores__list">
+        {storeRecruits.map((r) => (
+          <li><a href={`/recruit/${r.path}`}>{r.areaLabel}｜{r.storeLabel}の求人 →</a></li>
+        ))}
+      </ul>
+    </nav>
     {positions.map((p, i) => (
       <article class="position" id={p.id}>
         <p class="position__label">/ {String(i + 1).padStart(2, "0")} &nbsp; {p.label}</p>
@@ -432,12 +438,30 @@ const pageSchemas = [
       </a>
     </div>
     <p class="recruit-cta__sub">
-      迷っている段階のご相談・サロン見学だけでも、公式 LINE から気軽にどうぞ。
+      迷っている段階のご相談だけでも、公式 LINE から気軽にどうぞ（サロン見学は{tourStoresLabel}の店舗のみ。原宿の2店舗は、実際にお客様としてご体験ください）。
     </p>
   </section>
 </BaseLayout>
 
 <style>
+  .recruit-stores {
+    margin: 0 0 56px;
+  }
+  .recruit-stores__h {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .recruit-stores__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .recruit-stores__list { grid-template-columns: repeat(2, 1fr); }
+  }
   .recruit-h2 {
     font-family: var(--font-display);
     font-weight: 400;

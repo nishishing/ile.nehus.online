@@ -65,7 +65,11 @@ const KEY_PAGES = `## 主要ページ
 const COMPANY = `## 会社情報
 
 - [会社概要](${u("/company")}): 株式会社ingの会社情報
-- [採用情報](${u("/recruit")}): 採用・求人`;
+- [採用情報](${u("/recruit")}): 採用・求人
+- [原宿の美容師求人](${u("/recruit/harajuku")}): iLe. 原宿本店の採用情報（中途）
+- [原宿・神宮前の美容師求人](${u("/recruit/harajuku-plus")}): iLe.＋の採用情報（中途）
+- [名古屋・栄の美容師求人](${u("/recruit/nagoya")}): iLe. nagoya の採用情報（中途）
+- [長岡の美容師求人](${u("/recruit/nagaoka")}): iLe. nagaoka の採用情報（新卒・中途）`;
 
 function salonLabel(slug: string, name: string, formerName?: string): string {
   if (slug === "harajuku-a") return `${name}（発祥店）`;

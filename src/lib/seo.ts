@@ -13,6 +13,9 @@ export function buildPageTitle(title?: string): string {
   if (!title) {
     return `${site.siteName}｜美容室 - 原宿・名古屋・長岡`;
   }
+  // 題の最後がすでに店名（「｜iLe. 原宿本店」など）なら、末尾の「｜iLe」を重ねない
+  // （店舗別の求人ページ・LLMO 2026-12-18 ⑪）
+  if (/｜iLe[.＋]/.test(title)) return title;
   return `${title}｜${site.siteName}`;
 }
 

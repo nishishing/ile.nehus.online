@@ -1,4 +1,5 @@
 ---
+import { getStoreRecruitBySalon } from "~data/recruit";
 import BaseLayout from "~layouts/BaseLayout.astro";
 import { brandLabel } from "~lib/brand";
 import PageHero from "~components/PageHero.astro";
@@ -24,6 +25,7 @@ export async function getStaticPaths() {
 const { salon } = Astro.props;
 const stylists = await getStylists();
 const salonStylists = stylists.filter((s) => s.salonSlug === salon.slug);
+const storeRecruit = getStoreRecruitBySalon(salon.slug);
 
 const pageSchemas = [
   localBusinessSchema(salon),
@@ -315,9 +317,21 @@ import { salonMenus, salonMenusCheckedAt } from "~data/salon-menus";
       </div>
     </section>
   )}
+
+  {storeRecruit && (
+    <p class="salon-recruit">
+      <a href={`/recruit/${storeRecruit.path}`}>{storeRecruit.storeLabel}で働く美容師を募集しています（{storeRecruit.areaLabel}の求人）→</a>
+    </p>
+  )}
 </BaseLayout>
 
 <style>
+  .salon-recruit {
+    text-align: center;
+    padding: 0 24px 80px;
+    margin: 0;
+    font-size: 14px;
+  }
   /* 料金ページなどから #menu-price へ来たとき、見出しが上の帯に隠れないように */
   #menu-price {
     scroll-margin-top: 130px;
