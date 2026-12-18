@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><style>
+.orb{position:absolute;left:380px;top:670px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#dbe9f7 18%,#7aa1c9 55%,#1a2c45 100%);box-shadow:0 0 120px rgba(122,161,201,.55),inset -24px -36px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:62px;font-weight:900;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.p{position:absolute;width:12px;height:12px;border-radius:50%;background:#9cc3ea;box-shadow:0 0 16px #9cc3ea}
+.n{position:absolute;left:0;top:0;padding:20px 32px;border-radius:999px;background:#fff;color:#0d1117;font-size:42px;font-weight:900;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ring{position:absolute;left:540px;top:830px;width:0;height:0}
+#rl{position:absolute;left:190px;top:540px;width:700px;height:580px;border-radius:50%;border:2px solid rgba(156,195,234,.35)}
+#count{position:absolute;left:0;right:0;top:1270px;text-align:center;color:#fff}#count b{font-family:Georgia,serif;font-size:210px;line-height:1}#count span{font-size:60px;font-weight:900;margin-left:12px}#count p{margin-top:16px;font-size:48px;font-weight:700;color:#b9cde2}
+#board{position:absolute;left:100px;top:600px;width:880px;padding:50px 54px 30px;border-radius:40px;background:#fff;border:4px solid #0d1117;box-shadow:0 50px 100px rgba(13,17,23,.25)}
+#board .t{font-size:40px;font-weight:900;padding-bottom:26px;border-bottom:3px solid #dfe8f1}
+.r{position:relative;padding:30px 0;font-size:44px;font-weight:900;color:#0d1117}.r small{font-size:32px;color:#5a6676;font-weight:700;margin-left:18px}
+.bar{height:26px;margin-top:18px;border-radius:99px;background:#e6eff7;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7aa1c9,#2f6fae)}
+.ok{position:absolute;right:0;top:26px;padding:6px 24px;border-radius:99px;background:#0d1117;color:#fff;font-size:32px}
+</style></head><body>
+<div class="layer dark" id="s3"><div class="dgrid" id="g3"></div><div class="blob" id="b3"></div><div id="rl"></div><div id="parts"></div><div class="ring" id="rb"></div><div class="orb" id="orb"><span>いつでも</span><span>学べる</span></div><div class="ring" id="rf"></div><div id="count"><b id="num">0</b><span>本以上</span><p>24時間365日、オンラインで</p></div></div>
+<div class="layer white" id="s4"><div class="grid" id="g4"></div><div class="h" id="h4">誰が、どこまで。<br>ひと目で分かる。</div><div id="board"><div class="t">スタッフの習得度</div></div><div class="note">※画面はイメージです</div></div>
+<script src="kit.js"></script><script>
+const G=["カット","カラー","パーマ","縮毛矯正","店販","接客","集客","経営"],gn=G.map(g=>{const d=document.createElement("div");d.className="n";d.textContent=g;return d;});
+const P=[...Array(70)].map(()=>{const d=document.createElement("div");d.className="p";$("parts").appendChild(d);const a=Math.random()*6.283,r=500+Math.random()*700;return{d,x:540+Math.cos(a)*r,y:830+Math.sin(a)*r,del:Math.random()*.5};});
+const R=[["スタッフA","カット",100],["スタッフB","カラー",70],["スタッフC","縮毛矯正",45],["スタッフD","店販",85]];
+R.forEach(r=>$("board").insertAdjacentHTML("beforeend",`<div class="r">${r[0]}<small>${r[1]}</small>${r[2]==100?'<span class="ok">習得</span>':''}<div class="bar"><i></i></div></div>`));
+const rows=[...document.querySelectorAll(".r")];
+kit({words:[["時間","営業中の指導で手一杯"],["教材","カリキュラムがない"],["人手","教える人に負担が集中"],["把握","誰が何を習得した？"]],ask:"教育、店長ひとりで？",say:["教育は、","サロンの外に","持てる。"],mark:1,name:"HAIRCAMP",nameSize:146,kind:"美容業界に特化したオンライン学習",end:["スタッフ教育の相談は、","BCCへ。"],endAt:14.2,
+scenes:[{id:"s3",a:5.2,b:10.4,dark:1,draw(u){
+  $("g3").style.transform=`perspective(900px) rotateX(55deg) translateY(${u*60}px)`;$("g3").style.transformOrigin="50% 70%";$("b3").style.transform=`translate(90px,${400+Math.sin(u)*40}px)`;
+  P.forEach(p=>{const k=eio(cl(u,p.del,p.del+.8));p.d.style.transform=`translate(${p.x+(540-p.x)*k-6}px,${p.y+(830-p.y)*k-6}px)`;p.d.style.opacity=1-cl(u,1,1.25);});
+  $("orb").style.transform=`scale(${back(cl(u,.8,1.25))})`;$("orb").style.opacity=cl(u,.75,.9);$("rl").style.opacity=cl(u,1.2,1.7);
+  $("rb").innerHTML=$("rf").innerHTML="";
+  gn.forEach((n,i)=>{const ap=back(cl(u,1.2+i*.08,1.6+i*.08)),a=i/G.length*6.283+u*.6,z=Math.sin(a);n.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*350}px,${z*290}px) scale(${(.8+.45*(z+1)/2)*ap})`;n.style.filter=z<0?`blur(${-z*3}px)`:"none";n.style.opacity=(.45+.55*(z+1)/2)*cl(ap,0,.6);$(z<0?"rb":"rf").appendChild(n);});
+  $("num").textContent=Math.round(2500*eo(cl(u,1.9,2.9))).toLocaleString();$("count").style.opacity=cl(u,1.8,2.1);$("count").style.transform=`translateY(${(1-eo(cl(u,1.8,2.3)))*60}px)`;}},
+ {id:"s4",a:10.4,b:14.2,draw(u){
+  $("g4").style.transform=`translateY(${u*-60}px)`;$("h4").style.opacity=cl(u,0,.3);$("h4").style.transform=`translateY(${(1-eo(cl(u,0,.4)))*-60}px)`;
+  const k=eo(cl(u,.1,.9));$("board").style.transform=`perspective(1600px) translateY(${(1-k)*700}px) rotateX(${(1-k)*50+4}deg) rotateY(${-14+u*5}deg)`;$("board").style.opacity=cl(u,.1,.3);
+  rows.forEach((r,i)=>{r.querySelector("i").style.width=R[i][2]*eo(cl(u,.7+i*.15,1.9+i*.15))+"%";r.style.opacity=cl(u,.4+i*.12,.6+i*.12);const o=r.querySelector(".ok");if(o)o.style.transform=`scale(${back(cl(u,1.8,2.1))})`,o.style.opacity=cl(u,1.8,1.9);});}}]});
+</script></body></html>
