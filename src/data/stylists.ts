@@ -229,15 +229,6 @@ export const stylists: readonly Stylist[] = [
     portrait: { url: "/staff/nakauchi-hanae.jpg", width: 600, height: 750 },
   },
   {
-    slug: "sugita-konomu",
-    name: "Sugita Konomu",
-    nameJa: "杉田 好",
-    salonSlug: "harajuku-b",
-    position: "アシスタント",
-    instagram: "s_konomu128",
-    portrait: { url: "/staff/sugita-konomu.jpg", width: 600, height: 750 },
-  },
-  {
     slug: "kuwamoto-atsushi",
     name: "Kuwamoto Atsushi",
     nameJa: "鍬本 篤志",
