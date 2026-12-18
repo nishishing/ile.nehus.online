@@ -24,6 +24,8 @@ interface Props {
   eyebrow: string;
   heroTitle: string;
   breadcrumbName: string;
+  /** 目次に足す項目（slot="after-intro" に入れた節へのリンク。中身が無いときは渡さない） */
+  extraTocItem?: { id: string; label: string };
   introHeading: string;
   /** 段落ごとの HTML（サイト内リンク用）。外部入力は入れない */
   intro: readonly string[];
@@ -87,11 +89,14 @@ const pageSchemas = [
           {p.sections.map((s) => (
             <li><a href={`#${s.id}`}>{s.heading}</a></li>
           ))}
+          {p.extraTocItem && <li><a href={`#${p.extraTocItem.id}`}>{p.extraTocItem.label}</a></li>}
           <li><a href="#faq">よくある質問</a></li>
         </ul>
       </nav>
     </div>
   </section>
+
+  <slot name="after-intro" />
 
   {p.sections.map((s) => (
     <section class="oc-section" id={s.id}>

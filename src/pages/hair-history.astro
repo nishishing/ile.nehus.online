@@ -7,6 +7,11 @@
  */
 import GuideHub from "~components/GuideHub.astro";
 import { hairHistorySections as sections } from "~data/hair-history-guide";
+import HairCases from "~components/HairCases.astro";
+import { publishableHairCases } from "~data/hair-cases";
+
+// 施術事例は掲載の同意がある分だけ出る（LLMO ⑦・2026-12-18）
+const hasCases = publishableHairCases().length > 0;
 
 
 const faq = [
@@ -50,6 +55,7 @@ const faq = [
   eyebrow="— Guide to Complex Hair History"
   heroTitle="HAIR HISTORY"
   breadcrumbName="複雑な履歴の髪"
+  extraTocItem={hasCases ? { id: "cases", label: "お悩み別の施術事例" } : undefined}
   introHeading="黒染め・セルフカラーからハイトーンにするには"
   intro={[
     "黒染めやセルフカラーの色素は髪の内部に残りやすく、根元・中間・毛先で染まり方も違います。一度で明るく戻そうとすると色ムラや必要以上の負担が出やすいため、髪の状態と履歴を見ながら段階的に進めるのが基本です。",
@@ -67,4 +73,6 @@ const faq = [
     { href: "/salons/nagaoka", label: "新潟・長岡の店舗" },
     { href: "/glossary", label: "用語集" },
   ]}
-/>
+>
+  <HairCases slot="after-intro" />
+</GuideHub>
