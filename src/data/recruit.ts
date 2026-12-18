@@ -70,6 +70,8 @@ export type StoreRecruit = {
   payArea: "tokyo" | "nagoya" | "nagaoka";
   /** 新卒を受け付けているか（2026-11-22 オーナー: 新卒は長岡だけ募集中） */
   newGradOpen: boolean;
+  /** サロン見学ができるか（2026-12-18 オーナー「見学は東京だけやっていない！」＝名古屋・長岡だけ） */
+  tourOpen: boolean;
 };
 
 export const storeRecruits: readonly StoreRecruit[] = [
@@ -106,6 +108,7 @@ export const storeRecruits: readonly StoreRecruit[] = [
     },
     payArea: "tokyo",
     newGradOpen: false,
+    tourOpen: false,
   },
   {
     path: "harajuku-plus",
@@ -140,6 +143,7 @@ export const storeRecruits: readonly StoreRecruit[] = [
     },
     payArea: "tokyo",
     newGradOpen: false,
+    tourOpen: false,
   },
   {
     path: "nagoya",
@@ -174,6 +178,7 @@ export const storeRecruits: readonly StoreRecruit[] = [
     },
     payArea: "nagoya",
     newGradOpen: false,
+    tourOpen: true,
   },
   {
     path: "nagaoka",
@@ -208,8 +213,12 @@ export const storeRecruits: readonly StoreRecruit[] = [
     },
     payArea: "nagaoka",
     newGradOpen: true,
+    tourOpen: true,
   },
 ];
+
+/** サロン見学ができる店の呼び名（/recruit の案内文用） */
+export const tourStoresLabel = "名古屋・長岡";
 
 export const getStoreRecruitBySalon = (salonSlug: string): StoreRecruit | undefined =>
   storeRecruits.find((r) => r.salonSlug === salonSlug);

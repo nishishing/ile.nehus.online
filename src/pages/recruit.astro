@@ -7,7 +7,7 @@ import { brandLabel } from "~lib/brand";
 import { site } from "~data/site";
 import { salons } from "~data/salons";
 // 応募の LINE は店舗別の求人ページと共通（src/data/recruit.ts）
-import { lineNewGrad, lineCareer, storeRecruits } from "~data/recruit";
+import { lineNewGrad, lineCareer, storeRecruits, tourStoresLabel } from "~data/recruit";
 
 const description = `iLe（${site.companyName}）の採用情報。美容師（スタイリスト・アシスタント）を募集。エフェクトブリーチを開発した技術集団のもと、原宿・名古屋・長岡の4店舗で共に島をつくる仲間を募集しています。`;
 
@@ -115,8 +115,9 @@ const steps = [
   },
   {
     n: "02",
-    title: "面談・サロン見学",
-    body: "店舗の空気を感じてもらいながら、これまでのことと、これからやりたいことを聞かせてください。給与・待遇などの条件も、このときに詳しくご説明します。",
+    // 2026-12-18 オーナー「見学は東京だけやっていない！」「東京の場合は、実際お客様としてご体験ください！」（音声入力で「トークン」と入った分を東京と読んだ）
+    title: "面談",
+    body: `これまでのことと、これからやりたいことを聞かせてください。給与・待遇などの条件も、このときに詳しくご説明します。サロン見学は${tourStoresLabel}の店舗で受け付けています。原宿の2店舗は見学を行っていないので、お店の雰囲気を知りたい方は、実際にお客様としてご来店のうえご体験ください。`,
   },
   {
     n: "03",
@@ -437,7 +438,7 @@ const pageSchemas = [
       </a>
     </div>
     <p class="recruit-cta__sub">
-      迷っている段階のご相談・サロン見学だけでも、公式 LINE から気軽にどうぞ。
+      迷っている段階のご相談だけでも、公式 LINE から気軽にどうぞ（サロン見学は{tourStoresLabel}の店舗のみ。原宿の2店舗は、実際にお客様としてご体験ください）。
     </p>
   </section>
 </BaseLayout>
