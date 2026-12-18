@@ -36,7 +36,7 @@ const rows = cases.map((c) => {
         仕上がりは髪の状態によって変わります。同じ施術で同じ色になるとは限りません。
       </p>
         {rows.map(({ c, st, salon }) => (
-          <article class="hc__item">
+          <article class="hc__item" id={`case-${c.id}`}>
             <p class="hc__concern">{c.concern}</p>
             <h3 class="hc__title">{c.title}</h3>
             <p class="hc__answer">
@@ -76,6 +76,7 @@ const rows = cases.map((c) => {
   .hc__h { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; margin: 0 0 16px; }
   .hc__lead { line-height: 1.9; margin: 0 0 32px; }
   .hc__item + .hc__item { margin-top: 48px; }
+  .hc__item { scroll-margin-top: 120px; }
   .hc__concern { font-size: 12px; letter-spacing: 0.08em; margin: 0 0 6px; color: #666; }
   .hc__title { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
   .hc__answer { margin: 0 0 16px; line-height: 1.9; }

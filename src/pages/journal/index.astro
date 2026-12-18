@@ -56,9 +56,21 @@ const sorted = [...journalPosts].sort((a, b) =>
     max-width: 1400px;
     margin: 0 auto;
   }
-  @media (min-width: 900px) {
-    .journal-list__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  /* 12/18 オーナー「パソコンで見た時にこれでかすぎるので、文字とかもう少し小さく、3列か4列に」
+     このページだけ小さくする（同じカードを使うトップの記事欄は変えない） */
+  @media (min-width: 640px) {
+    .journal-list__grid { grid-template-columns: repeat(2, 1fr); gap: 44px 28px; }
+  }
+  @media (min-width: 960px) {
+    .journal-list__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1280px) {
+    .journal-list__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 640px) {
+    .journal-list__grid :global(.journal-card__img) { margin-bottom: 16px; }
+    .journal-list__grid :global(.journal-card__cat) { margin-bottom: 8px; }
+    .journal-list__grid :global(.journal-card__title) { font-size: 17px; line-height: 1.6; margin-bottom: 10px; }
+    .journal-list__grid :global(.journal-card__date) { font-size: 12px; margin-bottom: 10px; }
   }
 </style>
