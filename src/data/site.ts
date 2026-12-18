@@ -181,6 +181,8 @@ export const site: SiteConfig = {
 export const navPrimary = [
   { label: "SALONS", href: "/salons" },
   { label: "STYLISTS", href: "/stylists" },
+  // 12/18 オーナー「ここの欄にスタイルっていうところを作って！」（中にスタイル写真とビフォーアフター）
+  { label: "STYLES", href: "/styles" },
   { label: '<span class="brand-token">irida</span>', href: "/irida" },
   { label: "EFFECT BLEACH", href: "/effect-bleach" },
   { label: "STORY", href: "/story" },
