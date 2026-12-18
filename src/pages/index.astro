@@ -15,7 +15,6 @@ import { getSalons, getStylists, getJournalPosts } from "~lib/content";
 import {
   personFounderSchema,
   localBusinessSchema,
-  breadcrumbSchema,
   jsonLd,
 } from "~lib/schema";
 import { brandLabel } from "~lib/brand";
@@ -40,7 +39,8 @@ const stylistGroups = salons.map((salon) => ({
 const pageSchemas = [
   personFounderSchema(),
   ...salons.map(localBusinessSchema),
-  breadcrumbSchema([{ name: "Home", url: "/" }]),
+  // No BreadcrumbList on "/": a one-item trail ("Home") does not meet
+  // Google's 2-item minimum (LLMO 2026-12-18 ⑥). Lower pages keep theirs.
 ];
 ---
 

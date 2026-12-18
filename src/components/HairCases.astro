@@ -1,0 +1,91 @@
+---
+/**
+ * 「お悩み別の施術事例」（/hair-history・LLMO 確定施策⑦）。
+ * 掲載の同意を確かめた事例だけを出す（src/data/hair-cases.ts の publishableHairCases）。
+ * 1件も無いときは何も出さない（見出しも目次も出ない）。
+ */
+import Picture from "~components/Picture.astro";
+import { publishableHairCases } from "~data/hair-cases";
+import { getStylists, getSalons } from "~lib/content";
+
+const cases = publishableHairCases();
+const stylists = await getStylists();
+const salons = await getSalons();
+// 文の中で使う店の呼び名（1文だけ抜き出されても、どこの事例か分かるように）
+const storeInSentence: Record<string, string> = {
+  "harajuku-a": "iLe.（原宿本店）",
+  "harajuku-b": "iLe.＋（原宿）",
+  nagoya: "iLe. nagoya（名古屋・栄）",
+  nagaoka: "iLe. nagaoka（新潟・長岡）",
+};
+const rows = cases.map((c) => {
+  const st = stylists.find((s) => s.slug === c.stylistSlug);
+  const salon = st ? salons.find((s) => s.slug === st.salonSlug) : undefined;
+  return { c, st, salon };
+});
+---
+
+{rows.length > 0 && (
+  <section class="hc" id="cases" aria-labelledby="hc-h">
+    {/* 見出し・説明・1件ずつを section の直下に置く。
+        Motion.astro は section の直下の要素を「8%が画面に入ったら」表示する。
+        全件を1つの箱に包むと箱が縦に長すぎて8%に届かず、透明のまま出なかった（2026-12-18 本番で発生）。 */}
+      <h2 id="hc-h" class="hc__h">お悩み別の施術事例</h2>
+      <p class="hc__lead">
+        黒染めやセルフカラー、ブリーチのムラなど、履歴のある髪を iLe でどう仕上げたかの実例です。
+        仕上がりは髪の状態によって変わります。同じ施術で同じ色になるとは限りません。
+      </p>
+        {rows.map(({ c, st, salon }) => (
+          <article class="hc__item">
+            <p class="hc__concern">{c.concern}</p>
+            <h3 class="hc__title">{c.title}</h3>
+            <p class="hc__answer">
+              {c.answer}
+              {st && salon && (
+                <>
+                  <a href={`/salons/${salon.slug}`}>{storeInSentence[salon.slug] ?? salon.name}</a>の<a href={`/stylists/${st.slug}`}>{st.nameJa ?? st.name}</a>が担当しました。
+                </>
+              )}
+            </p>
+            <div class="hc__photos">
+              <figure>
+                <Picture src={c.before.url} width={c.before.width} height={c.before.height} alt={c.before.alt} loading="lazy" />
+                <figcaption>施術前</figcaption>
+              </figure>
+              <figure>
+                <Picture src={c.after.url} width={c.after.width} height={c.after.height} alt={c.after.alt} loading="lazy" />
+                <figcaption>仕上がり</figcaption>
+              </figure>
+            </div>
+            <dl class="hc__dl">
+              <div><dt>施術前の履歴</dt><dd>{c.history}</dd></div>
+              <div><dt>施術</dt><dd>{c.treatment}</dd></div>
+              {c.bleachCount && <div><dt>ブリーチ</dt><dd>{c.bleachCount}</dd></div>}
+              {c.duration && <div><dt>かかった時間</dt><dd>{c.duration}</dd></div>}
+              {c.texture && <div><dt>仕上がりの手触り</dt><dd>{c.texture}</dd></div>}
+              {c.care && <div><dt>この色を保つには</dt><dd>{c.care}</dd></div>}
+            </dl>
+          </article>
+        ))}
+  </section>
+)}
+
+<style>
+  .hc { padding: 72px 32px 0; position: relative; z-index: 1; }
+  .hc > * { max-width: 920px; margin-left: auto; margin-right: auto; }
+  .hc__h { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; margin: 0 0 16px; }
+  .hc__lead { line-height: 1.9; margin: 0 0 32px; }
+  .hc__item + .hc__item { margin-top: 48px; }
+  .hc__concern { font-size: 12px; letter-spacing: 0.08em; margin: 0 0 6px; color: #666; }
+  .hc__title { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+  .hc__answer { margin: 0 0 16px; line-height: 1.9; }
+  .hc__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; max-width: 480px; align-items: end; }
+  .hc__photos figure { margin: 0; }
+  .hc__photos :global(img) { width: 100%; height: auto; display: block; }
+  .hc__photos figcaption { font-size: 12px; color: #666; margin-top: 6px; text-align: center; }
+  .hc__dl { margin: 0; display: grid; gap: 8px; }
+  .hc__dl div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; border-bottom: 1px solid rgba(0,0,0,0.12); padding-bottom: 8px; }
+  .hc__dl dt { font-size: 13px; color: #666; }
+  .hc__dl dd { margin: 0; line-height: 1.8; }
+  @media (max-width: 560px) { .hc__dl div { grid-template-columns: 1fr; gap: 2px; } }
+</style>
