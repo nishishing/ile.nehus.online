@@ -7,11 +7,17 @@
 import Picture from "~components/Picture.astro";
 import { publishableHairCases } from "~data/hair-cases";
 import { getStylists, getSalons } from "~lib/content";
-import { brandLabel } from "~lib/brand";
 
 const cases = publishableHairCases();
 const stylists = await getStylists();
 const salons = await getSalons();
+// 文の中で使う店の呼び名（1文だけ抜き出されても、どこの事例か分かるように）
+const storeInSentence: Record<string, string> = {
+  "harajuku-a": "iLe.（原宿本店）",
+  "harajuku-b": "iLe.＋（原宿）",
+  nagoya: "iLe. nagoya（名古屋・栄）",
+  nagaoka: "iLe. nagaoka（新潟・長岡）",
+};
 const rows = cases.map((c) => {
   const st = stylists.find((s) => s.slug === c.stylistSlug);
   const salon = st ? salons.find((s) => s.slug === st.salonSlug) : undefined;
@@ -32,7 +38,14 @@ const rows = cases.map((c) => {
           <article class="hc__item">
             <p class="hc__concern">{c.concern}</p>
             <h3 class="hc__title">{c.title}</h3>
-            <p class="hc__answer">{c.answer}</p>
+            <p class="hc__answer">
+              {c.answer}
+              {st && salon && (
+                <>
+                  <a href={`/salons/${salon.slug}`}>{storeInSentence[salon.slug] ?? salon.name}</a>の<a href={`/stylists/${st.slug}`}>{st.nameJa ?? st.name}</a>が担当しました。
+                </>
+              )}
+            </p>
             <div class="hc__photos">
               <figure>
                 <Picture src={c.before.url} width={c.before.width} height={c.before.height} alt={c.before.alt} loading="lazy" />
@@ -50,13 +63,6 @@ const rows = cases.map((c) => {
               {c.duration && <div><dt>かかった時間</dt><dd>{c.duration}</dd></div>}
               {c.texture && <div><dt>仕上がりの手触り</dt><dd>{c.texture}</dd></div>}
               {c.care && <div><dt>この色を保つには</dt><dd>{c.care}</dd></div>}
-              <div>
-                <dt>担当</dt>
-                <dd>
-                  {salon && <a href={`/salons/${salon.slug}`} set:html={brandLabel(salon.name)} />}
-                  {st && <>{salon && "・"}<a href={`/stylists/${st.slug}`}>{st.nameJa ?? st.name}</a></>}
-                </dd>
-              </div>
             </dl>
           </article>
         ))}
