@@ -1,0 +1,383 @@
+---
+/**
+ * 店舗別の求人ページ（LLMO 確定施策⑪・2026-12-18）
+ * /recruit/harajuku・/recruit/harajuku-plus・/recruit/nagoya・/recruit/nagaoka
+ *
+ * 構成: ①店名・勤務地・募集中の職種・LINE ②この店で学べること ③この店で一緒に働くスタイリスト
+ *       ④募集職種・募集要項 ⑤応募から入社まで
+ * スタッフはトップの Stylists と同じデータ（getStylists）を店の slug で絞る（共同代表は除く・トップと同じ）。
+ */
+import BaseLayout from "~layouts/BaseLayout.astro";
+import StylistCard from "~components/StylistCard.astro";
+import { breadcrumbSchema, jsonLd } from "~lib/schema";
+import { getSalons, getStylists } from "~lib/content";
+import { site } from "~data/site";
+import {
+  storeRecruits,
+  lineCareer,
+  lineNewGrad,
+  assistantPay,
+  stylistTiers,
+  recruitBenefits,
+  recruitHolidays,
+  type StoreRecruit,
+} from "~data/recruit";
+
+export function getStaticPaths() {
+  return storeRecruits.map((r) => ({ params: { slug: r.path }, props: { r } }));
+}
+
+const { r } = Astro.props as { r: StoreRecruit };
+const salons = await getSalons();
+const salon = salons.find((s) => s.slug === r.salonSlug)!;
+const stylists = await getStylists();
+const members = stylists
+  .filter((s) => s.salonSlug === r.salonSlug && s.position !== "共同代表")
+  .sort((a, b) => (a.portrait ? 0 : 1) - (b.portrait ? 0 : 1));
+
+const tiers = r.payArea === "nagaoka" ? stylistTiers.nagaoka : stylistTiers.tokyoNagoya;
+const assistant = assistantPay[r.payArea];
+const openRoles = r.newGradOpen
+  ? "新卒アシスタント・中途採用（スタイリスト・アシスタント）"
+  : "中途採用（スタイリスト・アシスタント）";
+
+const jobPostings = [
+  {
+    title: `中途採用（スタイリスト・アシスタント）— ${r.storeLabel}`,
+    description: `${r.storeLabel}（${r.areaLabel}）の美容師求人。応募資格: 美容師免許をお持ちの方。スタイリストは完全歩合制（最低保証あり・技術売上の${tiers[0].rate.replace(/^技術売上 /, "")}〜）、アシスタントは${assistant}。休日は月8〜10日、夏季冬季休暇・有給あり。応募は中途採用の公式 LINE から。`,
+    apply: lineCareer,
+  },
+  ...(r.newGradOpen
+    ? [
+        {
+          title: `新卒採用（アシスタント）— ${r.storeLabel}`,
+          description: `${r.storeLabel}（${r.areaLabel}）の新卒美容師求人。応募資格: 美容師免許 取得見込みの方（美容専門学校 卒業見込み）。アシスタントとして入社し、サロンワークの基礎から iLe Academy に体系化された理論まで学べます。給与は${assistant}。応募は新卒採用の公式 LINE から。`,
+          apply: lineNewGrad,
+        },
+      ]
+    : []),
+].map((p) => ({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: p.title,
+  description: p.description,
+  datePosted: "2026-12-18",
+  hiringOrganization: { "@id": `${site.url}/#organization` },
+  industry: "美容業",
+  jobLocation: {
+    "@type": "Place",
+    name: salon.nameLatin,
+    address: { "@type": "PostalAddress", streetAddress: salon.address, addressCountry: "JP" },
+  },
+  applicationContact: { "@type": "ContactPoint", url: p.apply },
+  directApply: true,
+}));
+
+const pageSchemas = [
+  breadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Recruit", url: "/recruit" },
+    { name: r.storeLabel, url: `/recruit/${r.path}` },
+  ]),
+  ...jobPostings,
+];
+
+const otherStores = storeRecruits.filter((o) => o.path !== r.path);
+---
+
+<BaseLayout title={r.title} description={r.description}>
+  <Fragment slot="head">
+    {pageSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={jsonLd(schema)} is:inline />
+    ))}
+  </Fragment>
+
+  <!-- ① 店名・勤務地・募集中の職種・LINE -->
+  <section class="rs-hero">
+    <p class="rs-hero__eyebrow">— Recruit / {salon.cityShort}</p>
+    <h1 class="rs-hero__h">{r.h1}</h1>
+    <dl class="rs-hero__meta">
+      <div><dt>店舗</dt><dd>{r.storeLabel}</dd></div>
+      <div><dt>勤務地</dt><dd>{salon.address}<br /><span class="rs-muted">{salon.access}</span></dd></div>
+      <div><dt>募集中</dt><dd>{openRoles}</dd></div>
+    </dl>
+    <div class="rs-btns">
+      <a class="rs-btn" href={lineCareer} target="_blank" rel="noopener">中途採用の公式 LINE から応募する →</a>
+      {r.newGradOpen && (
+        <a class="rs-btn" href={lineNewGrad} target="_blank" rel="noopener">新卒採用の公式 LINE から応募する →</a>
+      )}
+    </div>
+    <p class="rs-note">LINE では、お名前・希望職種・希望店舗「{r.storeLabel}」を送ってください。</p>
+  </section>
+
+  <!-- ② 学べること -->
+  <section class="rs-sec">
+    <h2 class="rs-h2">{r.learn.heading}</h2>
+    <p class="rs-lead">{r.learn.lead}</p>
+    <ol class="rs-points">
+      {r.learn.points.map((p) => (
+        <li>
+          <h3 class="rs-h3">{p.title}</h3>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="rs-more">
+      技術の考え方は <a href="/effect-bleach">エフェクトブリーチ</a>・<a href="/expertise">技術と専門性</a>、
+      教育の仕組みは <a href="/recruit">採用トップの iLe Academy</a> でも紹介しています。
+    </p>
+  </section>
+
+  <!-- ③ 一緒に働くスタイリスト -->
+  {members.length > 0 && (
+    <section class="rs-sec rs-sec--wide">
+      <h2 class="rs-h2">{r.storeLabel}で一緒に働くスタイリスト</h2>
+      <div class="rs-stylists">
+        {members.map((s, i) => (
+          <a class="rs-stylist" href={`/stylists/${s.slug}`}>
+            <StylistCard stylist={s} index={i} />
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ④ 募集職種・募集要項 -->
+  <section class="rs-sec" id="positions">
+    <h2 class="rs-h2">募集職種・募集要項</h2>
+
+    <article class="rs-pos">
+      <h3 class="rs-h3">中途採用（スタイリスト・アシスタント）<span class="rs-badge">募集中</span></h3>
+      <dl class="rs-dl">
+        <div><dt>応募資格</dt><dd>美容師免許をお持ちの方（スタイリスト・アシスタントの経験者歓迎）</dd></div>
+        <div><dt>勤務地</dt><dd>{r.storeLabel}（{salon.address}）</dd></div>
+        <div>
+          <dt>給与（スタイリスト）</dt>
+          <dd>
+            完全歩合制（最低保証あり）
+            <ul class="rs-tiers">
+              {tiers.map((t) => <li><span>{t.range}</span><span>{t.rate}</span></li>)}
+            </ul>
+          </dd>
+        </div>
+        <div><dt>給与（アシスタント）</dt><dd>{assistant}</dd></div>
+        <div><dt>休日</dt><dd>{recruitHolidays.join("・")}</dd></div>
+        <div><dt>福利厚生</dt><dd>{recruitBenefits.join("・")}</dd></div>
+      </dl>
+      <a class="rs-btn" href={lineCareer} target="_blank" rel="noopener">中途採用の公式 LINE から応募する →</a>
+    </article>
+
+    <article class="rs-pos">
+      <h3 class="rs-h3">
+        新卒採用（アシスタント）
+        {r.newGradOpen ? <span class="rs-badge">募集中</span> : <span class="rs-badge rs-badge--closed">募集終了</span>}
+      </h3>
+      {r.newGradOpen ? (
+        <>
+          <dl class="rs-dl">
+            <div><dt>応募資格</dt><dd>美容師免許 取得見込みの方（美容専門学校 卒業見込み）</dd></div>
+            <div><dt>勤務地</dt><dd>{r.storeLabel}（{salon.address}）</dd></div>
+            <div><dt>給与</dt><dd>{assistant}</dd></div>
+            <div><dt>休日</dt><dd>{recruitHolidays.join("・")}</dd></div>
+          </dl>
+          <a class="rs-btn" href={lineNewGrad} target="_blank" rel="noopener">新卒採用の公式 LINE から応募する →</a>
+        </>
+      ) : (
+        <p class="rs-muted">
+          {r.storeLabel}の新卒採用は募集を終了しています。いま新卒採用を受け付けているのは
+          <a href="/recruit/nagaoka">長岡店</a>です。
+        </p>
+      )}
+    </article>
+    <p class="rs-note">給与・待遇の詳しい条件は、面談のときにご説明します。</p>
+  </section>
+
+  <!-- ⑤ 応募から入社まで -->
+  <section class="rs-sec">
+    <h2 class="rs-h2">応募から入社まで</h2>
+    <ol class="rs-flow">
+      <li>
+        <h3 class="rs-h3">01 公式 LINE で応募・相談</h3>
+        <p>
+          {r.newGradOpen ? "新卒は新卒採用、中途は中途採用の公式 LINE" : "中途採用の公式 LINE"}を友だち追加し、
+          お名前・希望職種・希望店舗（{r.storeLabel}）を送ってください。迷っている段階のご相談だけでも構いません。
+        </p>
+      </li>
+      <li>
+        <h3 class="rs-h3">02 面談・サロン見学</h3>
+        <p>{r.storeLabel}の雰囲気を見てもらいながら、これまでのことと、これからやりたいことを伺います。</p>
+      </li>
+      <li>
+        <h3 class="rs-h3">03 採用・入社</h3>
+        <p>条件をご確認いただいたうえで、入社となります。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 内部リンク -->
+  <section class="rs-sec rs-links">
+    <p>
+      <a href={`/salons/${salon.slug}`}>{r.storeLabel}の店舗ページ →</a><br />
+      <a href="/recruit">iLe の採用トップ（会社・教育・給与の全体）→</a>
+    </p>
+    <p class="rs-muted">ほかの店舗の求人:
+      {otherStores.map((o, i) => (
+        <>{i > 0 && "／"}<a href={`/recruit/${o.path}`}>{o.storeLabel}</a></>
+      ))}
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .rs-hero {
+    padding: 160px 24px 64px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .rs-hero__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+  }
+  .rs-hero__h {
+    font-size: clamp(24px, 3.6vw, 38px);
+    line-height: 1.4;
+    font-weight: 500;
+    margin: 0 0 32px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .rs-hero__meta,
+  .rs-dl {
+    margin: 0 0 28px;
+    display: grid;
+    gap: 12px;
+  }
+  .rs-hero__meta div,
+  .rs-dl div {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    gap: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    padding-bottom: 10px;
+  }
+  .rs-hero__meta dt,
+  .rs-dl dt {
+    font-size: 13px;
+    color: #666;
+  }
+  .rs-hero__meta dd,
+  .rs-dl dd {
+    margin: 0;
+    line-height: 1.8;
+  }
+  @media (max-width: 560px) {
+    .rs-hero__meta div,
+    .rs-dl div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+  .rs-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .rs-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    background: var(--color-charcoal, #222);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .rs-note,
+  .rs-muted {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+  }
+  .rs-sec {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+  .rs-sec--wide {
+    max-width: 1200px;
+  }
+  .rs-h2 {
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 24px;
+  }
+  .rs-h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .rs-lead {
+    line-height: 2;
+    margin: 0 0 24px;
+  }
+  .rs-points,
+  .rs-flow {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: grid;
+    gap: 24px;
+  }
+  .rs-points p,
+  .rs-flow p {
+    margin: 0;
+    line-height: 1.9;
+  }
+  .rs-more {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .rs-stylists {
+    display: grid;
+    gap: 32px 24px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 700px) {
+    .rs-stylists { grid-template-columns: repeat(4, 1fr); }
+  }
+  .rs-stylist {
+    color: inherit;
+    text-decoration: none;
+  }
+  .rs-pos {
+    margin: 0 0 40px;
+  }
+  .rs-badge {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 2px 10px;
+    font-size: 12px;
+    background: var(--color-charcoal, #222);
+    color: #fff;
+    vertical-align: middle;
+  }
+  .rs-badge--closed {
+    background: #999;
+  }
+  .rs-tiers {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+  }
+  .rs-tiers li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .rs-links {
+    line-height: 2.2;
+  }
+</style>
