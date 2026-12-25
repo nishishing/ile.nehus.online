@@ -6,6 +6,16 @@
       "source": "/stylemanager",
       "destination": "https://stylemanager-lp.vercel.app",
       "permanent": false
+    },
+    {
+      "source": "/hairstyle-market",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/genre-hairstyle",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

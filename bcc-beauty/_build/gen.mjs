@@ -14,7 +14,7 @@ const LP_URL = "https://drive-blue.online/test/";
 const SALOPIT_URL = "https://salopit.vercel.app"; // 別サイト（別の人が作成・この担当は中身を触らない）。2026-10-23 オーナー指示でトップ上部から案内
 const ABOUT = "/about"; // 自前の説明LP（旧: LP_URL 外部）
 
-const categories = ["開業支援", "不動産", "内装業者", "財務", "福利厚生", "材料", "ヘアスタイル販売", "教育", "集客", "予約サービス"];
+const categories = ["開業支援", "不動産", "内装業者", "財務", "福利厚生", "材料", "教育", "集客", "予約サービス"];
 
 const services = [
   { id:"salon-start", cat:"開業支援", name:"Salon Start（0円開業）", desc:"0円開業の導線設計。融資・事業計画などの相談に対応。" },
@@ -34,7 +34,8 @@ const services = [
   { id:"drive-blue", cat:"材料", name:"ドライブブルー", desc:"エフェクトブリーチ・イリーダの業務用発注サイト。" },
   { id:"liverty", cat:"福利厚生", name:"携帯電話プラン（ソフトバンク・BCC限定）", desc:"ソフトバンクのBCC限定プラン。通信料削減・最新iPhone・福利厚生・節税に。" },
 
-  { id:"hairstyle-market", cat:"ヘアスタイル販売", name:"ヘアスタイル販売サイト", desc:"ヘアスタイルの販売プラットフォーム。" },
+  // 2026-12-25 オーナー「もうほぼ動いてないので、一回外してもいいかなと思ってます！」で休止。戻すときは categories・FINDER・この行・vercel.json の転送を元に戻す
+  // { id:"hairstyle-market", cat:"ヘアスタイル販売", name:"ヘアスタイル販売サイト", desc:"ヘアスタイルの販売プラットフォーム。" },
 
   { id:"tonari-seminar", cat:"教育", name:"隣店セミナー講師紹介", desc:"セミナー講師の紹介・マッチング。" },
   { id:"haircamp", cat:"教育", name:"ヘアキャンプスクール", desc:"学びを継続しやすい教育プログラム。" },
@@ -1081,7 +1082,7 @@ const FINDER = [
   { when: "税務調査・節税が気になる", cat: "財務" },
   { when: "スタッフの携帯代・福利厚生を見直したい", cat: "福利厚生" },
   { when: "材料の仕入れを見直したい", cat: "材料" },
-  { when: "ヘアスタイルを販売したい", cat: "ヘアスタイル販売" },
+  // 休止中（2026-12-25）: { when: "ヘアスタイルを販売したい", cat: "ヘアスタイル販売" },
 ];
 const genreSlug = (c) => "genre-" + enOf[c].toLowerCase().replace(/\s+/g, "-");
 const catCount = (c) => { const n = (DATA.find((x) => x.name === c) || { items: [] }).items.length; if (!n) throw new Error(`FINDER: 不明なジャンル ${c}`); return n; };
