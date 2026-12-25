@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>出店エリアの材料｜BCC 会員向け</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7;--surface:#fff;--ink:#0b1424;--soft-ink:#26324a;--muted:#5f6c82;
+  --line:#d5dde8;--hair:#0b142426;--accent:#1f63d6;--accent2:#00b2ff;--tint:#e6eefc;
+  --font:'Inter','Zen Kaku Gothic New',-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --num:'Barlow Condensed','Inter',sans-serif;
+}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;
+  background:var(--bg);background-image:linear-gradient(#0b142409 1px,transparent 1px),linear-gradient(90deg,#0b142409 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:0;bottom:0;width:340px;background:repeating-linear-gradient(-45deg,#ffffff0d 0 2px,transparent 2px 14px);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+header .wrap{position:relative;z-index:1;padding-top:22px;padding-bottom:20px}
+header .eye{font-family:var(--num);font-weight:600;letter-spacing:.28em;font-size:.82rem;color:var(--accent2)}
+header .eye b{display:inline-block;background:var(--accent);color:#fff;padding:0 8px;margin-right:10px;letter-spacing:.12em}
+header h1{margin:4px 0 2px;font-size:1.7rem;font-weight:700;letter-spacing:.06em}
+header .sub{color:#b8c4d8;font-size:.84rem}
+.tabs{display:flex;flex-wrap:wrap;margin:20px 0 4px;border:1px solid var(--ink);width:max-content;max-width:100%;background:var(--surface)}
+.tab{border:0;border-right:1px solid var(--ink);background:transparent;padding:8px 18px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink);letter-spacing:.04em}
+.tab:last-child{border-right:0}
+.tab:hover:not(:disabled){background:var(--tint)}
+.tab[aria-pressed=true],.tab[aria-pressed=true]:hover{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--accent2)}
+.tab:disabled{color:#9aa5b8;cursor:default;background:repeating-linear-gradient(-45deg,#0b142408 0 2px,transparent 2px 7px)}
+.layout>*{min-width:0}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;margin:14px 0 48px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--ink);box-shadow:6px 6px 0 #0b142414}
+.side{max-height:calc(100vh - 170px);overflow:auto;position:sticky;top:12px}
+@media(max-width:860px){.side{position:static;max-height:60vh}}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:1.9rem}.main{padding:18px 14px}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-right:0;border-bottom:0}.tab{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 4px}.tab:last-child{border-right:1px solid var(--ink)}
+ .panel{box-shadow:none}header h1{font-size:1.4rem}}
+.side .tools{display:flex;gap:0;border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--surface);z-index:1}
+.side input,.side select{font:inherit;font-size:.86rem;border:0;padding:10px 12px;min-width:0;background:var(--surface);color:var(--ink)}
+.side input{flex:1;border-right:1px solid var(--ink)}
+.side select{flex:none;width:9.5em}
+.side input:focus,.side select:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.mac{border-bottom:1px solid var(--line)}
+.mac>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;padding:11px 14px 11px 16px;cursor:pointer;position:relative}
+.mac>button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent}
+.mac.open>button{background:#f4f7fb}
+.mac.open>button::before{background:var(--accent)}
+.mac>button:hover{background:var(--tint)}
+.mac .nm{font-weight:700;font-size:.9rem}
+.num{font-family:var(--num);font-weight:600;font-size:1rem;letter-spacing:.02em;color:var(--soft-ink);white-space:nowrap}
+.sacs{display:none;padding:0 0 8px}
+.mac.open .sacs{display:block}
+.sac{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;padding:6px 14px 6px 28px;cursor:pointer;font-size:.86rem}
+.sac:hover{background:var(--tint)}
+.sac[aria-current=true]{background:var(--ink);color:#fff;box-shadow:inset 4px 0 0 var(--accent2)}
+.sac[aria-current=true] .num{color:#fff}
+.bar{grid-column:1/-1;height:3px;background:var(--line);overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.sac[aria-current=true] .bar{background:#ffffff33}
+.sac[aria-current=true] .bar i{background:var(--accent2)}
+.main{padding:24px 26px}
+.main h2{margin:0;font-size:1.6rem;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.main .crumb{color:var(--muted);font-size:.82rem;margin:4px 0 18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.main .crumb a{color:var(--accent);font-weight:600;text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink);margin-bottom:24px}
+.kpi{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 14px 12px;position:relative}
+.kpi::before{content:"";position:absolute;left:0;top:0;width:18px;height:3px;background:var(--accent)}
+.kpi:nth-child(5){background:var(--ink);color:#fff}
+.kpi:nth-child(5) .l,.kpi:nth-child(5) .v small,.kpi:nth-child(5) .h{color:#b8c4d8}
+.kpi:nth-child(5)::before{background:var(--accent2)}
+.kpi .l{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.kpi .v{font-family:var(--num);font-size:2.3rem;font-weight:700;line-height:1.1;letter-spacing:.01em;margin-top:2px}
+.kpi .v small{font-family:var(--font);font-size:.78rem;font-weight:500;color:var(--muted);margin-left:4px}
+.kpi .h{font-size:.72rem;color:var(--muted)}
+h3{font-size:.9rem;font-weight:700;margin:26px 0 10px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:10px;height:10px;background:var(--accent);flex:none}
+.dist{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:end;height:110px;border-bottom:2px solid var(--ink);padding:0 2px}
+.dist div{background:var(--accent);min-height:2px;background-image:repeating-linear-gradient(-45deg,#ffffff22 0 2px,transparent 2px 8px)}
+.dist div:nth-child(n+4){background-color:var(--ink)}
+.distl{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:.72rem;color:var(--muted);text-align:center;margin-top:6px}
+.distl b{display:block;font-family:var(--num);font-size:1.15rem;color:var(--ink);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td{font-family:var(--num);font-size:1.02rem;font-weight:500}
+td:first-child{font-family:var(--font);font-size:.86rem;font-weight:500}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:11em}
+th{font-weight:600;color:#fff;background:var(--ink);font-size:.76rem;letter-spacing:.04em;cursor:pointer;user-select:none;position:sticky;top:0;border-bottom:0}
+th:hover{background:#18243a}
+th[data-dir]{box-shadow:inset 0 -3px 0 var(--accent2)}
+th[data-dir]::after{content:" ▼";font-size:.62rem;color:var(--accent2)}
+th[data-dir=asc]::after{content:" ▲"}
+tbody tr:hover td{background:var(--tint)}
+td a{color:var(--ink);text-decoration:none;font-weight:600}
+td a:hover{color:var(--accent);text-decoration:underline}
+.tbl{max-height:580px;overflow:auto;border:1px solid var(--ink)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.note{color:var(--muted);font-size:.76rem;margin-top:18px;line-height:1.7;border-left:3px solid var(--line);padding-left:10px}
+.rank{counter-reset:r}
+.rank td:first-child::before{counter-increment:r;content:counter(r, decimal-leading-zero);font-family:var(--num);font-weight:700;color:var(--accent);margin-right:10px;font-size:.95rem}
+.gnav{background:#fff;border-bottom:1px solid var(--line)}
+.gnav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.gnav a{color:var(--soft-ink);text-decoration:none;font-size:.84rem;font-weight:600;letter-spacing:.06em}
+.gnav .brand{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--ink)}
+.gl{display:flex;align-items:center;gap:28px}
+.gnav .oc{border:1px solid var(--ink);padding:8px 18px;font-size:.76rem}
+.gnav .oc:hover{background:var(--ink);color:#fff}
+.foot{background:var(--ink);color:#b8c4d8;font-size:.8rem;padding:22px 0}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:700px){.gnav .hs{display:none}}
+</style>
+</head>
+<body>
+<nav class="gnav"><div class="wrap">
+  <a class="brand" href="/">BCC</a>
+  <div class="gl"><a class="hs" href="/">トップ</a><a class="hs" href="/#services">サービス</a><a class="hs" href="/about">BCCとは</a><a class="oc" href="https://line.me/ti/g2/Mzs6FgiX6-gHl9kRAesPADRvcjVkVdlc-wPdCg?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer">オープンチャット</a></div>
+</div></nav>
+<header><div class="wrap">
+  <div class="eye"><b>BCC</b>AREA DATA</div>
+  <h1>出店エリアの材料</h1>
+  <div class="sub">ホットペッパービューティーのエリアごとに、美容室の数と強さを見る（BCC 会員向け）</div>
+</div></header>
+
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="layout">
+    <aside class="panel side">
+      <div class="tools">
+        <input id="q" type="search" placeholder="エリア名で探す（例: 吉祥寺）">
+        <select id="sort" aria-label="並べ替え">
+          <option value="name">HPBの順</option>
+          <option value="total">美容室が多い順</option>
+          <option value="totalAsc">美容室が少ない順</option>
+          <option value="rv">口コミが多い順</option>
+        </select>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <main class="panel main" id="main"><div class="empty">読み込み中…</div></main>
+  </div>
+</div>
+
+<footer class="foot"><div class="wrap"><span>© BCC — beauty Cooperative Chain</span><a href="/">← BCCのトップへ戻る</a></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'—':n.toLocaleString('ja-JP');
+const REG=[["svcSA","関東"],["svcSB","関西"],["svcSC","東海"],["svcSD","北海道"],["svcSE","東北"],["svcSH","北信越"],["svcSF","中国"],["svcSI","四国"],["svcSG","九州・沖縄"]];
+let D,reg,cur=null;
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:Math.round((a[m-1]+a[m])/2)};
+// 行: [名前, id, 席, カット価格, ブログ, 口コミ, クーポン]
+function stats(rows,total){
+  const rv=rows.map(r=>r[5]),st=rows.map(r=>r[2]);
+  return{total:total??rows.length,seats:st.reduce((a,b)=>a+(b||0),0),cut:med(rows.map(r=>r[3])),rvMed:med(rv),
+    rvSum:rv.reduce((a,b)=>a+b,0),strong:rows.filter(r=>r[5]>=300).length,weak:rows.filter(r=>r[5]<30).length,blog:med(rows.map(r=>r[4]))};
+}
+function macTotal(m){return m.sacs.reduce((a,s)=>a+(s.total||0),0)}
+function macRows(m){return m.sacs.flatMap(s=>s.salons)}
+
+function tabs(){
+  $('#tabs').innerHTML=REG.map(([id,nm])=>{
+    const has=D.regions.some(r=>r.id===id);
+    return `<button class="tab" data-id="${id}" aria-pressed="${reg&&reg.id===id}" ${has?'':'disabled title="これから集めます"'}>${nm}</button>`}).join('');
+  $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;reg=D.regions.find(r=>r.id===b.dataset.id);cur=null;tabs();list();showRegion()};
+}
+
+function list(){
+  const q=$('#q').value.trim(),so=$('#sort').value;
+  let macs=reg.macs.map(m=>({m,t:macTotal(m),rv:stats(macRows(m)).rvSum}));
+  if(so==='total')macs.sort((a,b)=>b.t-a.t);
+  if(so==='totalAsc')macs.sort((a,b)=>a.t-b.t);
+  if(so==='rv')macs.sort((a,b)=>b.rv-a.rv);
+  const max=Math.max(...reg.macs.flatMap(m=>m.sacs.map(s=>s.total||0)),1);
+  $('#list').innerHTML=macs.map(({m,t})=>{
+    let sacs=m.sacs;
+    const hit=!q||m.name.includes(q)||sacs.some(s=>s.name.includes(q));
+    if(!hit)return'';
+    if(q&&!m.name.includes(q))sacs=sacs.filter(s=>s.name.includes(q));
+    if(so==='total')sacs=[...sacs].sort((a,b)=>b.total-a.total);
+    if(so==='totalAsc')sacs=[...sacs].sort((a,b)=>a.total-b.total);
+    if(so==='rv')sacs=[...sacs].sort((a,b)=>stats(b.salons).rvSum-stats(a.salons).rvSum);
+    const open=q||(cur&&cur.mac===m.id);
+    return `<div class="mac${open?' open':''}" data-mac="${m.id}">
+      <button data-act="mac"><span class="nm">${m.name}</span><span class="num">${fmt(t)}店</span></button>
+      <div class="sacs">${sacs.map(s=>`<button class="sac" data-sac="${s.id}" aria-current="${cur&&cur.sac===s.id}">
+        <span>${s.name}</span><span class="num">${fmt(s.total)}店</span><span class="bar"><i style="width:${(s.total||0)/max*100}%"></i></span></button>`).join('')}</div></div>`}).join('')||'<div class="empty">見つかりません</div>';
+}
+
+$('#list').onclick=e=>{
+  const sb=e.target.closest('.sac'),mb=e.target.closest('[data-act=mac]');
+  const macEl=e.target.closest('.mac');if(!macEl)return;
+  const m=reg.macs.find(x=>x.id===macEl.dataset.mac);
+  if(sb){cur={mac:m.id,sac:sb.dataset.sac};list();show(m,m.sacs.find(s=>s.id===sb.dataset.sac));return}
+  if(mb){const was=macEl.classList.contains('open');macEl.classList.toggle('open');if(!was){cur={mac:m.id,sac:null};show(m,null);document.querySelectorAll('.sac[aria-current=true]').forEach(x=>x.setAttribute('aria-current','false'))}}
+};
+$('#q').oninput=list;$('#sort').onchange=list;
+
+function kpis(s){
+  return `<div class="kpis">
+    <div class="kpi"><div class="l">HPBに載っている美容室</div><div class="v">${fmt(s.total)}<small>店</small></div></div>
+    <div class="kpi"><div class="l">セット面の合計</div><div class="v">${fmt(s.seats)}<small>席</small></div><div class="h">一覧に席数が出ている店の合計</div></div>
+    <div class="kpi"><div class="l">カット価格（真ん中の店）</div><div class="v">${s.cut?'¥'+fmt(s.cut):'—'}</div><div class="h">一覧に出ているカットの値段</div></div>
+    <div class="kpi"><div class="l">口コミ件数（真ん中の店）</div><div class="v">${fmt(s.rvMed)}<small>件</small></div></div>
+    <div class="kpi"><div class="l">口コミ300件以上の強い店</div><div class="v">${fmt(s.strong)}<small>店</small></div></div>
+    <div class="kpi"><div class="l">口コミ30件未満の店</div><div class="v">${fmt(s.weak)}<small>店</small></div><div class="h">新しい・HPBを使い込んでいない店</div></div>
+  </div>`;
+}
+function dist(rows){
+  const B=[[0,30,'〜29'],[30,100,'30〜99'],[100,300,'100〜299'],[300,600,'300〜599'],[600,1000,'600〜999'],[1000,1e9,'1000〜']];
+  const c=B.map(([a,b])=>rows.filter(r=>r[5]>=a&&r[5]<b).length),mx=Math.max(...c,1);
+  return `<h3>口コミ件数ごとの店の数</h3><div class="dist">${c.map(n=>`<div style="height:${n/mx*100}%" title="${n}店"></div>`).join('')}</div>
+  <div class="distl">${B.map((b,i)=>`<span><b>${c[i]}</b>${b[2]}件</span>`).join('')}</div>`;
+}
+let tsort={k:5,dir:'desc'};
+function table(rows){
+  const H=[['お店',0],['席',2],['カット',3],['ブログ',4],['口コミ',5],['クーポン',6]];
+  const r=[...rows].sort((a,b)=>{const x=a[tsort.k],y=b[tsort.k];const v=typeof x==='string'?x.localeCompare(y,'ja'):(x??-1)-(y??-1);return tsort.dir==='asc'?v:-v});
+  return `<h3>お店の一覧（${fmt(rows.length)}店・見出しを押すと並べ替え）</h3><div class="tbl"><table class="rank"><thead><tr>${H.map(([h,k])=>`<th data-k="${k}"${tsort.k===k?` data-dir="${tsort.dir}"`:''}>${h}</th>`).join('')}</tr></thead>
+  <tbody>${r.map(x=>`<tr><td><a href="https://beauty.hotpepper.jp/sln${x[1]}/" target="_blank" rel="noopener">${x[0]}</a></td><td>${fmt(x[2])}</td><td>${x[3]?'¥'+fmt(x[3]):'—'}</td><td>${fmt(x[4])}</td><td>${fmt(x[5])}</td><td>${fmt(x[6])}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function sacTable(m){
+  const rows=m.sacs.map(s=>({s,st:stats(s.salons,s.total)}));
+  return `<h3>このエリアの中の小さいエリア</h3><div class="tbl"><table><thead><tr><th>小さいエリア</th><th>美容室</th><th>席の合計</th><th>カット（真ん中）</th><th>口コミ（真ん中）</th><th>口コミ300件以上</th></tr></thead>
+  <tbody>${rows.map(({s,st})=>`<tr><td><a href="#" data-sac="${s.id}">${s.name}</a></td><td>${fmt(st.total)}</td><td>${fmt(st.seats)}</td><td>${st.cut?'¥'+fmt(st.cut):'—'}</td><td>${fmt(st.rvMed)}</td><td>${fmt(st.strong)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+let rsort={k:'total',dir:'desc'};
+function showRegion(){
+  const all=reg.macs.flatMap(m=>m.sacs.map(s=>({m,s,st:stats(s.salons,s.total)})));
+  const rows=reg.macs.flatMap(m=>macRows(m)),st=stats(rows,reg.macs.reduce((a,m)=>a+macTotal(m),0));
+  const C=[['小さいエリア','name'],['美容室','total'],['席の合計','seats'],['カット（真ん中）','cut'],['口コミ（真ん中）','rvMed'],['口コミ300件以上','strong'],['口コミ30件未満','weak']];
+  all.sort((a,b)=>{const k=rsort.k;const v=k==='name'?a.s.name.localeCompare(b.s.name,'ja'):(a.st[k]??-1)-(b.st[k]??-1);return rsort.dir==='asc'?v:-v});
+  $('#main').innerHTML=`<h2>${reg.name}の全体</h2><div class="crumb">${reg.macs.length}の中エリア・${all.length}の小さいエリア。左から選ぶと、そのエリアのお店まで見られます。</div>
+    ${kpis(st)}<h3>小さいエリアの一覧（${all.length}・見出しを押すと並べ替え）</h3><div class="tbl"><table class="rank"><thead><tr>${C.map(([h,k])=>`<th data-r="${k}"${rsort.k===k?` data-dir="${rsort.dir}"`:''}>${h}</th>`).join('')}</tr></thead>
+    <tbody>${all.map(({m,s,st})=>`<tr><td><a href="#" data-mac="${m.id}" data-sac="${s.id}">${s.name}</a> <br><span style="color:var(--muted);font-size:.75rem">${m.name}</span></td><td>${fmt(st.total)}</td><td>${fmt(st.seats)}</td><td>${st.cut?'¥'+fmt(st.cut):'—'}</td><td>${fmt(st.rvMed)}</td><td>${fmt(st.strong)}</td><td>${fmt(st.weak)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">数字はホットペッパービューティーの一覧ページに出ているものです（${(reg.at||'').slice(0,10)} 時点）。「真ん中」は、そのエリアのお店を並べたときにちょうど真ん中に来る店の値です。</p>`;
+  $('#main').onclick=e=>{
+    const th=e.target.closest('th[data-r]');
+    if(th){const k=th.dataset.r;rsort=rsort.k===k?{k,dir:rsort.dir==='asc'?'desc':'asc'}:{k,dir:k==='name'?'asc':'desc'};showRegion();return}
+    const a=e.target.closest('a[data-sac]');
+    if(a){e.preventDefault();const m=reg.macs.find(x=>x.id===a.dataset.mac);cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})}
+  };
+}
+function show(m,s){
+  const rows=s?s.salons:macRows(m),st=stats(rows,s?s.total:macTotal(m));
+  $('#main').innerHTML=`<h2>${s?s.name:m.name}</h2><div class="crumb"><a href="#" data-top="1">${reg.name}</a> › ${m.name}${s?' › '+s.name:''}</div>
+    ${kpis(st)}${dist(rows)}${s?'':sacTable(m)}${table(rows)}
+    <p class="note">数字はホットペッパービューティーの一覧ページに出ているものです（${(reg.at||'').slice(0,10)} 時点）。一覧に出ない広告枠の重なりは除いています。<br>口コミ・ブログの件数はお店の強さの目安で、売上ではありません。同じお店が近くの2つのエリアに出ることがあります。</p>`;
+  $('#main').onclick=e=>{
+    const th=e.target.closest('th[data-k]');
+    if(th){const k=+th.dataset.k;tsort=tsort.k===k?{k,dir:tsort.dir==='asc'?'desc':'asc'}:{k,dir:k===0?'asc':'desc'};show(m,s);return}
+    if(e.target.closest('a[data-top]')){e.preventDefault();cur=null;list();showRegion();return}
+    const a=e.target.closest('a[data-sac]');
+    if(a){e.preventDefault();cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})}
+  };
+}
+fetch('/area/data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;reg=D.regions[0];tabs();list();showRegion()});
+</script>
+</body>
+</html>
