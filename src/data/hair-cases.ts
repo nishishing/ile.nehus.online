@@ -399,6 +399,24 @@ export const hairCases: readonly HairCase[] = [
     consentConfirmedAt: "2026-12-18",
     sourceNote: "オンサロ ケースワーク・オンサロ担当が選定（12/18 残り10件の最終の文）",
   },
+  // 12/25 オンサロ担当から（12/18 の続く分担）。12/25 オーナー「顔はOK！」＝お顔を含めて掲載可
+  {
+    id: "dark-dye-3bleach-white-blonde",
+    concern: "前の施術の履歴",
+    title: "暗く染めた髪でも、ホワイトブロンドにできる？",
+    answer: "髪の体力が残っていれば、できます。暗めのカラーを重ねてきた髪を、ブリーチ3回でホワイトブロンドに仕上げた事例です。",
+    history: "ワンカラーを何度か重ね、暗くしたり明るくしたりしてきた髪。ブリーチや縮毛矯正はしていませんが、アイロンなどの熱による傷みがある状態でした。",
+    treatment: "髪に残った暗い色を、髪の体力を残しながら少しずつ追いかけ、3回に分けて明るくしました。最後に黄みをおさえて白っぽく仕上げています。",
+    bleachCount: "3回",
+    duration: "5〜6時間（1日で仕上げ）",
+    texture: "サラサラで、髪の体力にもまだ余裕が残る状態に仕上げました。",
+    care: "黄ばみ対策に紫色のカラーシャンプーを週に1〜2回。毛先は傷みやすいので、洗い流さないトリートメントで保湿を。",
+    stylistSlug: "kuwamoto-atsushi",
+    before: { url: "/hair-cases/case-22-before.jpg", width: 720, height: 1072, alt: "暗めのカラーを重ねてきたミディアムの髪（施術前・後ろから）" },
+    after: { url: "/hair-cases/case-22-after.jpg", width: 720, height: 1075, alt: "ブリーチ3回で仕上げたホワイトブロンドのミディアム（仕上がり）" },
+    consentConfirmedAt: "2026-12-25",
+    sourceNote: "オンサロ ケースワーク dark-dye-3bleach-white-blonde-kuwamoto・オンサロ担当（12/25）",
+  },
 ];
 
 /** ページに出してよい事例（同意の日付があるものだけ） */
