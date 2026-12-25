@@ -241,11 +241,14 @@ function list(){
         <span>${s.name}</span><span class="num">${fmt(s.total)}店</span><span class="bar"><i style="width:${(s.total||0)/max*100}%"></i></span></button>`).join('')}</div></div>`}).join('')||'<div class="empty">見つかりません</div>';
 }
 
+// エリアを開いたとき: パソコンは上へ、スマホ（一覧の下に中身が出る幅）は中身の位置へ動く
+const narrow=()=>matchMedia('(max-width:860px)').matches;
+const toMain=()=>{const m=$('#main');narrow()?window.scrollTo({top:m.getBoundingClientRect().top+scrollY-12,behavior:'instant'}):window.scrollTo({top:0,behavior:'smooth'})};
 $('#list').onclick=e=>{
   const sb=e.target.closest('.sac'),mb=e.target.closest('[data-act=mac]');
   const macEl=e.target.closest('.mac');if(!macEl)return;
   const m=reg.macs.find(x=>x.id===macEl.dataset.mac);
-  if(sb){cur={mac:m.id,sac:sb.dataset.sac};list();show(m,m.sacs.find(s=>s.id===sb.dataset.sac));return}
+  if(sb){cur={mac:m.id,sac:sb.dataset.sac};list();show(m,m.sacs.find(s=>s.id===sb.dataset.sac));if(narrow())toMain();return}
   if(mb){const was=macEl.classList.contains('open');macEl.classList.toggle('open');if(!was){cur={mac:m.id,sac:null};show(m,null);document.querySelectorAll('.sac[aria-current=true]').forEach(x=>x.setAttribute('aria-current','false'))}}
 };
 $('#q').oninput=list;$('#sort').onchange=list;
@@ -292,7 +295,7 @@ function showRegion(){
     const th=e.target.closest('th[data-r]');
     if(th){const k=th.dataset.r;rsort=rsort.k===k?{k,dir:rsort.dir==='asc'?'desc':'asc'}:{k,dir:k==='name'?'asc':'desc'};showRegion();return}
     const a=e.target.closest('a[data-sac]');
-    if(a){e.preventDefault();const m=reg.macs.find(x=>x.id===a.dataset.mac);cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})}
+    if(a){e.preventDefault();const m=reg.macs.find(x=>x.id===a.dataset.mac);cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));toMain()}
   };
 }
 const man=n=>n==null?'—':n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+'<small>万人</small>':fmt(n)+'<small>人</small>';
@@ -348,7 +351,7 @@ function showRec(){
   $('#main').onclick=e=>{
     const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;rn=20;showRec();return}
     const l=e.target.closest('li[data-sac]');if(!l)return;e.preventDefault();
-    view='reg';reg=D.regions.find(r=>r.id===l.dataset.r);const m=reg.macs.find(x=>x.id===l.dataset.mac);cur={mac:m.id,sac:l.dataset.sac};tabs();list();show(m,m.sacs.find(x=>x.id===l.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})};
+    view='reg';reg=D.regions.find(r=>r.id===l.dataset.r);const m=reg.macs.find(x=>x.id===l.dataset.mac);cur={mac:m.id,sac:l.dataset.sac};tabs();list();show(m,m.sacs.find(x=>x.id===l.dataset.sac));toMain()};
 }
 const landK=x=>`<div class="kpi"><div class="l">参考: 土地を買うときの値段</div><div class="v">${x.land==null?'—':TB(x.land)+'<small>万円/坪</small>'}</div><div class="h">${x.land==null?'近くに調査地点がありません':`近くの商業地${x.landn}地点の真ん中・2026年1月の地価公示`}</div></div>`;
 function judge(s){
@@ -431,7 +434,7 @@ function show(m,s){
     if(th){const k=+th.dataset.k;tsort=tsort.k===k?{k,dir:tsort.dir==='asc'?'desc':'asc'}:{k,dir:k===0?'asc':'desc'};show(m,s);return}
     if(e.target.closest('a[data-top]')){e.preventDefault();cur=null;list();showRegion();return}
     const a=e.target.closest('a[data-sac]');
-    if(a){e.preventDefault();cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})}
+    if(a){e.preventDefault();cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));toMain()}
   };
 }
 fetch('/area/data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;reg=D.regions[0];tabs();list();showRec()});
