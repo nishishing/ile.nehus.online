@@ -104,18 +104,26 @@ td a:hover{color:var(--accent);text-decoration:underline}
 .pick label{font-size:.85rem;color:var(--muted)}
 .pick select{font:inherit;font-size:.9rem;border:1px solid var(--hair);border-radius:4px;padding:8px 10px;background:#fff;color:var(--ink);margin-left:8px}
 .rec{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--hair)}
-.rec li{display:grid;grid-template-columns:44px minmax(0,1.35fr) minmax(0,2fr) 84px;gap:6px 22px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer}
-.rec li:hover{background:var(--tint)}
+.rec>li{display:grid;grid-template-columns:44px minmax(0,1.35fr) minmax(0,2fr) 84px;gap:6px 22px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec>li:hover{background:var(--tint)}
 .rec .no{font-size:1.35rem;font-weight:600;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
-.rec li:nth-child(-n+3) .no{color:var(--accent)}
+.rec>li:nth-child(-n+3) .no{color:var(--accent)}
 .rec .nm a{color:var(--ink);font-weight:700;font-size:1.02rem;text-decoration:none;line-height:1.5}
-.rec li:hover .nm a{color:var(--accent)}
+.rec>li:hover .nm a{color:var(--accent)}
 .rec .nm span{display:block;color:var(--muted);font-size:.78rem;line-height:1.5}
 .rec .f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}
 .rec .f div{font-weight:600;font-size:.98rem;font-variant-numeric:tabular-nums;line-height:1.45}
 .rec .f small{display:block;font-weight:400;font-size:.73rem;color:var(--muted)}
 .rec .pt{text-align:right;font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
 .rec .pt small{font-size:.74rem;font-weight:500;color:var(--muted);margin-left:2px}
+.wys{grid-column:2/-1;display:grid;gap:4px;font-size:.86rem;line-height:1.75;color:var(--soft-ink)}
+.wys.solo{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);gap:10px;font-size:.9rem}
+.wy{display:grid;grid-template-columns:3em minmax(0,1fr)}
+.wy b{color:var(--accent);font-size:.8rem;line-height:2}.wy.ng b{color:#a4551a}
+.rec .wy ul,.wy ul{list-style:none;margin:0;padding:0}
+.wy li{position:relative;padding-left:1em}
+.wy li::before{content:"";position:absolute;left:.2em;top:.78em;width:4px;height:4px;border-radius:50%;background:#8fb3ec}
+.wy.ng li::before{background:#d9a27a}
 .how{margin:28px 0 0;padding:18px 22px;background:var(--tint);border-radius:var(--r);font-size:.86rem;color:var(--soft-ink);line-height:1.9}
 .how b{display:block;margin-bottom:4px}
 .how ul{margin:0;padding-left:1.2em}
@@ -135,7 +143,7 @@ td a:hover{color:var(--accent);text-decoration:underline}
 @media(max-width:700px){.wrap{padding:0 16px}.gnav .hs{display:none}header .wrap{padding-top:28px}.main{padding:22px 16px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none}.tab{white-space:nowrap;flex:none;margin-bottom:0}
  .kpis,.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
- .rec li{grid-template-columns:30px minmax(0,1fr) auto;gap:8px 10px}.rec .pt{grid-column:3;grid-row:1}.rec .f{grid-column:2/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rec>li{grid-template-columns:30px minmax(0,1fr) auto;gap:8px 10px}.rec .pt{grid-column:3;grid-row:1}.rec .f{grid-column:2/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
  .seg{display:flex;width:100%}.seg button{flex:1;padding:10px 4px;font-size:.84rem}.score div{grid-template-columns:8.6em minmax(0,1fr) 3.6em;gap:10px;font-size:.82rem}.how{padding:16px}.kpi .v{font-size:1.5rem}.dist,.distl{gap:6px;padding:0}.distl{font-size:.68rem}}
 </style>
 </head>
@@ -278,6 +286,21 @@ const MODES={
   all:{t:'総合',k:'all',lead:'お客さまになる人の多さ、ライバルの少なさ、カットの価格、強い店の少なさを合わせて点数にしました。'},
   few:{t:'ライバルが少ない',k:'few',lead:'近くに住む・働く女性の人数に対して、美容室が少ない順です。'},
   bl:{t:'ブリーチ',k:'bl',lead:'若い人が多いのに、ブリーチやハイトーンを売りにしている店が少ない順です。'}};
+// おすすめの理由と気をつける点。点数のもとになった数字から文にする
+function why(s,md){
+  const x=s.x,p=x.s,st=stats(s.salons,s.total),g=[],c=[],r=x.ppl/D.mid.ppl,bp=Math.round(x.bl/x.n*100);
+  const few=()=>{if(p.few>=70)g.push(r>=1.2?`美容室1店あたりの女性が約${fmt(x.ppl)}人。全国の真ん中（${fmt(D.mid.ppl)}人）の${r.toFixed(1)}倍で、ライバルが少なめ`:'近くの女性の人数に対して、美容室などの店が少なめ');
+    else if(p.few!=null&&p.few<=30)c.push(`美容室1店あたりの女性が約${fmt(x.ppl)}人で、ライバルが多い`)};
+  const mk=()=>{if(p.mk>=70)g.push(`近くに${manT(x.pop)}が住み、女性${manT(x.work)}が働いている`);else if(p.mk!=null&&p.mk<=30)c.push(`近くに住む人が${manT(x.pop)}で、お客さまになる人が少なめ`)};
+  const pr=()=>{if(st.cut&&p.pr>=70)g.push(`カット価格の真ん中が¥${fmt(st.cut)}（全国は¥${fmt(D.mid.cut)}）で、高めの価格のお店が多い`);else if(st.cut&&p.pr!=null&&p.pr<=30)c.push(`カット価格の真ん中が¥${fmt(st.cut)}で、安めのお店が多い`)};
+  const wk=()=>{const t=`口コミ300件以上の強い店が${fmt(st.strong)}店（${Math.round(st.strong/x.n*100)}%）`;if(p.wk>=70)g.push(t+'だけ');else if(p.wk!=null&&p.wk<=30)c.push(t+'あり、競争は強め')};
+  const bl=()=>{if(p.bl>=70){g.push(`20代のひとり暮らしが近くに${fmt(x.y20)}世帯`);g.push(x.bl?`ブリーチを売りにしている店は${fmt(x.bl)}店（${bp}%）`:'ブリーチを売りにしている店が一覧に見当たらない')}};
+  if(md==='bl'){bl();few();mk();pr();wk()}else{few();mk();pr();wk()}
+  const rt=rentOf(s.id);
+  if(x.lp>=90)c.push(rt?`家賃が高い（1階以外で坪¥${fmt(rt.v[1])}）`:'店舗の土地の値段がとても高く、家賃も高くなりやすい');
+  return{g,c};
+}
+const whyHtml=(w,n,m)=>`${w.g.length?`<div class="wy"><b>理由</b><ul>${w.g.slice(0,n).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}${w.c.length?`<div class="wy ng"><b>注意</b><ul>${w.c.slice(0,m).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}`;
 function showRec(){
   const M=MODES[mode],all=D.regions.filter(r=>!rreg||r.id===rreg).flatMap(r=>r.macs.flatMap(m=>m.sacs.filter(s=>s.x&&s.x.s&&s.x.s[M.k]!=null).map(s=>({r,m,s}))));
   all.sort((a,b)=>b.s.x.s[M.k]-a.s.x.s[M.k]);
@@ -287,7 +310,7 @@ function showRec(){
    <ol class="rec">${all.slice(0,20).map(({r,m,s},i)=>{const x=s.x,rt=rentOf(s.id);return `<li data-r="${r.id}" data-mac="${m.id}" data-sac="${s.id}"><span class="no">${i+1}</span>
      <div class="nm"><a href="#">${s.name}</a><span>${r.name} › ${m.name}</span></div>
      <div class="f"><div><small>近くに住む人</small>${manT(x.pop)}</div><div><small>美容室</small>${fmt(s.total)}店</div>${mode==='bl'?`<div><small>ブリーチが売りの店</small>${fmt(x.bl)}店</div>`:`<div><small>1店あたりの女性</small>${fmt(x.ppl)}人</div>`}<div><small>${rt?'家賃（1階以外）':'店舗の土地の値段'}</small>${rt?'坪¥'+fmt(rt.v[1]):LV(x.lp)}</div></div>
-     <div class="pt">${s.x.s[M.k]}<small>点</small></div></li>`}).join('')||'<li class="empty">まだありません</li>'}</ol>
+     <div class="pt">${s.x.s[M.k]}<small>点</small></div><div class="wys">${whyHtml(why(s,mode),3,2)}</div></li>`}).join('')||'<li class="empty">まだありません</li>'}</ol>
    <p class="note">上から20エリア。点数を出せたのは${fmt(all.length)}エリアです（人やお店が少ないエリア、最寄り駅が分からないエリアは除いています）。</p>${how()}`;
   $('#rreg').onchange=e=>{rreg=e.target.value;showRec()};
   $('#main').onclick=e=>{
@@ -299,7 +322,8 @@ function judge(s){
   const x=s.x;if(!x)return'<h3>出店のしやすさ</h3><p class="note" style="margin:0">お店の最寄り駅が分からず、計算できていないエリアです。</p>';
   const rt=rentOf(s.id),b=(t,v,c='')=>`<div class="${c}"><span>${t}</span><i style="--w:${v??0}%"></i><span>${v==null?'—':v+'点'}</span></div>`;
   const src=D.rent;
-  return `<h3>出店のしやすさ</h3><div class="score">${b('総合',x.s.all,'t')}${b('人の多さ',x.s.mk)}${b('ライバルの少なさ',x.s.few)}${b('カットの価格',x.s.pr)}${b('強い店の少なさ',x.s.wk)}${b('ブリーチのねらい目',x.s.bl)}</div>
+  const w=why(s,'bl');
+  return `<h3>出店のしやすさ</h3><div class="score">${b('総合',x.s.all,'t')}${b('人の多さ',x.s.mk)}${b('ライバルの少なさ',x.s.few)}${b('カットの価格',x.s.pr)}${b('強い店の少なさ',x.s.wk)}${b('ブリーチのねらい目',x.s.bl)}</div>${w.g.length||w.c.length?`<div class="wys solo">${whyHtml(w,9,9)}</div>`:''}
   <h3>近くの人の数（駅から1.5kmくらい）</h3><div class="duo">
     <div class="kpi"><div class="l">住んでいる人</div><div class="v">${man(x.pop)}</div></div>
     <div class="kpi"><div class="l">働いている女性</div><div class="v">${man(x.work)}</div></div>
