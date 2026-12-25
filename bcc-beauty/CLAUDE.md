@@ -10,7 +10,7 @@
 
 **BCC（beauty Cooperative Chain）** = 美容師向けのB2Bサービスポータル。
 美容師が公式LINE登録後に見る「外部パートナー一覧」ページ。開業支援／不動産／内装／
-財務／福利厚生／材料／ヘアスタイル販売／教育／集客／予約 の各カテゴリに、提携サービスを
+財務／福利厚生／材料／教育／集客／予約 の各カテゴリに、提携サービスを
 カード表示 → クリックで各サービスの内部詳細ページ（Notionではなく自前ページ）へ。
 
 - **本番URL**: <https://bcc-tau.vercel.app>
@@ -174,7 +174,11 @@ font: Cormorant Garamond(セリフ欧文) / Inter + Zen Kaku Gothic New(和文)
 
 ---
 
-## 現在のサービス（26件＋StyleManager＝一覧では27件）と連絡先
+## 現在のサービス（25件＋StyleManager＝一覧では26件）と連絡先
+
+- ⏸ **ヘアスタイル販売サイト（`hairstyle-market`）は休止中＝掲載しない**（オーナー 2026-12-25「**ヘアスタイルの販売サイトはもうほぼ動いてないので、一回外してもいいかなと思ってます！**」）。
+  カテゴリ「ヘアスタイル販売」も一緒に外した。元データ（`writeups.json`・`RICH` など）は残してある。旧URL `/hairstyle-market`・`/genre-hairstyle` はトップへ転送。
+  戻すときは `gen.mjs` の `categories`・`services`・`FINDER` と `vercel.json` の転送を元に戻す。
 
 - 🟢 **StyleManager は「集客」の先頭に置く**（オーナー 2026-10-27「**集客に関してスタイルマネージャー作るの忘れてました。一番上に持ってきて表示してほしい！**」）。
   `gen.mjs` で `DATA` の集客に `unshift`（`href: "/stylemanager"`＝転送先の LP へ）。**`services[]` には入れない**（入れると `stylemanager.html` が生成され、`vercel.json` の転送と二重になる）。
@@ -195,7 +199,6 @@ font: Cormorant Garamond(セリフ欧文) / Inter + Zen Kaku Gothic New(和文)
 | liverty | 福利厚生 | 携帯電話プラン（ソフトバンク・BCC限定） | 公式LINE `lin.ee/WNphK9j`（合言葉「BCC／携帯」）/ 料金シミュレーター/LP/チラシ ※Instagramボタンは2026-07-08にオーナー指示で削除済み |
 | materials-intro | 材料 | 材料（仕入れ紹介） | LINE + 資料 |
 | drive-blue | 材料 | ドライブブルー | **PWゲート**→発注サイト `irida.stores.jp`（PW 123）+ リジェネ使い方Notion |
-| hairstyle-market | ヘアスタイル販売 | ヘアスタイル販売サイト | Artify `artify.stores.jp` + 資料 |
 | tonari-seminar | 教育 | 隣店セミナー講師紹介 | 資料 |
 | haircamp | 教育 | ヘアキャンプスクール | LINE + 資料 |
 | toko | 教育 | 企業向け人材育成・採用支援（都甲） | LINE + 資料 |
