@@ -21,7 +21,10 @@ import { brandLabel } from "~lib/brand";
 
 const salons = await getSalons();
 const stylists = await getStylists();
-const journalPosts = await getJournalPosts();
+// 新しい順に6本だけ。全部は /journal の一覧で見られる
+const journalPosts = [...(await getJournalPosts())]
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  .slice(0, 6);
 
 // Staff listing excludes the co-representatives (featured separately on
 // /expertise, /message), grouped by store.
@@ -121,6 +124,9 @@ const pageSchemas = [
         <JournalCard post={post} index={i} />
       ))}
     </div>
+    <p class="journal-all">
+      <a href="/journal">記事をすべて見る →</a>
+    </p>
   </section>
 
   <Ticker />
@@ -213,9 +219,31 @@ const pageSchemas = [
     max-width: 1400px;
     margin: 0 auto;
   }
-  @media (min-width: 900px) {
+  @media (min-width: 640px) {
     .journal-grid {
       grid-template-columns: repeat(2, 1fr);
+      gap: 44px 28px;
     }
+    /* /journal の一覧と同じ文字の大きさ */
+    .journal-grid :global(.journal-card__img) { margin-bottom: 16px; }
+    .journal-grid :global(.journal-card__cat) { margin-bottom: 8px; }
+    .journal-grid :global(.journal-card__title) { font-size: 17px; line-height: 1.6; }
+    .journal-grid :global(.journal-card__date) { font-size: 12px; }
+  }
+  @media (min-width: 960px) {
+    .journal-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .journal-all {
+    max-width: 1400px;
+    margin: 56px auto 0;
+    text-align: center;
+  }
+  .journal-all a {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 4px;
   }
 </style>
