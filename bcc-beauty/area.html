@@ -29,6 +29,19 @@ header .wrap{padding-top:44px;padding-bottom:10px}
 header .eye{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.06em}
 header h1{margin:4px 0 6px;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;letter-spacing:.03em;line-height:1.4}
 header .sub{color:var(--muted);font-size:.92rem}
+.warn{margin:14px 0 0;padding:10px 16px;background:#fff6ec;border-radius:var(--r);color:#7a3f12;font-size:.88rem;font-weight:500}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 36px;align-items:start}
+.ci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.ci label{font-size:.82rem;color:var(--soft-ink);display:block}
+.ci .in{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--muted);font-size:.82rem;white-space:nowrap}
+.ci input,.ci select{font:inherit;font-size:1rem;color:var(--ink);width:100%;min-width:0;border:1px solid var(--hair);border-radius:4px;padding:8px 10px;background:#fff;font-variant-numeric:tabular-nums}
+.ci input:focus,.ci select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.co{background:var(--tint);border-radius:var(--r);padding:20px 22px}
+.co .big{font-size:2.3rem;font-weight:600;color:var(--accent);line-height:1.25;font-variant-numeric:tabular-nums}.co .big small{font-size:.9rem;color:var(--soft-ink);margin-left:4px}
+.co p{margin:0;font-size:.86rem;color:var(--soft-ink)}
+.co ul{list-style:none;margin:14px 0 0;padding:0;font-size:.87rem}
+.co li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #d9e5f8}.co li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.co .j{margin-top:14px;font-size:.88rem;line-height:1.75}.co .j.ng{color:#a4551a;font-weight:500}
 .tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin:20px 0 0;border-bottom:1px solid var(--hair)}
 .tab{border:0;background:none;padding:10px 2px 11px;margin-bottom:-1px;font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
 .tab:hover:not(:disabled){color:var(--ink)}
@@ -106,14 +119,14 @@ td a:hover{color:var(--accent);text-decoration:underline}
 .pick select{max-width:19em}.pick select:disabled{color:var(--muted);background:var(--bg)}
 .more{display:block;margin:18px auto 0;font:inherit;font-weight:700;font-size:.92rem;color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:var(--r);padding:11px 30px;cursor:pointer}.more:hover{background:var(--tint)}
 .rec{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--hair)}
-.rec>li{display:grid;grid-template-columns:44px minmax(0,1.35fr) minmax(0,2fr) 84px;gap:6px 22px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec>li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,2.2fr) 84px;gap:6px 22px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .rec>li:hover{background:var(--tint)}
 .rec .no{font-size:1.35rem;font-weight:600;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
 .rec>li:nth-child(-n+3) .no{color:var(--accent)}
 .rec .nm a{color:var(--ink);font-weight:700;font-size:1.02rem;text-decoration:none;line-height:1.5}
 .rec>li:hover .nm a{color:var(--accent)}
 .rec .nm span{display:block;color:var(--muted);font-size:.78rem;line-height:1.5}
-.rec .f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}
+.rec .f{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 14px}
 .rec .f div{font-weight:600;font-size:.98rem;font-variant-numeric:tabular-nums;line-height:1.45}
 .rec .f small{display:block;font-weight:400;font-size:.73rem;color:var(--muted)}
 .rec .pt{text-align:right;font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -141,7 +154,7 @@ td a:hover{color:var(--accent);text-decoration:underline}
 .foot{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.82rem;padding:26px 0}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--accent);text-decoration:none;font-weight:600}
-@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:56vh}}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:56vh}}
 @media(max-width:700px){.wrap{padding:0 16px}.gnav .hs{display:none}header .wrap{padding-top:28px}.main{padding:22px 16px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none}.tab{white-space:nowrap;flex:none;margin-bottom:0}
  .kpis,.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
@@ -159,6 +172,7 @@ td a:hover{color:var(--accent);text-decoration:underline}
   <div class="eye">BCC 会員向け</div>
   <h1>出店エリアを調べる</h1>
   <div class="sub">ホットペッパービューティーのエリアごとに、美容室の数・価格・口コミ・まわりの人の数・テナントの相場を見比べられます。</div>
+  <p class="warn">候補を絞るための目安です。出店は、物件の見積もりと現地を見て決めてください。</p>
 </div></header>
 
 <div class="wrap">
@@ -290,6 +304,7 @@ const TB=v=>{const t=v*3.305785/1e4;return t>=10?fmt(Math.round(t)):t.toFixed(1)
 const rentE=s=>{const r=rentOf(s.id);if(r)return{v:r.v,nm:r.nm};const L=s.x&&s.x.land;return L&&D.rent?{v:D.rent.fit.map(([a,b])=>Math.exp(a+b*Math.log(L))),est:1,far:L*3.305785<7e5}:null};
 const M1=v=>(v/1e4).toFixed(1);
 const rentT=e=>e?`坪${M1(e.v[1])}〜${M1(e.v[0])}万円`:'—';
+const ekiT=x=>x.eki&&x.eki.length?x.eki[0]:null;
 const MODES={
   all:{t:'総合',k:'all',lead:'お客さまになる人の多さ、ライバルの少なさ、カットの価格、強い店の少なさを合わせて点数にしました。'},
   few:{t:'ライバルが少ない',k:'few',lead:'近くに住む・働く女性の人数に対して、美容室が少ない順です。'},
@@ -304,6 +319,7 @@ function why(s,md){
   const wk=()=>{const t=`口コミ300件以上の強い店が${fmt(st.strong)}店（${Math.round(st.strong/x.n*100)}%）`;if(p.wk>=70)g.push(t+'だけ');else if(p.wk!=null&&p.wk<=30)c.push(t+'あり、競争は強め')};
   const bl=()=>{if(p.bl>=70){g.push(`20代のひとり暮らしが近くに${fmt(x.y20)}世帯`);g.push(x.bl?`ブリーチを売りにしている店は${fmt(x.bl)}店（${bp}%）`:'ブリーチを売りにしている店が一覧に見当たらない')}};
   if(md==='bl'){bl();few();mk();pr();wk()}else{few();mk();pr();wk()}
+  if(x.ep>=90)g.push(`${ekiT(x)[0]}駅は1日約${manT(ekiT(x)[1])}が乗り降りし、買い物や仕事で来る人も見込める`);
   if(x.lp>=90)c.push(`家賃が月${rentT(rentE(s))}${rentOf(s.id)?'':'くらい（推定）'}で、全国の中でも高め`);
   return{g,c};
 }
@@ -315,14 +331,14 @@ function showRec(){
   const macs=[...new Map(inP.map(o=>[o.m.id,o.m.name]))],inM=inP.filter(o=>!rmac||o.m.id===rmac);
   const all=inM.filter(({s})=>s.x&&s.x.s&&s.x.s[M.k]!=null),opt=(v,t,c)=>`<option value="${v}"${String(v)===String(c)?' selected':''}>${t}</option>`;
   all.sort((a,b)=>b.s.x.s[M.k]-a.s.x.s[M.k]);
-  $('#main').innerHTML=`<h2>おすすめエリア</h2><p class="lead">${M.lead}${D.trial?'<br><b>いま集計の途中で、仮の数字です。</b>':''}</p>
+  $('#main').innerHTML=`<h2>おすすめエリア</h2><p class="lead">${M.lead}${D.trial?'<br><b>いま集計の途中で、仮の数字です。</b>':''}<br>エリアを押すと、くわしい数字と採算の計算が見られます。</p>
    <div class="pick"><div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===mode}">${v.t}</button>`).join('')}</div>
    <label>地域<select id="rreg"><option value="">全国</option>${REG.map(([i,n])=>opt(i,n,rreg)).join('')}</select></label>
    <label>都道府県<select id="rpre"><option value="">すべて</option>${pres.map(p=>opt(p,PREF[p-1],rpre)).join('')}</select></label>
    <label>エリア<select id="rmac"${rpre||rreg?'':' disabled'}><option value="">${rpre||rreg?'すべて':'先に地域か都道府県を選ぶ'}</option>${rpre||rreg?macs.map(([i,n])=>opt(i,n,rmac)).join(''):''}</select></label></div>
    <ol class="rec">${all.slice(0,rn).map(({r,m,s},i)=>{const x=s.x,rt=rentE(s);return `<li data-r="${r.id}" data-mac="${m.id}" data-sac="${s.id}"><span class="no">${i+1}</span>
      <div class="nm"><a href="#">${s.name}</a><span>${r.name} › ${m.name}</span></div>
-     <div class="f"><div><small>近くに住む人</small>${manT(x.pop)}</div><div><small>美容室</small>${fmt(s.total)}店</div>${mode==='bl'?`<div><small>ブリーチが売りの店</small>${fmt(x.bl)}店</div>`:`<div><small>1店あたりの女性</small>${fmt(x.ppl)}人</div>`}<div><small>${rt&&rt.est?'家賃の目安（推定）':'家賃（月・調査）'}</small>${rentT(rt)}</div></div>
+     <div class="f"><div><small>近くに住む人</small>${manT(x.pop)}</div><div><small>美容室</small>${fmt(s.total)}店</div>${mode==='bl'?`<div><small>ブリーチが売りの店</small>${fmt(x.bl)}店</div>`:`<div><small>1店あたりの女性</small>${fmt(x.ppl)}人</div>`}<div><small>${ekiT(x)?ekiT(x)[0]+'駅の乗り降り':'駅の乗り降り'}</small>${ekiT(x)?manT(ekiT(x)[1]):'—'}</div><div><small>${rt&&rt.est?'家賃の目安（推定）':'家賃（月・調査）'}</small>${rentT(rt)}</div></div>
      <div class="pt">${s.x.s[M.k]}<small>点</small></div><div class="wys">${whyHtml(why(s,mode),3,2)}</div></li>`}).join('')||'<li class="empty" style="display:block;cursor:default">この中に、点数を出せるエリアはありません</li>'}</ol>
    <p class="note">${all.length?`${fmt(all.length)}エリアのうち上から${fmt(Math.min(rn,all.length))}エリア。点数は全国の中での順位です。`:''}${inM.length>all.length?`${all.length?'ほかの':'この中の'}${fmt(inM.length-all.length)}エリアは、人やお店が少ない・最寄り駅が分からないため点数を出していません。`:''}</p>${all.length>rn?'<button class="more" id="more">さらに20エリアを見る</button>':''}${how()}`;
   $('#rreg').onchange=e=>{rreg=e.target.value;rpre=rmac='';rn=20;showRec()};
@@ -347,6 +363,7 @@ function judge(s){
     <div class="kpi"><div class="l">1店あたりの女性（目安）</div><div class="v">${fmt(x.ppl)}<small>人</small></div><div class="h">全国の真ん中は${fmt(D.mid.ppl)}人</div></div>
     <div class="kpi"><div class="l">20代のひとり暮らし</div><div class="v">${fmt(x.y20)}<small>世帯</small></div></div>
     <div class="kpi"><div class="l">ブリーチが売りの店</div><div class="v">${fmt(x.bl)}<small>店</small></div><div class="h">全体の${Math.round(x.bl/x.n*100)}%（全国は${D.mid.bl}%）</div></div>
+    ${ekiT(x)?`<div class="kpi"><div class="l">${ekiT(x)[0]}駅の乗り降り（1日）</div><div class="v">${man(ekiT(x)[1])}</div><div class="h">${x.eki.length>1?'ほかに '+x.eki.slice(1).map(e=>`${e[0]}駅 ${manT(e[1])}`).join('、')+'。':''}乗り換えの人も入った数</div></div>`:''}
   </div>
   <h3>テナントの相場</h3>${rt?`<div class="duo">
     <div class="kpi"><div class="l">1階</div><div class="v">¥${fmt(rt.v[0])}<small>/坪</small></div><div class="h">20坪なら月 約${Math.round(rt.v[0]*20/1e4)}万円</div></div>
@@ -355,8 +372,45 @@ function judge(s){
     <p class="note" style="margin-top:12px">「${rt.nm}」の募集家賃の真ん中の値（共益費こみ・税抜・5〜50坪・駅から10分以内）。出どころ: <a href="${src.url}" target="_blank" rel="noopener">${src.src}</a></p>`
    :`<div class="duo">${re?`<div class="kpi"><div class="l">1階（推定）</div><div class="v">約${M1(re.v[0])}<small>万円/坪</small></div><div class="h">20坪なら月 約${Math.round(re.v[0]*20/1e4)}万円</div></div>
     <div class="kpi"><div class="l">1階以外（推定）</div><div class="v">約${M1(re.v[1])}<small>万円/坪</small></div><div class="h">20坪なら月 約${Math.round(re.v[1]*20/1e4)}万円</div></div>`:''}${landK(x)}</div>
-    <p class="note" style="margin-top:12px">このエリアの家賃は公表された調査がないため、調査のある13地域の家賃と地価の関係から計算した目安です。実際の家賃とは2〜4割ずれることがあります。${re&&re.far?'土地の値段が13地域より低いエリアなので、ずれはさらに大きいかもしれません。':''}物件を決めるときは、必ず募集中の物件で確かめてください。</p>`}`;
+    <p class="note" style="margin-top:12px">このエリアの家賃は公表された調査がないため、調査のある13地域の家賃と地価の関係から計算した目安です。実際の家賃とは2〜4割ずれることがあります。${re&&re.far?'土地の値段が13地域より低いエリアなので、ずれはさらに大きいかもしれません。':''}物件を決めるときは、必ず募集中の物件で確かめてください。</p>`}${calc(s)}`;
 }
+// 採算の計算。初めの数字: 客単価=美容センサス2025年上期の女性平均7,668円をエリアのカット価格で動かす／1人の人件費・材料・目標の売上=日本政策金融公庫 小企業の経営指標（美容業555社）
+const CB={price:7668,man:30,mat:16,oth:20,staff:67,seat:55};
+let CV={tsubo:20,seat:6,staff:4,man:CB.man,days:25,mat:CB.mat,oth:CB.oth,fit:60,yr:7,fl:1};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function calc(s){
+  const st=stats(s.salons,s.total),re=rentE(s);
+  if(CV.id!==s.id){CV.id=s.id;CV.re=re;CV.rent=re?+M1(re.v[CV.fl]):1;CV.price=Math.round(CB.price*clamp((st.cut||D.mid.cut)/D.mid.cut,.7,1.5)/100)*100;}
+  const f=(k,l,u,step=1)=>`<label>${l}<span class="in"><input type="number" inputmode="decimal" min="0" step="${step}" data-c="${k}" value="${CV[k]}">${u}</span></label>`;
+  return `<h3 id="calc">採算の計算</h3><p class="note" style="margin:-4px 0 18px;font-size:.86rem">数字を入れ替えると、月に何人来れば黒字になるかが出ます。家賃と客単価には、このエリアの目安を入れてあります。</p>
+  <div class="calc"><div class="ci">
+    ${f('tsubo','広さ','坪')}<label>階<span class="in"><select data-c="fl"><option value="1"${CV.fl==1?' selected':''}>1階以外</option><option value="0"${CV.fl==0?' selected':''}>1階</option></select></span></label>
+    ${f('rent','家賃（1坪・月）','万円',.1)}${f('price','客単価（税込）','円',100)}
+    ${f('staff','働く人（自分も入れる）','人')}${f('man','1人の人件費（月）','万円')}
+    ${f('seat','セット面','席')}${f('days','営業日（月）','日')}
+    ${f('mat','材料費（売上の）','%')}${f('oth','広告・光熱費など（売上の）','%')}
+    ${f('fit','内装・設備（1坪）','万円')}${f('yr','内装・設備を何年で返すか','年')}
+  </div><div class="co" id="co">${calcOut()}</div></div>
+  <p class="note">初めの数字の根拠: 客単価は女性の平均7,668円（<a href="https://hba.beauty.hotpepper.jp/wp/wp-content/uploads/2025/06/census_hair_data_20260626-3.pdf" target="_blank" rel="noopener">美容センサス2025年上期</a>）を、エリアのカット価格に合わせて動かした値。人件費・材料費と「全国の真ん中」は美容業555社の調査（<a href="https://www.jfc.go.jp/n/findings/pdf/sme_findings2_11a.pdf" target="_blank" rel="noopener">日本政策金融公庫 小企業の経営指標</a>）。内装は<a href="https://biz.moneyforward.com/restaurant/basic/2974/" target="_blank" rel="noopener">美容室の目安 1坪25〜60万円</a>の高いほうを入れてあります（居抜きなら下がります）。広告・光熱費などの割合、広さ、人数も仮の値なので、ご自分の数字に直してください。<br>売上は税抜に直して計算しています。保証金・仲介手数料・借入の利息・税金・開店してから黒字になるまでのお金は入っていません。</p>`;
+}
+function calcOut(){
+  const c=CV,ok=['tsubo','rent','price','staff','man','seat','days','yr'].every(k=>c[k]>0)&&c.mat+c.oth<100;
+  if(!ok)return'<p>空いている数字を入れると計算できます。</p>';
+  const rent=c.tsubo*c.rent,man=c.staff*c.man,fit=c.tsubo*c.fit/(c.yr*12),F=rent+man+fit,m=1-(c.mat+c.oth)/100,net=c.price/1.1/1e4;
+  const sales=F/m,n=Math.ceil(sales/net),W=v=>fmt(Math.round(v))+'万円',per=sales/c.staff,ps=sales/c.seat,hi=[];
+  if(per>CB.staff*1.2)hi.push(`働く人1人あたり月${W(per)}の売上が必要です。全国の真ん中（${CB.staff}万円）よりかなり高い目標です`);
+  if(ps>CB.seat*1.2)hi.push(`席1つあたり月${W(ps)}の売上が必要です。全国の真ん中（${CB.seat}万円）よりかなり高い目標です`);
+  if(rent/sales>.15)hi.push(`家賃が売上の${Math.round(rent/sales*100)}%になります。家賃の重い計画です`);
+  return `<p>黒字になるお客さまの数</p><div class="big">月 ${fmt(n)}<small>人</small></div><p>1日 約${(n/c.days).toFixed(1)}人・働く人1人あたり月 約${fmt(Math.round(n/c.staff))}人</p>
+  <ul><li><span>必要な売上（税抜）</span><b>月 ${W(sales)}</b></li><li><span>家賃</span><b>${W(rent)}</b></li><li><span>人件費</span><b>${W(man)}</b></li><li><span>内装・設備の返済</span><b>${W(fit)}</b></li><li><span>材料・広告・光熱費など</span><b>${W(sales*(1-m))}</b></li></ul>
+  <ul>${[.8,1.2,1.5].map(k=>{const q=Math.round(n*k),v=q*net*m-F;return `<li><span>月${fmt(q)}人来たら</span><b>${v<0?'赤字 ':'残り '}${W(Math.abs(v))}</b></li>`}).join('')}</ul>
+  <p class="j${hi.length?' ng':''}">${hi.length?hi.join('。<br>')+'。':`働く人1人あたり月${W(per)}、席1つあたり月${W(ps)}の売上が必要です（全国の真ん中は${CB.staff}万円と${CB.seat}万円）。`}</p>`;
+}
+$('#main').addEventListener('input',e=>{
+  const k=e.target.dataset.c;if(!k)return;CV[k]=parseFloat(e.target.value)||0;
+  if(k==='fl'&&CV.re){CV.rent=+M1(CV.re.v[CV.fl]);$('[data-c=rent]').value=CV.rent}
+  $('#co').innerHTML=calcOut();
+});
 function how(){return `<div class="how"><b>計算のしかた</b><ul>
   <li>ライバルの少なさは、ホットペッパービューティーの店を7割、国の統計の店の数（クリーニング店・理容室・銭湯も入った数）を3割で見ています。</li>
   <li>家賃は、東京・名古屋・大阪の13地域はアットホームの調査の値（左が1階以外、右が1階）、ほかは地価から計算した目安です。点数には入れていません。</li>
@@ -364,7 +418,8 @@ function how(){return `<div class="how"><b>計算のしかた</b><ul>
   <li>人の数は、駅から近いほど通いやすいとして、まわりの美容室で分け合う計算です。女性（15〜64歳）の住む人と働く人を半分ずつ見ています。</li>
   <li>点数は全国のエリアの中での順位です（100点がいちばん上）。総合は、ライバルの少なさ40%・人の多さ25%・カットの価格20%・強い店の少なさ15%。</li>
   <li>ブリーチの店は、店名・紹介文・一覧に出るクーポン（3つまで）に「ブリーチ」「ハイトーン」などがある店です。実際より少なめに出ます。</li>
-  <li>ホットペッパービューティーに載っている店の数え方なので、画面の「美容室」の数は実際より少なめです。買い物や観光で来る人は入っていません。</li></ul>
+  <li>ホットペッパービューティーに載っている店の数え方なので、画面の「美容室」の数は実際より少なめです。</li>
+  <li>駅の乗り降りの人数は2024年度の1日平均です（無い駅は2023年度）。乗り換えや、直通の電車で通る人が入っている駅もあるので、点数には入れていません。買い物や観光で来る人の目安にしてください。</li></ul>
   出どころ: 国勢調査2020・経済センサス2021（総務省ほか）、地価公示2026・駅別乗降客数（国土交通省 国土数値情報）を加工</div>`}
 function show(m,s){
   const rows=s?s.salons:macRows(m),st=stats(rows,s?s.total:macTotal(m));
