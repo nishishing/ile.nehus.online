@@ -91,6 +91,41 @@ td a:hover{color:var(--accent);text-decoration:underline}
 .rank td:first-child{position:relative;padding-left:46px}
 .rank td:first-child::before{content:counter(r);position:absolute;left:0;width:34px;text-align:right;color:var(--muted);font-size:.82rem;line-height:1.85}
 .rank th:first-child{padding-left:46px}
+.layout.wide{grid-template-columns:minmax(0,1fr)}
+.layout.wide .side{display:none}
+.lead{color:var(--soft-ink);font-size:.95rem;margin:6px 0 20px}
+.note a{color:var(--accent)}
+.pick{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:0 0 6px}
+.seg{display:inline-flex;border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;border-left:1px solid var(--hair);background:#fff;font:inherit;font-size:.9rem;font-weight:500;padding:9px 18px;cursor:pointer;color:var(--soft-ink)}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--tint)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:700}
+.pick label{font-size:.85rem;color:var(--muted)}
+.pick select{font:inherit;font-size:.9rem;border:1px solid var(--hair);border-radius:4px;padding:8px 10px;background:#fff;color:var(--ink);margin-left:8px}
+.rec{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--hair)}
+.rec li{display:grid;grid-template-columns:44px minmax(0,1.35fr) minmax(0,2fr) 84px;gap:6px 22px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.rec li:hover{background:var(--tint)}
+.rec .no{font-size:1.35rem;font-weight:600;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.rec li:nth-child(-n+3) .no{color:var(--accent)}
+.rec .nm a{color:var(--ink);font-weight:700;font-size:1.02rem;text-decoration:none;line-height:1.5}
+.rec li:hover .nm a{color:var(--accent)}
+.rec .nm span{display:block;color:var(--muted);font-size:.78rem;line-height:1.5}
+.rec .f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}
+.rec .f div{font-weight:600;font-size:.98rem;font-variant-numeric:tabular-nums;line-height:1.45}
+.rec .f small{display:block;font-weight:400;font-size:.73rem;color:var(--muted)}
+.rec .pt{text-align:right;font-size:1.6rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.rec .pt small{font-size:.74rem;font-weight:500;color:var(--muted);margin-left:2px}
+.how{margin:28px 0 0;padding:18px 22px;background:var(--tint);border-radius:var(--r);font-size:.86rem;color:var(--soft-ink);line-height:1.9}
+.how b{display:block;margin-bottom:4px}
+.how ul{margin:0;padding-left:1.2em}
+.score{display:grid;gap:10px;margin:0}
+.score div{display:grid;grid-template-columns:11.5em minmax(0,1fr) 4.2em;gap:14px;align-items:center;font-size:.88rem}
+.score i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.score i::before{content:"";display:block;height:100%;width:var(--w);background:#8fb3ec;border-radius:4px}
+.score .t{font-weight:700}.score .t i::before{background:var(--accent)}
+.score span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
 .note{color:var(--muted);font-size:.78rem;margin:20px 0 0;line-height:1.8}
 .foot{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.82rem;padding:26px 0}
@@ -99,7 +134,9 @@ td a:hover{color:var(--accent);text-decoration:underline}
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:56vh}}
 @media(max-width:700px){.wrap{padding:0 16px}.gnav .hs{display:none}header .wrap{padding-top:28px}.main{padding:22px 16px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none}.tab{white-space:nowrap;flex:none;margin-bottom:0}
- .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.kpi .v{font-size:1.5rem}.dist,.distl{gap:6px;padding:0}.distl{font-size:.68rem}}
+ .kpis,.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+ .rec li{grid-template-columns:30px minmax(0,1fr) auto;gap:8px 10px}.rec .pt{grid-column:3;grid-row:1}.rec .f{grid-column:2/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .seg{display:flex;width:100%}.seg button{flex:1;padding:10px 4px;font-size:.84rem}.score div{grid-template-columns:8.6em minmax(0,1fr) 3.6em;gap:10px;font-size:.82rem}.how{padding:16px}.kpi .v{font-size:1.5rem}.dist,.distl{gap:6px;padding:0}.distl{font-size:.68rem}}
 </style>
 </head>
 <body>
@@ -110,7 +147,7 @@ td a:hover{color:var(--accent);text-decoration:underline}
 <header><div class="wrap">
   <div class="eye">BCC 会員向け</div>
   <h1>出店エリアを調べる</h1>
-  <div class="sub">ホットペッパービューティーのエリアごとに、美容室の数・席数・カット価格・口コミを見比べられます。</div>
+  <div class="sub">ホットペッパービューティーのエリアごとに、美容室の数・価格・口コミ・まわりの人の数・テナントの相場を見比べられます。</div>
 </div></header>
 
 <div class="wrap">
@@ -138,7 +175,7 @@ td a:hover{color:var(--accent);text-decoration:underline}
 const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':n.toLocaleString('ja-JP');
 const REG=[["svcSA","関東"],["svcSB","関西"],["svcSC","東海"],["svcSD","北海道"],["svcSE","東北"],["svcSH","北信越"],["svcSF","中国"],["svcSI","四国"],["svcSG","九州・沖縄"]];
-let D,reg,cur=null;
+let D,reg,cur=null,view='rec',mode='all',rreg='';
 const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:Math.round((a[m-1]+a[m])/2)};
 // 行: [名前, id, 席, カット価格, ブログ, 口コミ, クーポン]
 function stats(rows,total){
@@ -150,10 +187,11 @@ function macTotal(m){return m.sacs.reduce((a,s)=>a+(s.total||0),0)}
 function macRows(m){return m.sacs.flatMap(s=>s.salons)}
 
 function tabs(){
-  $('#tabs').innerHTML=REG.map(([id,nm])=>{
+  $('.layout').classList.toggle('wide',view==='rec');
+  $('#tabs').innerHTML=`<button class="tab" data-id="rec" aria-pressed="${view==='rec'}">おすすめエリア</button>`+REG.map(([id,nm])=>{
     const has=D.regions.some(r=>r.id===id);
-    return `<button class="tab" data-id="${id}" aria-pressed="${reg&&reg.id===id}" ${has?'':'disabled title="これから集めます"'}>${nm}</button>`}).join('');
-  $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;reg=D.regions.find(r=>r.id===b.dataset.id);cur=null;tabs();list();showRegion()};
+    return `<button class="tab" data-id="${id}" aria-pressed="${view!=='rec'&&reg&&reg.id===id}" ${has?'':'disabled title="これから集めます"'}>${nm}</button>`}).join('');
+  $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;if(b.dataset.id==='rec'){view='rec';tabs();showRec();return}view='reg';reg=D.regions.find(r=>r.id===b.dataset.id);cur=null;tabs();list();showRegion()};
 }
 
 function list(){
@@ -232,10 +270,63 @@ function showRegion(){
     if(a){e.preventDefault();const m=reg.macs.find(x=>x.id===a.dataset.mac);cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})}
   };
 }
+const man=n=>n==null?'—':n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+'<small>万人</small>':fmt(n)+'<small>人</small>';
+const manT=n=>n==null?'—':n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+'万人':fmt(n)+'人';
+const rentOf=id=>D.rent&&D.rent.sac[id]?{nm:D.rent.sac[id],v:D.rent.areas[D.rent.sac[id]]}:null;
+const LV=p=>p==null?'—':p>=90?'とても高い':p>=70?'高い':p>=40?'ふつう':p>=15?'安い':'とても安い';
+const MODES={
+  all:{t:'総合',k:'all',lead:'お客さまになる人の多さ、ライバルの少なさ、カットの価格、強い店の少なさを合わせて点数にしました。'},
+  few:{t:'ライバルが少ない',k:'few',lead:'近くに住む・働く女性の人数に対して、美容室が少ない順です。'},
+  bl:{t:'ブリーチ',k:'bl',lead:'若い人が多いのに、ブリーチやハイトーンを売りにしている店が少ない順です。'}};
+function showRec(){
+  const M=MODES[mode],all=D.regions.filter(r=>!rreg||r.id===rreg).flatMap(r=>r.macs.flatMap(m=>m.sacs.filter(s=>s.x&&s.x.s&&s.x.s[M.k]!=null).map(s=>({r,m,s}))));
+  all.sort((a,b)=>b.s.x.s[M.k]-a.s.x.s[M.k]);
+  $('#main').innerHTML=`<h2>おすすめエリア</h2><p class="lead">${M.lead}${D.trial?'<br><b>いま集計の途中で、仮の数字です。</b>':''}</p>
+   <div class="pick"><div class="seg">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===mode}">${v.t}</button>`).join('')}</div>
+   <label>地域<select id="rreg"><option value="">全国</option>${REG.map(([i,n])=>`<option value="${i}"${i===rreg?' selected':''}>${n}</option>`).join('')}</select></label></div>
+   <ol class="rec">${all.slice(0,20).map(({r,m,s},i)=>{const x=s.x,rt=rentOf(s.id);return `<li data-r="${r.id}" data-mac="${m.id}" data-sac="${s.id}"><span class="no">${i+1}</span>
+     <div class="nm"><a href="#">${s.name}</a><span>${r.name} › ${m.name}</span></div>
+     <div class="f"><div><small>近くに住む人</small>${manT(x.pop)}</div><div><small>美容室</small>${fmt(s.total)}店</div>${mode==='bl'?`<div><small>ブリーチが売りの店</small>${fmt(x.bl)}店</div>`:`<div><small>1店あたりの女性</small>${fmt(x.ppl)}人</div>`}<div><small>${rt?'家賃（1階以外）':'店舗の土地の値段'}</small>${rt?'坪¥'+fmt(rt.v[1]):LV(x.lp)}</div></div>
+     <div class="pt">${s.x.s[M.k]}<small>点</small></div></li>`}).join('')||'<li class="empty">まだありません</li>'}</ol>
+   <p class="note">上から20エリア。点数を出せたのは${fmt(all.length)}エリアです（人やお店が少ないエリア、最寄り駅が分からないエリアは除いています）。</p>${how()}`;
+  $('#rreg').onchange=e=>{rreg=e.target.value;showRec()};
+  $('#main').onclick=e=>{
+    const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;showRec();return}
+    const l=e.target.closest('li[data-sac]');if(!l)return;e.preventDefault();
+    view='reg';reg=D.regions.find(r=>r.id===l.dataset.r);const m=reg.macs.find(x=>x.id===l.dataset.mac);cur={mac:m.id,sac:l.dataset.sac};tabs();list();show(m,m.sacs.find(x=>x.id===l.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})};
+}
+function judge(s){
+  const x=s.x;if(!x)return'<h3>出店のしやすさ</h3><p class="note" style="margin:0">お店の最寄り駅が分からず、計算できていないエリアです。</p>';
+  const rt=rentOf(s.id),b=(t,v,c='')=>`<div class="${c}"><span>${t}</span><i style="--w:${v??0}%"></i><span>${v==null?'—':v+'点'}</span></div>`;
+  const src=D.rent;
+  return `<h3>出店のしやすさ</h3><div class="score">${b('総合',x.s.all,'t')}${b('人の多さ',x.s.mk)}${b('ライバルの少なさ',x.s.few)}${b('カットの価格',x.s.pr)}${b('強い店の少なさ',x.s.wk)}${b('ブリーチのねらい目',x.s.bl)}</div>
+  <h3>近くの人の数（駅から1.5kmくらい）</h3><div class="duo">
+    <div class="kpi"><div class="l">住んでいる人</div><div class="v">${man(x.pop)}</div></div>
+    <div class="kpi"><div class="l">働いている女性</div><div class="v">${man(x.work)}</div></div>
+    <div class="kpi"><div class="l">1店あたりの女性（目安）</div><div class="v">${fmt(x.ppl)}<small>人</small></div><div class="h">全国の真ん中は${fmt(D.mid.ppl)}人</div></div>
+    <div class="kpi"><div class="l">20代のひとり暮らし</div><div class="v">${fmt(x.y20)}<small>世帯</small></div></div>
+    <div class="kpi"><div class="l">ブリーチが売りの店</div><div class="v">${fmt(x.bl)}<small>店</small></div><div class="h">全体の${Math.round(x.bl/x.n*100)}%（全国は${D.mid.bl}%）</div></div>
+  </div>
+  <h3>テナントの相場</h3>${rt?`<div class="duo">
+    <div class="kpi"><div class="l">1階</div><div class="v">¥${fmt(rt.v[0])}<small>/坪</small></div><div class="h">20坪なら月 約${Math.round(rt.v[0]*20/1e4)}万円</div></div>
+    <div class="kpi"><div class="l">1階以外</div><div class="v">¥${fmt(rt.v[1])}<small>/坪</small></div><div class="h">20坪なら月 約${Math.round(rt.v[1]*20/1e4)}万円</div></div>
+    <div class="kpi"><div class="l">店舗の土地の値段</div><div class="v">${LV(x.lp)}</div><div class="h">全国のエリアの中で高い方から${Math.max(1,100-x.lp)}%</div></div></div>
+    <p class="note" style="margin-top:12px">「${rt.nm}」の募集家賃の真ん中の値（共益費こみ・税抜・5〜50坪・駅から10分以内）。出どころ: <a href="${src.url}" target="_blank" rel="noopener">${src.src}</a></p>`
+   :`<div class="duo"><div class="kpi"><div class="l">店舗の土地の値段</div><div class="v">${LV(x.lp)}</div><div class="h">${x.lp==null?'近くに調査地点がありません':`全国のエリアの中で高い方から${Math.max(1,100-x.lp)}%`}</div></div>${x.land?`<div class="kpi"><div class="l">商業地の地価（真ん中）</div><div class="v">¥${fmt(Math.round(x.land*3.305785/1e4))}<small>万/坪</small></div><div class="h">近くの${x.landn}地点・2026年1月</div></div>`:''}</div>
+    <p class="note" style="margin-top:12px">このエリアの家賃は、公表された調査がありません。土地の値段が高いエリアほど家賃も高くなりやすいので、目安として出しています。</p>`}`;
+}
+function how(){return `<div class="how"><b>計算のしかた</b><ul>
+  <li>ライバルの少なさは、ホットペッパービューティーの店を7割、国の統計の店の数（クリーニング店・理容室・銭湯も入った数）を3割で見ています。</li>
+  <li>お店の場所は、ホットペッパービューティーに出ている最寄り駅で見ています。</li>
+  <li>人の数は、駅から近いほど通いやすいとして、まわりの美容室で分け合う計算です。女性（15〜64歳）の住む人と働く人を半分ずつ見ています。</li>
+  <li>点数は全国のエリアの中での順位です（100点がいちばん上）。総合は、ライバルの少なさ40%・人の多さ25%・カットの価格20%・強い店の少なさ15%。</li>
+  <li>ブリーチの店は、店名・紹介文・一覧に出るクーポン（3つまで）に「ブリーチ」「ハイトーン」などがある店です。実際より少なめに出ます。</li>
+  <li>ホットペッパービューティーに載っている店の数え方なので、画面の「美容室」の数は実際より少なめです。買い物や観光で来る人は入っていません。</li></ul>
+  出どころ: 国勢調査2020・経済センサス2021（総務省ほか）、地価公示2026・駅別乗降客数（国土交通省 国土数値情報）を加工</div>`}
 function show(m,s){
   const rows=s?s.salons:macRows(m),st=stats(rows,s?s.total:macTotal(m));
   $('#main').innerHTML=`<h2>${s?s.name:m.name}</h2><div class="crumb"><a href="#" data-top="1">${reg.name}</a> › ${m.name}${s?' › '+s.name:''}</div>
-    ${kpis(st)}${dist(rows)}${s?'':sacTable(m)}${table(rows)}
+    ${kpis(st)}${s?judge(s):''}${dist(rows)}${s?'':sacTable(m)}${table(rows)}
     <p class="note">数字はホットペッパービューティーの一覧ページに出ているものです（${(reg.at||'').slice(0,10)} 時点）。一覧に出ない広告枠の重なりは除いています。<br>口コミ・ブログの件数はお店の強さの目安で、売上ではありません。同じお店が近くの2つのエリアに出ることがあります。</p>`;
   $('#main').onclick=e=>{
     const th=e.target.closest('th[data-k]');
@@ -245,7 +336,7 @@ function show(m,s){
     if(a){e.preventDefault();cur={mac:m.id,sac:a.dataset.sac};list();show(m,m.sacs.find(x=>x.id===a.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})}
   };
 }
-fetch('/area/data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;reg=D.regions[0];tabs();list();showRegion()});
+fetch('/area/data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;reg=D.regions[0];tabs();list();showRec()});
 </script>
 </body>
 </html>
