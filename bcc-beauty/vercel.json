@@ -7,5 +7,14 @@
       "destination": "https://stylemanager-lp.vercel.app",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/area/data.json",
+      "destination": "/api/area"
+    }
+  ],
+  "regions": [
+    "hnd1"
   ]
 }

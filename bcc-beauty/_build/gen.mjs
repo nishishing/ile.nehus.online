@@ -187,6 +187,7 @@ a.frow:hover .fpick{color:var(--gold)}
 .does h2{text-align:center;font-weight:700;font-size:clamp(1.4rem,3vw,2rem);margin:0 0 8px;letter-spacing:.03em}
 .does .dlead{text-align:center;color:var(--muted);margin:0 0 34px;font-size:.95rem}
 .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dgrid.four{grid-template-columns:repeat(2,1fr)}
 .dcard{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;transition:.25s}
 a.dcard:hover{border-color:var(--gold);transform:translateY(-2px)}
 .dcard .dn{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--gold);display:grid;place-items:center;font-weight:700}
@@ -194,7 +195,24 @@ a.dcard:hover{border-color:var(--gold);transform:translateY(-2px)}
 .dcard p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.8;flex:1}
 .dcard .go{color:var(--gold);font-weight:700;font-size:.88rem}
 .dcard .new{display:inline-block;margin-left:8px;font-size:.66rem;background:var(--gold);color:#fff;border-radius:999px;padding:2px 8px;vertical-align:3px;letter-spacing:.06em}
-@media(max-width:760px){.dgrid{grid-template-columns:1fr;gap:12px}.dcard{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;padding:18px}.dcard .dn{grid-row:span 3}.dcard p{font-size:.84rem}}
+@media(max-width:760px){.dgrid,.dgrid.four{grid-template-columns:1fr;gap:12px}.dcard{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;padding:18px}.dcard .dn{grid-row:span 3}.dcard p{font-size:.84rem}}
+
+/* トップの「BCCでできること」を強調（2026-12-25 オーナー「ここはもっと強調したいですね！」）。/about の同名カードには効かせない */
+#dekiru{background:#0f1a2b;padding:84px 0 88px;scroll-margin-top:70px}
+#dekiru h2{color:#fff;font-size:clamp(1.8rem,4.4vw,3rem)}
+#dekiru .dlead{color:#c3d0e4;font-size:1.05rem;margin-bottom:42px}
+#dekiru .dgrid{gap:22px}
+#dekiru .dcard{border:0;padding:32px 32px 28px;display:grid;grid-template-columns:64px 1fr;column-gap:20px;row-gap:8px;grid-template-rows:auto 1fr auto}
+#dekiru .dcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#dekiru .dn{width:64px;height:64px;border-radius:16px;background:var(--gold);color:#fff;grid-row:1/3;align-self:start}
+#dekiru .dn svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dekiru .dcard h3{font-size:1.4rem;color:var(--ink)}
+#dekiru .dcard p{font-size:.95rem;color:var(--soft-ink);text-wrap:pretty}
+#dekiru .dcard .new{white-space:nowrap;background:#e0382f;font-size:.7rem;padding:3px 10px}
+#dekiru .dcard .go{grid-column:1/-1;margin-top:14px;background:var(--gold);color:#fff;text-align:center;border-radius:10px;padding:14px;font-size:1rem}
+#dekiru .dcard:hover .go{background:#174fae}
+#dekiru+section{padding-top:84px}
+@media(max-width:760px){#dekiru{padding:56px 0 60px}#dekiru .dlead{font-size:.82rem;margin-bottom:26px}#dekiru .dgrid{gap:14px}#dekiru .dcard{padding:20px 18px 18px;grid-template-columns:50px 1fr;column-gap:14px}#dekiru .dn{width:50px;height:50px;border-radius:13px}#dekiru .dn svg{width:27px;height:27px}#dekiru .dcard h3{font-size:1.12rem}#dekiru .dcard p{font-size:.86rem}#dekiru .dcard .go{margin-top:8px;padding:12px;font-size:.92rem}}
 
 /* 紹介ページ: 登録すると相談できること */
 .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1080px;margin:0 auto}
@@ -816,7 +834,7 @@ const aboutBody = () => `<header class="hero">
     </div>
   </section>
 
-  <section class="does">
+  <section class="does" id="dekiru">
     <div class="container reveal">
       <h2>BCCで、解決できること。</h2>
       <p class="dlead">経営の知識がなくても、安心して進められます。</p>
@@ -1145,14 +1163,15 @@ const indexBody = `<header class="hero">
 
 <main>
 
-  <section class="does">
-    <div class="container reveal">
+  <section class="does" id="dekiru">
+    <div class="container">
       <h2>BCCでできること</h2>
       <p class="dlead">技術以外の「困った」を、ここで片づけられます。</p>
-      <div class="dgrid">
-        <a class="dcard" href="#find"><span class="dn">1</span><h3>悩みからサービスを探す</h3><p>開業・集客・教育・節税など、BCCが選んだ${itemCount}のサービスから選べます。</p><span class="go">悩みから探す →</span></a>
-        <a class="dcard" href="${OC_URL}" target="_blank" rel="noopener noreferrer"><span class="dn">2</span><h3>同業者に、気軽に相談する</h3><p>オープンチャットで情報交換。各サービスへは公式LINEから直接聞けます。</p><span class="go">オープンチャットへ →</span></a>
-        <a class="dcard" href="${SALOPIT_URL}" target="_blank" rel="noopener noreferrer"><span class="dn">3</span><h3>施術ツール「サロピット」<span class="new">NEW</span></h3><p>参考レシピ・配合計算・お助けチャット。施術中にそのまま開けます。</p><span class="go">サロピットを開く →</span></a>
+      <div class="dgrid four">
+        <a class="dcard" href="#find"><span class="dn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>悩みからサービスを探す</h3><p>開業・集客・教育・節税など、BCCが選んだ${itemCount}のサービスから選べます。</p><span class="go">悩みから探す →</span></a>
+        <a class="dcard" href="${OC_URL}" target="_blank" rel="noopener noreferrer"><span class="dn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>同業者に、気軽に相談する</h3><p>オープンチャットで情報交換。各サービスへは公式LINEから直接聞けます。</p><span class="go">オープンチャットへ →</span></a>
+        <a class="dcard" href="${SALOPIT_URL}" target="_blank" rel="noopener noreferrer"><span class="dn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><h3>施術ツール「サロピット」<span class="new">NEW</span></h3><p>参考レシピ・配合計算・お助けチャット。施術中にそのまま開けます。</p><span class="go">サロピットを開く →</span></a>
+        <a class="dcard" href="/area"><span class="dn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span><h3>出店エリアを調べる<span class="new">NEW</span></h3><p>全国の美容室の数・席数・カット価格・口コミを、エリアごとに見比べられます。</p><span class="go">エリアを見る →</span></a>
       </div>
     </div>
   </section>
