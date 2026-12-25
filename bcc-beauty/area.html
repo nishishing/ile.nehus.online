@@ -286,7 +286,10 @@ const manT=n=>n==null?'—':n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+'万人':fmt(n)+'
 const rentOf=id=>D.rent&&D.rent.sac[id]?{nm:D.rent.sac[id],v:D.rent.areas[D.rent.sac[id]]}:null;
 // 商業地の地価（円/㎡）→ 坪単価（万円）
 const TB=v=>{const t=v*3.305785/1e4;return t>=10?fmt(Math.round(t)):t.toFixed(1)};
-const landT=x=>x.land==null?'—':`坪${TB(x.land)}万円`;
+// 家賃 [1階, 1階以外]。調査のある13地域はその値、ほかは地価からの推定
+const rentE=s=>{const r=rentOf(s.id);if(r)return{v:r.v,nm:r.nm};const L=s.x&&s.x.land;return L&&D.rent?{v:D.rent.fit.map(([a,b])=>Math.exp(a+b*Math.log(L))),est:1,far:L*3.305785<7e5}:null};
+const M1=v=>(v/1e4).toFixed(1);
+const rentT=e=>e?`坪${M1(e.v[1])}〜${M1(e.v[0])}万円`:'—';
 const MODES={
   all:{t:'総合',k:'all',lead:'お客さまになる人の多さ、ライバルの少なさ、カットの価格、強い店の少なさを合わせて点数にしました。'},
   few:{t:'ライバルが少ない',k:'few',lead:'近くに住む・働く女性の人数に対して、美容室が少ない順です。'},
@@ -301,8 +304,7 @@ function why(s,md){
   const wk=()=>{const t=`口コミ300件以上の強い店が${fmt(st.strong)}店（${Math.round(st.strong/x.n*100)}%）`;if(p.wk>=70)g.push(t+'だけ');else if(p.wk!=null&&p.wk<=30)c.push(t+'あり、競争は強め')};
   const bl=()=>{if(p.bl>=70){g.push(`20代のひとり暮らしが近くに${fmt(x.y20)}世帯`);g.push(x.bl?`ブリーチを売りにしている店は${fmt(x.bl)}店（${bp}%）`:'ブリーチを売りにしている店が一覧に見当たらない')}};
   if(md==='bl'){bl();few();mk();pr();wk()}else{few();mk();pr();wk()}
-  const rt=rentOf(s.id);
-  if(x.lp>=90)c.push(rt?`家賃が高い（1階以外で坪¥${fmt(rt.v[1])}）`:`土地が${landT(x)}と全国の中でも高く、家賃も高くなりやすい`);
+  if(x.lp>=90)c.push(`家賃が月${rentT(rentE(s))}${rentOf(s.id)?'':'くらい（推定）'}で、全国の中でも高め`);
   return{g,c};
 }
 const whyHtml=(w,n,m)=>`${w.g.length?`<div class="wy"><b>理由</b><ul>${w.g.slice(0,n).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}${w.c.length?`<div class="wy ng"><b>注意</b><ul>${w.c.slice(0,m).map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}`;
@@ -318,9 +320,9 @@ function showRec(){
    <label>地域<select id="rreg"><option value="">全国</option>${REG.map(([i,n])=>opt(i,n,rreg)).join('')}</select></label>
    <label>都道府県<select id="rpre"><option value="">すべて</option>${pres.map(p=>opt(p,PREF[p-1],rpre)).join('')}</select></label>
    <label>エリア<select id="rmac"${rpre||rreg?'':' disabled'}><option value="">${rpre||rreg?'すべて':'先に地域か都道府県を選ぶ'}</option>${rpre||rreg?macs.map(([i,n])=>opt(i,n,rmac)).join(''):''}</select></label></div>
-   <ol class="rec">${all.slice(0,rn).map(({r,m,s},i)=>{const x=s.x,rt=rentOf(s.id);return `<li data-r="${r.id}" data-mac="${m.id}" data-sac="${s.id}"><span class="no">${i+1}</span>
+   <ol class="rec">${all.slice(0,rn).map(({r,m,s},i)=>{const x=s.x,rt=rentE(s);return `<li data-r="${r.id}" data-mac="${m.id}" data-sac="${s.id}"><span class="no">${i+1}</span>
      <div class="nm"><a href="#">${s.name}</a><span>${r.name} › ${m.name}</span></div>
-     <div class="f"><div><small>近くに住む人</small>${manT(x.pop)}</div><div><small>美容室</small>${fmt(s.total)}店</div>${mode==='bl'?`<div><small>ブリーチが売りの店</small>${fmt(x.bl)}店</div>`:`<div><small>1店あたりの女性</small>${fmt(x.ppl)}人</div>`}<div><small>${rt?'家賃（1階以外）':'土地の坪単価'}</small>${rt?'坪¥'+fmt(rt.v[1]):landT(x)}</div></div>
+     <div class="f"><div><small>近くに住む人</small>${manT(x.pop)}</div><div><small>美容室</small>${fmt(s.total)}店</div>${mode==='bl'?`<div><small>ブリーチが売りの店</small>${fmt(x.bl)}店</div>`:`<div><small>1店あたりの女性</small>${fmt(x.ppl)}人</div>`}<div><small>${rt&&rt.est?'家賃の目安（推定）':'家賃（月・調査）'}</small>${rentT(rt)}</div></div>
      <div class="pt">${s.x.s[M.k]}<small>点</small></div><div class="wys">${whyHtml(why(s,mode),3,2)}</div></li>`}).join('')||'<li class="empty" style="display:block;cursor:default">この中に、点数を出せるエリアはありません</li>'}</ol>
    <p class="note">${all.length?`${fmt(all.length)}エリアのうち上から${fmt(Math.min(rn,all.length))}エリア。点数は全国の中での順位です。`:''}${inM.length>all.length?`${all.length?'ほかの':'この中の'}${fmt(inM.length-all.length)}エリアは、人やお店が少ない・最寄り駅が分からないため点数を出していません。`:''}</p>${all.length>rn?'<button class="more" id="more">さらに20エリアを見る</button>':''}${how()}`;
   $('#rreg').onchange=e=>{rreg=e.target.value;rpre=rmac='';rn=20;showRec()};
@@ -332,10 +334,10 @@ function showRec(){
     const l=e.target.closest('li[data-sac]');if(!l)return;e.preventDefault();
     view='reg';reg=D.regions.find(r=>r.id===l.dataset.r);const m=reg.macs.find(x=>x.id===l.dataset.mac);cur={mac:m.id,sac:l.dataset.sac};tabs();list();show(m,m.sacs.find(x=>x.id===l.dataset.sac));window.scrollTo({top:0,behavior:'smooth'})};
 }
-const landK=x=>`<div class="kpi"><div class="l">土地の坪単価（買うときの値段）</div><div class="v">${x.land==null?'—':TB(x.land)+'<small>万円/坪</small>'}</div><div class="h">${x.land==null?'近くに調査地点がありません':`近くの商業地${x.landn}地点の真ん中・2026年1月の地価公示`}</div></div>`;
+const landK=x=>`<div class="kpi"><div class="l">参考: 土地を買うときの値段</div><div class="v">${x.land==null?'—':TB(x.land)+'<small>万円/坪</small>'}</div><div class="h">${x.land==null?'近くに調査地点がありません':`近くの商業地${x.landn}地点の真ん中・2026年1月の地価公示`}</div></div>`;
 function judge(s){
   const x=s.x;if(!x)return'<h3>出店のしやすさ</h3><p class="note" style="margin:0">お店の最寄り駅が分からず、計算できていないエリアです。</p>';
-  const rt=rentOf(s.id),b=(t,v,c='')=>`<div class="${c}"><span>${t}</span><i style="--w:${v??0}%"></i><span>${v==null?'—':v+'点'}</span></div>`;
+  const rt=rentOf(s.id),re=rentE(s),b=(t,v,c='')=>`<div class="${c}"><span>${t}</span><i style="--w:${v??0}%"></i><span>${v==null?'—':v+'点'}</span></div>`;
   const src=D.rent;
   const w=why(s,'bl');
   return `<h3>出店のしやすさ</h3><div class="score">${b('総合',x.s.all,'t')}${b('人の多さ',x.s.mk)}${b('ライバルの少なさ',x.s.few)}${b('カットの価格',x.s.pr)}${b('強い店の少なさ',x.s.wk)}${b('ブリーチのねらい目',x.s.bl)}</div>${w.g.length||w.c.length?`<div class="wys solo">${whyHtml(w,9,9)}</div>`:''}
@@ -351,11 +353,13 @@ function judge(s){
     <div class="kpi"><div class="l">1階以外</div><div class="v">¥${fmt(rt.v[1])}<small>/坪</small></div><div class="h">20坪なら月 約${Math.round(rt.v[1]*20/1e4)}万円</div></div>
     ${landK(x)}</div>
     <p class="note" style="margin-top:12px">「${rt.nm}」の募集家賃の真ん中の値（共益費こみ・税抜・5〜50坪・駅から10分以内）。出どころ: <a href="${src.url}" target="_blank" rel="noopener">${src.src}</a></p>`
-   :`<div class="duo">${landK(x)}</div>
-    <p class="note" style="margin-top:12px">このエリアの家賃は、公表された調査がありません。土地の坪単価は家賃ではなく土地を買うときの値段です。高いエリアほど家賃も高くなりやすいので、目安として出しています。</p>`}`;
+   :`<div class="duo">${re?`<div class="kpi"><div class="l">1階（推定）</div><div class="v">約${M1(re.v[0])}<small>万円/坪</small></div><div class="h">20坪なら月 約${Math.round(re.v[0]*20/1e4)}万円</div></div>
+    <div class="kpi"><div class="l">1階以外（推定）</div><div class="v">約${M1(re.v[1])}<small>万円/坪</small></div><div class="h">20坪なら月 約${Math.round(re.v[1]*20/1e4)}万円</div></div>`:''}${landK(x)}</div>
+    <p class="note" style="margin-top:12px">このエリアの家賃は公表された調査がないため、調査のある13地域の家賃と地価の関係から計算した目安です。実際の家賃とは2〜4割ずれることがあります。${re&&re.far?'土地の値段が13地域より低いエリアなので、ずれはさらに大きいかもしれません。':''}物件を決めるときは、必ず募集中の物件で確かめてください。</p>`}`;
 }
 function how(){return `<div class="how"><b>計算のしかた</b><ul>
   <li>ライバルの少なさは、ホットペッパービューティーの店を7割、国の統計の店の数（クリーニング店・理容室・銭湯も入った数）を3割で見ています。</li>
+  <li>家賃は、東京・名古屋・大阪の13地域はアットホームの調査の値（左が1階以外、右が1階）、ほかは地価から計算した目安です。点数には入れていません。</li>
   <li>お店の場所は、ホットペッパービューティーに出ている最寄り駅で見ています。</li>
   <li>人の数は、駅から近いほど通いやすいとして、まわりの美容室で分け合う計算です。女性（15〜64歳）の住む人と働く人を半分ずつ見ています。</li>
   <li>点数は全国のエリアの中での順位です（100点がいちばん上）。総合は、ライバルの少なさ40%・人の多さ25%・カットの価格20%・強い店の少なさ15%。</li>
