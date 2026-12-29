@@ -417,6 +417,23 @@ export const hairCases: readonly HairCase[] = [
     consentConfirmedAt: "2026-12-25",
     sourceNote: "オンサロ ケースワーク dark-dye-3bleach-white-blonde-kuwamoto・オンサロ担当（12/25）",
   },
+  // 12/29 オンサロ担当から（12/18 の続く分担）。施術前の写真は、奥のほかの方が分からないように切り抜いてぼかしてある
+  {
+    id: "regrowth-white-purple-design",
+    concern: "ブリーチ履歴のムラ",
+    title: "根元が伸びて明るさに差がある髪でも、きれいなホワイトにできる？",
+    answer: "状態によってはできます。根元が2cm伸び、前回染めた部分に明るさの差が残る髪を、紫と黒のデザインを入れたホワイトに仕上げた事例です。",
+    history: "ブリーチで明るくしている髪で、根元が2cmほど伸びた状態。前回の根元染めの部分に、明るさの差が残っていました。",
+    treatment: "伸びた根元を明るくし、前回の部分の差も整えて、全体の明るさをそろえました。ピンクっぽく見えないように白さを調整し、紫と黒をデザインとして入れています。",
+    duration: "約4時間",
+    texture: "ツヤが出て、傷みをほとんど感じない手触りに。",
+    care: "次の来店は1か月半〜2か月後が目安です。黄ばみが気になったら紫色のカラーシャンプーを週に1〜2回。",
+    stylistSlug: "miho-haruki",
+    before: { url: "/hair-cases/case-23-before.jpg", width: 720, height: 1076, alt: "根元が2cmほど伸びた明るい髪のショート（施術前・後ろから）" },
+    after: { url: "/hair-cases/case-23-after.jpg", width: 720, height: 1076, alt: "紫と黒のデザインを入れたホワイトのショート（仕上がり・横から）" },
+    consentConfirmedAt: "2026-12-29",
+    sourceNote: "オンサロ ケースワーク white-purple-design-miho・オンサロ担当（12/29）",
+  },
 ];
 
 /** ページに出してよい事例（同意の日付があるものだけ） */
