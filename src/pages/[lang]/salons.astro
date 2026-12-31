@@ -10,6 +10,8 @@ import { readyLocalePaths, localePath, localeInfo, type GlobalLocale } from "~da
 import { t } from "~data/global/text";
 import { breadcrumbSchema, jsonLd } from "~lib/schema";
 import { showYearEnd, yearEndText } from "~data/global/year-end";
+import Picture from "~components/Picture.astro";
+import { photoText } from "~data/global/photos";
 
 export const getStaticPaths = readyLocalePaths;
 
@@ -19,6 +21,7 @@ const sl = tx.salons;
 const googleOk = localeInfo(locale).googleOk;
 const salons = await getSalons();
 const ye = showYearEnd ? yearEndText(locale) : null;
+const ph = photoText(locale);
 const schema = breadcrumbSchema([
   { name: tx.nav.home, url: localePath(locale) },
   { name: tx.nav.salons, url: localePath(locale, "/salons") },
@@ -38,6 +41,9 @@ const schema = breadcrumbSchema([
     <div class="salons">
       {salons.map((s) => (
         <article class="g-card">
+          {s.heroImage && (
+            <Picture class="photo" src={s.heroImage.url} alt={ph.salonAlt(s.name)} width={s.heroImage.width} height={s.heroImage.height} loading="lazy" />
+          )}
           <h2 class="g-h2" set:html={brandLabel(s.name)} />
           <p class="g-muted">{sl.area[s.slug]?.area}</p>
           <dl class="specs">
@@ -61,6 +67,12 @@ const schema = breadcrumbSchema([
 </GlobalLayout>
 
 <style>
+  .salons :global(.photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 12px;
+  }
   .salons {
     display: grid;
     gap: 16px;
