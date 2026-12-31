@@ -7,22 +7,29 @@ import { t } from "~data/global/text";
 import { GLOBAL_ARTICLES, articleLocales, articlePath } from "~data/global/articles";
 import { breadcrumbSchema, faqPageSchema, jsonLd } from "~lib/schema";
 import { getJournalPosts } from "~lib/content";
+import Picture from "~components/Picture.astro";
 
 export async function getStaticPaths() {
   // 日本語コラム元の記事は、元の記事が無ければビルドを止める（hreflang の組が切れるため）
-  const jaSlugs = new Set((await getJournalPosts()).map((p) => p.slug));
+  const jaPosts = new Map((await getJournalPosts()).map((p) => [p.slug, p]));
   for (const a of GLOBAL_ARTICLES) {
-    if (a.sourceSlug && !jaSlugs.has(a.sourceSlug)) throw new Error(`global article: /journal/${a.sourceSlug} does not exist`);
+    if (a.sourceSlug && !jaPosts.has(a.sourceSlug)) throw new Error(`global article: /journal/${a.sourceSlug} does not exist`);
   }
-  return GLOBAL_ARTICLES.flatMap((a) =>
-    READY_LOCALES.filter((l) => a.i18n[l.code]).map((l) => ({
+  return GLOBAL_ARTICLES.flatMap((a) => {
+    // 写真: 日本語コラム元の記事は元の記事のアイキャッチ、ほかは記事に書いた写真（2026-12-18）
+    const eye = a.sourceSlug ? jaPosts.get(a.sourceSlug)?.eyecatch : undefined;
+    const photo = a.image ?? (eye ? { src: eye.url, width: eye.width, height: eye.height } : undefined);
+    return READY_LOCALES.filter((l) => a.i18n[l.code]).map((l) => ({
       params: { lang: l.code, slug: a.slug },
-      props: { article: a },
-    })),
-  );
+      props: { article: a, photo },
+    }));
+  });
 }
 
-const { article } = Astro.props as { article: (typeof GLOBAL_ARTICLES)[number] };
+const { article, photo } = Astro.props as {
+  article: (typeof GLOBAL_ARTICLES)[number];
+  photo?: { src: string; width: number; height: number };
+};
 const locale = Astro.params.lang as GlobalLocale;
 const tx = t(locale);
 const body = article.i18n[locale]!;
@@ -75,6 +82,11 @@ const schemas = [
 
   <article>
     <p class="g-muted g-section">{tx.journal.published}: <time datetime={article.publishedAt}>{article.publishedAt}</time></p>
+    {photo && (
+      <figure class:list={["photo", photo.height > photo.width && "photo--tall"]}>
+        <Picture src={photo.src} alt={body.title} width={photo.width} height={photo.height} loading="eager" />
+      </figure>
+    )}
     <p class="lead">{body.lead}</p>
     {body.sections.map((s) => (
       <section class="g-section">
@@ -117,6 +129,17 @@ const schemas = [
 </GlobalLayout>
 
 <style>
+  .photo {
+    margin: 0 0 20px;
+  }
+  .photo--tall {
+    max-width: 420px;
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .lead {
     font-size: 17px;
   }

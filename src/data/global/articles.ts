@@ -26,6 +26,11 @@ export interface GlobalArticle {
    * この記事の日本語版は /ja/journal ではなく /journal/<sourceSlug>（重複を作らない・決定ログ 428b15ad-990a-8160-889e-c76da02ecbb0）。
    */
   sourceSlug?: string;
+  /**
+   * 記事の写真（public/ 以下・日本語サイトで使っている写真）。日本語コラム元の記事は、元の記事のアイキャッチを使うので書かない。
+   * 2026-12-18 オーナー「両方作って」（LLMO 会議「英語版サイトに画像を追加」）
+   */
+  image?: { src: string; width: number; height: number };
   i18n: Partial<Record<GlobalLocale, ArticleBody>>;
 }
 
@@ -34,6 +39,7 @@ const NATIVE_ARTICLES: readonly GlobalArticle[] = [
     // 原宿の美容室の選び方（2026-12-16 オーナー「下書きして」）。hi / zh-cn は作らない
     slug: "how-to-choose-harajuku-hair-salon",
     publishedAt: "2026-12-16",
+    image: { src: "/salons/harajuku-a.jpg", width: 1600, height: 680 },
     i18n: {
       ja: {
         title: "原宿の美容室の選び方｜海外から来る方へ",
@@ -336,6 +342,7 @@ const NATIVE_ARTICLES: readonly GlobalArticle[] = [
   {
     slug: "first-salon-visit-in-japan",
     publishedAt: "2026-11-30",
+    image: { src: "/salons/harajuku-b.jpg", width: 1600, height: 680 },
     i18n: {
       ja: {
         title: "日本で初めて美容室に行く前に知っておくこと",
