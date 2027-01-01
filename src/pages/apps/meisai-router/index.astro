@@ -1,0 +1,27 @@
+---
+import AppDocLayout from "~layouts/AppDocLayout.astro";
+
+const description =
+  "meisai-router は、美容室 iLe を運営する株式会社ing が、社内の事務に使っているアプリです。一般の方への提供や販売はしていません。";
+---
+
+<AppDocLayout
+  title="meisai-router について｜株式会社ing"
+  description={description}
+  heading="meisai-router について"
+  sub="株式会社ing の社内用アプリ"
+>
+  <p>meisai-router は、美容室 iLe を運営する株式会社ing が、社内の事務に使っているアプリです。一般の方への提供や販売はしていません。</p>
+  <h2>できること</h2>
+  <ul>
+  <li>業務で使うメールに届いた連絡を読み、担当ごとに仕分けます。急ぎの連絡は責任者に知らせます。</li>
+  <li>お問い合わせへの返信など、責任者が宛先と文面を確認したメールを送ります。</li>
+  <li>請求書や明細などの書類を、会社の Google ドライブに保存します。</li>
+  </ul>
+  <h2>使う人</h2>
+  <p>株式会社ing と、その責任者の Google アカウントだけで使います。利用するときは、アカウントの持ち主が Google の画面で許可を出します。</p>
+  <h2>情報の取り扱い</h2>
+  <p>Google アカウントの情報をどう扱うかは、<a href="/apps/meisai-router/privacy">プライバシーポリシー</a>に書いています。</p>
+  <h2>お問い合わせ</h2>
+  <p>株式会社ing<br><a href="mailto:ile.ing801@gmail.com">ile.ing801@gmail.com</a></p>
+</AppDocLayout>

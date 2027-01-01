@@ -32,8 +32,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // /ja/irida は canonical が /irida なので載せない
-      filter: (page) => !page.includes("/draft/") && !page.includes("/_") && !/\/ja\/irida\/?$/.test(page),
+      // /ja/irida は canonical が /irida なので載せない。/apps/ は社内用アプリの説明（noindex）なので載せない
+      filter: (page) =>
+        !page.includes("/draft/") && !page.includes("/_") && !page.includes("/apps/") && !/\/ja\/irida\/?$/.test(page),
       serialize(item) {
         const lastmod = lastmodByUrl.get(item.url.replace(/\/$/, ""));
         if (lastmod) item.lastmod = new Date(`${lastmod}T00:00:00+09:00`).toISOString();

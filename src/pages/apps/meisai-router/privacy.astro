@@ -1,0 +1,68 @@
+---
+import AppDocLayout from "~layouts/AppDocLayout.astro";
+
+// 本番に出した日
+const EFFECTIVE_DATE = "2027年1月1日";
+
+const description =
+  "株式会社ing が社内の事務に使うアプリ「meisai-router」が、Google アカウントの情報をどう扱うかを定めます。";
+---
+
+<AppDocLayout
+  title="meisai-router プライバシーポリシー｜株式会社ing"
+  description={description}
+  heading="meisai-router プライバシーポリシー"
+  sub="株式会社ing"
+>
+  <p>株式会社ing（以下「当社」）が社内の事務に使うアプリ「<a href="/apps/meisai-router">meisai-router</a>」（以下「本アプリ」）が、Google アカウントの情報をどう扱うかを定めます。</p>
+
+  <h2>1. 取得する情報</h2>
+  <p>本アプリは、アカウントの持ち主が Google の画面で許可した範囲だけで、次の情報を扱います。</p>
+  <ul>
+  <li><strong>Gmail：</strong>メールの差出人、件名、本文、受信日時</li>
+  <li><strong>Google ドライブ：</strong>業務の書類を保存、整理するために必要なファイルとフォルダ</li>
+  </ul>
+
+  <h2>2. 使う目的</h2>
+  <ul>
+  <li>届いたメールを担当ごとに仕分け、急ぎの連絡を責任者に知らせるため</li>
+  <li>お問い合わせに対応し、責任者が宛先と文面を確認したメールを送るため</li>
+  <li>請求書や明細などの書類を作り、保存するため</li>
+  </ul>
+  <p>広告の配信、情報の販売、信用の調査には使いません。</p>
+
+  <h2>3. AI サービスの利用</h2>
+  <p>メールの仕分けとお問い合わせの対応には、Anthropic 社の AI サービス「Claude」を使います。そのために必要な差出人、件名、本文を Claude に送ります。自動の仕分けでは、広告や自動通知と判別したメールは送らず、パスワードなどの認証情報と思われる部分は伏せてから送ります。</p>
+  <p>当社は、Google アカウントから取得した情報を AI の学習に使いません。Claude も、送った内容が AI の学習に使われない設定で利用します。</p>
+
+  <h2>4. 外部への提供</h2>
+  <p>取得した情報を外部に渡すのは、次の場合だけです。</p>
+  <ul>
+  <li>上の 3 のとおり、Claude に送る場合</li>
+  <li>急ぎの連絡を、LINE で責任者に知らせる場合（差出人、件名、内容の要約）</li>
+  <li>請求書や明細などの書類を、その相手に渡す場合</li>
+  <li>法令に基づいて求められた場合</li>
+  </ul>
+
+  <h2>5. 保管と削除</h2>
+  <ul>
+  <li>自動の仕分けでは、メールの本文を保存しません。差出人、件名、内容の要約を当社の端末に保存し、メールの受信からおよそ48時間で削除します。</li>
+  <li>お問い合わせに対応したメールの内容は、対応の記録として当社の端末に残ることがあります。</li>
+  <li>Google ドライブに保存した書類は、業務や法令で必要な期間、保管します。</li>
+  <li>Google の許可情報は当社の端末に保管し、利用できる人を限っています。</li>
+  </ul>
+
+  <h2>6. 許可の取り消し</h2>
+  <p>アカウントの持ち主は、<a href="https://myaccount.google.com/connections" rel="noopener" target="_blank">Google アカウントの「サードパーティ製のアプリとサービス」</a>から、いつでも許可を取り消せます。取り消したあとは、本アプリはそのアカウントの情報を新たに取得できません。保管している情報の削除を希望する場合は、下のお問い合わせ先にご連絡ください。</p>
+
+  <h2>7. Google のポリシーの順守</h2>
+  <p>本アプリが Google API から受け取った情報の利用は、「限定的な使用」の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API サービスのユーザーデータに関するポリシー</a>に従います。</p>
+  <p lang="en">meisai-router's use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+  <h2>8. 改定</h2>
+  <p>内容を変えるときは、このページに掲載します。情報の使い方を変えるときは、事前にアカウントの持ち主の同意を得ます。</p>
+
+  <h2>9. お問い合わせ</h2>
+  <p>株式会社ing<br><a href="mailto:ile.ing801@gmail.com">ile.ing801@gmail.com</a></p>
+  <p class="app-doc__date">制定日：{EFFECTIVE_DATE}</p>
+</AppDocLayout>

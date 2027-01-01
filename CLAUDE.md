@@ -260,6 +260,7 @@ labels. Italics in Libre Caslon Text are used for brand keywords
 | `/irida` | **Brand + Product + Breadcrumb** | 自社プレミアムヘアケア「Irida（イリーダ）」。Bonding Plex シャンプー&トリートメント等。購入は STORES（`https://ileing.stores.jp`）。footer nav に IRIDA |
 | `/recruit` | **3× JobPosting + Breadcrumb** | 作り込み済（2026-07-03）+ **実給与データ掲載（2026-07-04、オーナー提供の採用資料より）**: 統計バンド / Why iLe 3本柱 / iLe Academy 節 / **給与セクション**（東京・名古屋と長岡の歩合テーブル、完全歩合+最低保証、最高月収 スタイリスト180万・アシスタント50万）/ **福利厚生・休日**（国保・厚生年金・店販手当・月8〜10休 等12項目）/ 職種3件 / 応募の流れ / CTA。JobPosting description・jobBenefits にも反映 |
 | `/contact` `/ile-online` `/privacy` `/terms` | Breadcrumb | |
+| `/apps/meisai-router` `/apps/meisai-router/privacy` | （共通のみ） | 社内用アプリの説明とポリシー。noindex・サイトマップ／メニュー／フッターに出さない。robots.txt で塞がない（2027-01-01） |
 | `/404` | (noindex) | Custom 404; Cloudflare serves it via `not_found_handling` |
 
 `sitemap-index.xml` is auto-generated (404 / manifest / security.txt excluded).
