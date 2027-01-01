@@ -1,0 +1,91 @@
+---
+/**
+ * 社内用アプリの説明・ポリシーのページ（/apps/…）。見た目は /privacy に合わせる。
+ * - 検索には出さない（noindex）。サイトマップからも外す（astro.config.mjs の filter）
+ * - メニュー・フッターにはリンクを置かない。ログインなしで開ける
+ * - robots.txt では塞がない（外部の審査がページを読めなくなるため）
+ * - アプリ名は小文字が正しい表記なので、見出しを大文字に変換しない
+ */
+import BaseLayout from "~layouts/BaseLayout.astro";
+import PageHero from "~components/PageHero.astro";
+
+interface Props {
+  /** <title>（末尾に「｜iLe」が付く） */
+  title: string;
+  description: string;
+  heading: string;
+  sub: string;
+}
+const { title, description, heading, sub } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={true} hideFloating={true}>
+  <div class="app-doc">
+    <PageHero eyebrow={sub} title={heading} />
+    <article class="app-doc__article">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .app-doc :global(.page-hero) {
+    min-height: 0;
+    padding-bottom: 64px;
+  }
+  .app-doc :global(.page-hero__eyebrow) {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+  .app-doc :global(.page-hero__h) {
+    font-size: clamp(28px, 4.4vw, 56px);
+    line-height: 1.35;
+    text-transform: none;
+  }
+  .app-doc__article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 32px 140px;
+    position: relative;
+    z-index: 1;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--color-fg);
+    overflow-wrap: anywhere;
+  }
+  .app-doc__article :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.4;
+    margin: 2.4em 0 0.6em;
+    letter-spacing: 0.01em;
+  }
+  .app-doc__article :global(p),
+  .app-doc__article :global(li) {
+    color: var(--color-fg-muted);
+  }
+  .app-doc__article :global(p) {
+    margin: 1em 0;
+  }
+  .app-doc__article :global(ul) {
+    margin: 1em 0;
+    padding-left: 1.4em;
+    list-style: disc;
+  }
+  .app-doc__article :global(strong) {
+    font-weight: 500;
+    color: var(--color-fg);
+  }
+  .app-doc__article :global(a) {
+    border-bottom: 1px solid var(--color-fg);
+    padding-bottom: 1px;
+  }
+  .app-doc__article :global(.app-doc__date) {
+    margin-top: 4em;
+    padding-top: 2em;
+    border-top: 1px solid var(--color-border);
+    font-size: 13px;
+  }
+</style>
